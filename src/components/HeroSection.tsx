@@ -161,14 +161,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </span>
         </motion.h1>
 
-        {/* Crisp Subtext */}
+        {/* Crisp Subtext — instant 2-second clarity of what MONIX does */}
         <motion.p
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-xs sm:text-sm md:text-base text-slate-300 font-normal max-w-2xl mx-auto leading-relaxed mt-3 md:mt-4"
+          className="text-xs sm:text-sm md:text-base text-slate-200/90 font-medium max-w-2xl mx-auto leading-relaxed mt-3 md:mt-4"
         >
-          Clean design. Powerful functionality. Results that drive growth.
+          Websites &bull; Mobile Apps &bull; AI Automation &bull; Internships &amp; IEEE Projects
         </motion.p>
 
         {/* Action Buttons: Primary Cyan Glow CTA & Secondary Glass Button */}
@@ -208,24 +208,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </button>
         </motion.div>
 
-        {/* Assurance Badges */}
+        {/* Assurance Badges — plain English trust */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2 mt-5 md:mt-7 text-[11px] sm:text-xs font-mono text-slate-400"
+          className="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-7 gap-y-2 mt-5 md:mt-7 text-[11px] sm:text-xs font-medium text-slate-300"
         >
           <div className="flex items-center space-x-1.5">
             <Check className="w-3.5 h-3.5 text-[#00F2FE]" />
-            <span>Next.js 15 & React 19 Architecture</span>
+            <span>Govt. MSME Registered</span>
           </div>
           <div className="flex items-center space-x-1.5">
             <Check className="w-3.5 h-3.5 text-emerald-400" />
-            <span>MSME Govt. Registered</span>
+            <span>Fast Delivery</span>
           </div>
           <div className="flex items-center space-x-1.5">
             <Check className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Zero-Trust Enterprise Security</span>
+            <span>100% Code Ownership</span>
           </div>
         </motion.div>
 

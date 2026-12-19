@@ -155,6 +155,10 @@ export default function App() {
                   lang={lang}
                   onOpenInquiry={(service, category) => handleOpenInquiry(service, category)}
                   onSelectCategoryDetail={(cat, serviceType) => handleOpenCategoryDetail(cat, serviceType)}
+                  onNavigate={(view) => {
+                    setCurrentView(view);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                 />
 
                 <SeamlessAuroraBridge variant="cobalt-right" />

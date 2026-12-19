@@ -15,15 +15,15 @@ interface ScrollRevealProps {
 const getOffsets = (direction: RevealDirection, distance: number) => {
   switch (direction) {
     case 'up':
-      return { x: 0, y: distance, scale: 0.98 };
+      return { x: 0, y: distance, scale: 0.985 };
     case 'down':
-      return { x: 0, y: -distance, scale: 0.98 };
+      return { x: 0, y: -distance, scale: 0.985 };
     case 'left':
-      return { x: distance, y: 0, scale: 0.98 };
+      return { x: distance, y: 0, scale: 0.985 };
     case 'right':
-      return { x: -distance, y: 0, scale: 0.98 };
+      return { x: -distance, y: 0, scale: 0.985 };
     case 'scale':
-      return { x: 0, y: 12, scale: 0.94 };
+      return { x: 0, y: 12, scale: 0.96 };
     case 'fade':
     default:
       return { x: 0, y: 0, scale: 1 };
@@ -38,9 +38,9 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   direction = 'up' as RevealDirection,
   delay = 0,
-  duration = 0.65,
+  duration = 0.6,
   className = '',
-  distance = 28,
+  distance = 22,
 }) => {
   const offset = getOffsets(direction, distance);
 
@@ -70,7 +70,7 @@ interface StaggerGridProps {
 export const StaggerGrid: React.FC<StaggerGridProps> = ({
   children,
   className = '',
-  stagger = 0.08,
+  stagger = 0.07,
 }) => {
   return (
     <motion.div
@@ -81,9 +81,7 @@ export const StaggerGrid: React.FC<StaggerGridProps> = ({
         hidden: { opacity: 0.1 },
         visible: {
           opacity: 1,
-          transition: {
-            staggerChildren: stagger,
-          },
+          transition: { staggerChildren: stagger },
         },
       }}
       className={className}
@@ -100,13 +98,13 @@ export const StaggerItem: React.FC<{ children: React.ReactNode; className?: stri
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 24, scale: 0.97 },
+        hidden: { opacity: 0, y: 20, scale: 0.975 },
         visible: {
           opacity: 1,
           y: 0,
           scale: 1,
           transition: {
-            duration: 0.55,
+            duration: 0.5,
             ease: [0.22, 1, 0.36, 1],
           },
         },
@@ -119,26 +117,12 @@ export const StaggerItem: React.FC<{ children: React.ReactNode; className?: stri
 };
 
 /**
- * Seamless Aurora Glow Veil between sections (replaces hard horizontal border lines).
+ * Pure invisible spacing bridge (zero lines, zero clipped edges, pure smooth breath).
+ * Soft ambient lighting comes from the continuous fixed page backdrop instead.
  */
 export const SeamlessAuroraBridge: React.FC<{
   variant?: 'cyan-left' | 'cobalt-right' | 'center';
   className?: string;
-}> = ({ variant = 'center', className = '' }) => {
-  const glowStyle =
-    variant === 'cyan-left'
-      ? 'bg-[radial-gradient(ellipse_55%_100%_at_22%_50%,rgba(0,242,254,0.10),rgba(79,124,255,0.05)_48%,transparent_80%)]'
-      : variant === 'cobalt-right'
-      ? 'bg-[radial-gradient(ellipse_55%_100%_at_78%_50%,rgba(99,102,241,0.11),rgba(0,242,254,0.05)_48%,transparent_80%)]'
-      : 'bg-[radial-gradient(ellipse_60%_100%_at_50%_50%,rgba(0,242,254,0.08),rgba(99,102,241,0.06)_50%,transparent_82%)]';
-
-  return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none relative w-full h-16 sm:h-24 -my-8 sm:-my-12 z-0 overflow-hidden ${className}`}
-    >
-      <div className={`w-full h-full blur-2xl opacity-80 ${glowStyle}`} />
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-gradient-to-r from-transparent via-[#00F2FE]/18 via-50% via-[#6366F1]/18 to-transparent" />
-    </div>
-  );
+}> = ({ className = '' }) => {
+  return <div aria-hidden="true" className={`w-full h-12 sm:h-20 ${className}`} />;
 };

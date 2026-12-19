@@ -210,9 +210,6 @@ export const EngineeringPipeline: React.FC = () => {
         </ScrollReveal>
 
         <div className="relative">
-          {/* Connecting aurora line on desktop */}
-          <div className="hidden lg:block absolute top-11 left-8 right-8 h-px bg-gradient-to-r from-[#00F2FE]/40 via-[#4F7CFF]/40 to-[#6366F1]/40 pointer-events-none" />
-
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {WORKFLOW_PHASES.map((item) => {
               const Icon = item.icon;
