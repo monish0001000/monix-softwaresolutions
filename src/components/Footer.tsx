@@ -38,7 +38,9 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate, onOpenInquiry 
   };
 
   return (
-    <footer className="bg-[#050B14] text-[#F8FAFC] border-t border-white/[0.08] pt-12 sm:pt-16 pb-10 relative overflow-hidden selection:bg-[#00F2FE]/30 selection:text-white">
+    <footer className="bg-gradient-to-b from-[#03050A] via-[#040712] to-[#020308] text-[#F0F6FC] pt-14 sm:pt-18 pb-10 relative overflow-hidden selection:bg-cyan-400/30 selection:text-white">
+      <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#00F2FE]/25 via-50% via-[#6366F1]/25 to-transparent" />
+      <div className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[720px] h-[200px] bg-[radial-gradient(ellipse_at_center,rgba(0,242,254,0.08),rgba(79,124,255,0.05)_50%,transparent_75%)] blur-2xl" />
       <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Operational Status Beacon Bar */}

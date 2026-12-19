@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Check, ShieldCheck, Clock, ArrowRight } from 'lucide-react';
+import { Check, ShieldCheck, Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { Language } from '../types';
+import { ScrollReveal } from './ScrollReveal';
 
 interface CostCalculatorProps {
   lang?: Language;
@@ -103,16 +104,12 @@ export const CostCalculator: React.FC<CostCalculatorProps> = ({
     );
   };
 
-  const calculateTotal = () => {
-    const base = currentConfig[scale].price;
-    const featuresCost = selectedFeatures.reduce((acc, featId) => {
+  const totalEstimate =
+    currentConfig[scale].price +
+    selectedFeatures.reduce((acc, featId) => {
       const feat = currentConfig.features.find((f) => f.id === featId);
       return acc + (feat ? feat.price : 0);
     }, 0);
-    return base + featuresCost;
-  };
-
-  const totalEstimate = calculateTotal();
 
   const handleRequestQuote = () => {
     const featNames = selectedFeatures
@@ -129,174 +126,172 @@ export const CostCalculator: React.FC<CostCalculatorProps> = ({
   };
 
   return (
-    <section id="pricing-calculator" className="relative w-full bg-[#050B14] text-[#F8FAFC] py-20 sm:py-28 border-t border-white/[0.06]">
+    <section id="pricing-calculator" className="relative w-full text-[#F0F6FC] py-20 sm:py-28">
       <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10 sm:mb-12">
-          <p className="text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-2">
-            Transparent Pricing
-          </p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#F8FAFC] tracking-tight">
-            Estimate your project cost in seconds.
+        <ScrollReveal direction="up" className="max-w-2xl mb-10 sm:mb-14">
+          <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Transparent Pricing</span>
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-bold text-[#F0F6FC] tracking-tight">
+            Estimate your project cost <span className="aurora-text">in seconds.</span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-400 mt-3 leading-relaxed">
-            Pick what you need below to see an instant ballpark budget before we talk.
+          <p className="text-sm sm:text-base text-slate-300/80 mt-3 leading-relaxed">
+            Pick what you need below to see an instant estimate before we talk.
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Options Column */}
-          <div className="lg:col-span-8 space-y-6 p-6 sm:p-8 rounded-2xl bg-[#0B0F19]/70 border border-white/[0.08]">
-            {/* Step 1: Service Category */}
-            <div>
-              <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-3">
-                1. What are you looking for?
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {[
-                  { id: 'web', name: 'Website' },
-                  { id: 'mobile', name: 'Mobile App' },
-                  { id: 'internship', name: 'AI Internship' },
-                  { id: 'project', name: 'IEEE Project' },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => handleCategoryChange(item.id as ServiceCategoryKey)}
-                    className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all border cursor-pointer text-center ${
-                      serviceType === item.id
-                        ? 'bg-white text-slate-950 border-white'
-                        : 'bg-[#07090E]/60 text-slate-400 border-white/[0.08] hover:border-white/20 hover:text-white'
-                    }`}
-                  >
-                    {item.name}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Step 2: Plan Tier */}
-            <div>
-              <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-3">
-                2. Choose a plan
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {[
-                  { id: 'starter', title: 'Starter', cfg: currentConfig.starter },
-                  { id: 'pro', title: 'Recommended', cfg: currentConfig.pro },
-                  { id: 'enterprise', title: 'Custom Scale', cfg: currentConfig.enterprise },
-                ].map((tier) => (
-                  <button
-                    key={tier.id}
-                    onClick={() => setScale(tier.id as ScaleTierKey)}
-                    className={`p-4 rounded-xl text-left transition-all border cursor-pointer flex flex-col justify-between ${
-                      scale === tier.id
-                        ? 'bg-[#00F2FE]/10 border-[#00F2FE]/60'
-                        : 'bg-[#07090E]/60 border-white/[0.08] hover:border-white/20'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-bold text-white">{tier.title}</span>
-                        {scale === tier.id && <Check className="w-4 h-4 text-[#00F2FE] shrink-0" />}
-                      </div>
-                      <p className="text-xs text-slate-400 leading-snug">{tier.cfg.label}</p>
-                    </div>
-                    <div className="mt-3 pt-2.5 border-t border-white/[0.06] text-[#00F2FE] text-sm font-bold">
-                      ₹{tier.cfg.price.toLocaleString('en-IN')}
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Step 3: Optional Add-ons */}
-            <div>
-              <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-3">
-                3. Optional add-ons
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {currentConfig.features.map((feat) => {
-                  const isChecked = selectedFeatures.includes(feat.id);
-                  return (
+        <ScrollReveal direction="scale" delay={0.08}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-8 space-y-6 p-6 sm:p-8 rounded-3xl aurora-card aurora-border-glow">
+              <div>
+                <label className="text-xs font-semibold text-cyan-200 uppercase tracking-wider block mb-3">
+                  1. What are you looking for?
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {[
+                    { id: 'web', name: 'Website' },
+                    { id: 'mobile', name: 'Mobile App' },
+                    { id: 'internship', name: 'AI Internship' },
+                    { id: 'project', name: 'IEEE Project' },
+                  ].map((item) => (
                     <button
-                      key={feat.id}
-                      onClick={() => toggleFeature(feat.id)}
-                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
-                        isChecked
-                          ? 'bg-white/[0.06] border-[#00F2FE]/40 text-white'
-                          : 'bg-[#07090E]/40 border-white/[0.06] text-slate-400 hover:border-white/20 hover:text-slate-200'
+                      key={item.id}
+                      onClick={() => handleCategoryChange(item.id as ServiceCategoryKey)}
+                      className={`px-3 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-center ${
+                        serviceType === item.id
+                          ? 'aurora-btn-primary'
+                          : 'bg-[#03050A]/55 text-slate-300 border border-white/10 hover:border-cyan-400/35 hover:text-white'
                       }`}
                     >
-                      <div className="flex items-center space-x-2.5 min-w-0">
-                        <div
-                          className={`w-4 h-4 rounded flex items-center justify-center shrink-0 transition-colors ${
-                            isChecked ? 'bg-[#00F2FE] text-[#07090E]' : 'border border-slate-600'
-                          }`}
-                        >
-                          {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
-                        </div>
-                        <span className="text-xs sm:text-sm font-medium truncate">{feat.name}</span>
-                      </div>
-                      <span className="text-xs font-semibold text-slate-300 shrink-0">
-                        +₹{feat.price.toLocaleString('en-IN')}
-                      </span>
+                      {item.name}
                     </button>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
-            </div>
-          </div>
 
-          {/* Estimate Summary Panel */}
-          <div className="lg:col-span-4">
-            <div className="p-6 sm:p-7 rounded-2xl bg-[#0B0F19] border border-white/[0.1] space-y-5 lg:sticky lg:top-24">
               <div>
-                <p className="text-xs font-semibold text-[#00F2FE] uppercase tracking-wider">
-                  Estimated Total
-                </p>
-                <div className="mt-2 flex items-baseline space-x-2">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                    ₹{totalEstimate.toLocaleString('en-IN')}
-                  </span>
-                  <span className="text-xs text-slate-400">approx.</span>
+                <label className="text-xs font-semibold text-cyan-200 uppercase tracking-wider block mb-3">
+                  2. Choose a plan
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {[
+                    { id: 'starter', title: 'Starter', cfg: currentConfig.starter },
+                    { id: 'pro', title: 'Recommended', cfg: currentConfig.pro },
+                    { id: 'enterprise', title: 'Custom Scale', cfg: currentConfig.enterprise },
+                  ].map((tier) => (
+                    <button
+                      key={tier.id}
+                      onClick={() => setScale(tier.id as ScaleTierKey)}
+                      className={`p-4 rounded-2xl text-left transition-all border cursor-pointer flex flex-col justify-between ${
+                        scale === tier.id
+                          ? 'bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border-[#00F2FE]/55 shadow-[0_10px_28px_-12px_rgba(0,242,254,0.35)]'
+                          : 'bg-[#03050A]/50 border-white/10 hover:border-white/25'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-sm font-bold text-white">{tier.title}</span>
+                          {scale === tier.id && <Check className="w-4 h-4 text-[#00F2FE] shrink-0" />}
+                        </div>
+                        <p className="text-xs text-slate-300/80 leading-snug">{tier.cfg.label}</p>
+                      </div>
+                      <div className="mt-3 pt-2.5 border-t border-white/[0.08] text-[#00F2FE] text-sm font-bold">
+                        ₹{tier.cfg.price.toLocaleString('en-IN')}
+                      </div>
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#07090E]/70 border border-white/[0.06] space-y-2 text-xs">
-                <div className="flex justify-between text-slate-300 pb-2 border-b border-white/[0.06]">
-                  <span className="truncate pr-2">{currentConfig.name}</span>
-                  <span className="text-white font-semibold shrink-0">₹{currentConfig[scale].price.toLocaleString('en-IN')}</span>
-                </div>
-                <div className="flex justify-between text-slate-400">
-                  <span>Add-ons ({selectedFeatures.length})</span>
-                  <span className="text-white">
-                    +₹{selectedFeatures
-                      .reduce((acc, fId) => acc + (currentConfig.features.find((f) => f.id === fId)?.price || 0), 0)
-                      .toLocaleString('en-IN')}
-                  </span>
+              <div>
+                <label className="text-xs font-semibold text-cyan-200 uppercase tracking-wider block mb-3">
+                  3. Optional add-ons
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {currentConfig.features.map((feat) => {
+                    const isChecked = selectedFeatures.includes(feat.id);
+                    return (
+                      <button
+                        key={feat.id}
+                        onClick={() => toggleFeature(feat.id)}
+                        className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                          isChecked
+                            ? 'bg-gradient-to-r from-cyan-400/12 to-indigo-500/10 border-[#00F2FE]/45 text-white'
+                            : 'bg-[#03050A]/45 border-white/[0.08] text-slate-300/80 hover:border-white/20 hover:text-white'
+                        }`}
+                      >
+                        <div className="flex items-center space-x-2.5 min-w-0">
+                          <div
+                            className={`w-4 h-4 rounded flex items-center justify-center shrink-0 transition-colors ${
+                              isChecked ? 'bg-[#00F2FE] text-[#03050A]' : 'border border-slate-500'
+                            }`}
+                          >
+                            {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
+                          </div>
+                          <span className="text-xs sm:text-sm font-medium truncate">{feat.name}</span>
+                        </div>
+                        <span className="text-xs font-semibold text-cyan-200 shrink-0">
+                          +₹{feat.price.toLocaleString('en-IN')}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
+            </div>
 
-              <div className="space-y-2 text-xs text-slate-400">
-                <div className="flex items-center space-x-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>No hidden fees • 100% code ownership</span>
+            <div className="lg:col-span-4">
+              <div className="p-6 sm:p-8 rounded-3xl aurora-card aurora-border-glow space-y-5 lg:sticky lg:top-24">
+                <div>
+                  <p className="text-xs font-semibold text-[#00F2FE] uppercase tracking-wider">
+                    Estimated Total
+                  </p>
+                  <div className="mt-2 flex items-baseline space-x-2">
+                    <span className="text-3xl sm:text-4xl font-extrabold aurora-text tracking-tight">
+                      ₹{totalEstimate.toLocaleString('en-IN')}
+                    </span>
+                    <span className="text-xs text-slate-400">approx.</span>
+                  </div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Clock className="w-4 h-4 text-[#00F2FE] shrink-0" />
-                  <span>Detailed quote sent within 2 hours</span>
+
+                <div className="p-4 rounded-2xl bg-[#03050A]/65 border border-white/[0.08] space-y-2 text-xs">
+                  <div className="flex justify-between text-slate-300 pb-2 border-b border-white/[0.06]">
+                    <span className="truncate pr-2">{currentConfig.name}</span>
+                    <span className="text-white font-semibold shrink-0">₹{currentConfig[scale].price.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className="flex justify-between text-slate-400">
+                    <span>Add-ons ({selectedFeatures.length})</span>
+                    <span className="text-cyan-200 font-semibold">
+                      +₹{selectedFeatures
+                        .reduce((acc, fId) => acc + (currentConfig.features.find((f) => f.id === fId)?.price || 0), 0)
+                        .toLocaleString('en-IN')}
+                    </span>
+                  </div>
                 </div>
+
+                <div className="space-y-2 text-xs text-slate-300/90">
+                  <div className="flex items-center space-x-2">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>No hidden fees • 100% code ownership</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Clock className="w-4 h-4 text-[#00F2FE] shrink-0" />
+                    <span>Detailed quote sent within 2 hours</span>
+                  </div>
+                </div>
+
+                <button
+                  onClick={handleRequestQuote}
+                  className="aurora-btn-primary w-full py-3.5 px-5 rounded-full font-bold text-sm flex items-center justify-center space-x-2 cursor-pointer"
+                >
+                  <span>Get Exact Quote</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
               </div>
-
-              <button
-                onClick={handleRequestQuote}
-                className="w-full py-3 px-5 rounded-full bg-white hover:bg-cyan-50 text-slate-950 font-semibold text-sm transition-all flex items-center justify-center space-x-2 cursor-pointer"
-              >
-                <span>Get Exact Quote</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

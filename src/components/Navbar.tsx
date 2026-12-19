@@ -77,20 +77,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center space-x-2.5 sm:space-x-3 group cursor-pointer origin-left"
             title="MONIX Enterprise & AI Software Solutions"
           >
-            {/* Subtle Glowing Logo Icon */}
-            <div className="relative w-7 sm:w-8 h-7 sm:h-8 rounded-full p-[1px] bg-gradient-to-tr from-[#00F2FE] via-[#6366F1] to-[#00F2FE] shadow-[0_0_14px_rgba(0,242,254,0.45)] group-hover:shadow-[0_0_20px_rgba(0,242,254,0.7)] transition-all duration-300">
-              <div className="w-full h-full rounded-full bg-[#07090E] flex items-center justify-center p-1 overflow-hidden">
-                <img
-                  src="/assets/logo.webp"
-                  alt="MONIX"
-                  width={24}
-                  height={24}
-                  className="w-full h-full object-contain filter brightness-0 invert group-hover:scale-110 transition-transform duration-300"
-                  onError={(e) => {
-                    (e.target as HTMLElement).style.display = 'none';
-                  }}
-                />
-              </div>
+            {/* Crisp Circular MONIX Logo Icon */}
+            <div className="relative w-8 sm:w-9 h-8 sm:h-9 rounded-full overflow-hidden ring-1 ring-cyan-300/40 shadow-[0_0_16px_rgba(0,242,254,0.35)] group-hover:ring-cyan-300/80 group-hover:shadow-[0_0_24px_rgba(0,242,254,0.55)] transition-all duration-300 shrink-0">
+              <img
+                src="/assets/favicon-64.png"
+                alt="MONIX"
+                width={36}
+                height={36}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
             </div>
 
             {/* Dynamic Gradient Typography */}

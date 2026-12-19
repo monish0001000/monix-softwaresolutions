@@ -12,8 +12,10 @@ import {
   Code2,
   ShieldCheck,
   Rocket,
+  Sparkles,
 } from 'lucide-react';
 import { Language, PageView } from '../types';
+import { ScrollReveal, StaggerGrid, StaggerItem } from './ScrollReveal';
 
 export interface ServicesSectionProps {
   lang?: Language;
@@ -28,6 +30,7 @@ interface ServiceItem {
   description: string;
   icon: React.ComponentType<{ className?: string }>;
   view: PageView;
+  accent: string;
 }
 
 interface WorkflowPhase {
@@ -45,6 +48,7 @@ const SERVICES: ServiceItem[] = [
     description: 'Fast, mobile-ready websites and company portals designed to turn visitors into customers.',
     icon: Globe,
     view: 'web-development',
+    accent: 'from-cyan-400/20 to-sky-500/10',
   },
   {
     id: 'mobile-apps',
@@ -53,6 +57,7 @@ const SERVICES: ServiceItem[] = [
     description: 'Smooth Android and iOS applications built for e-commerce, bookings, and startups.',
     icon: Smartphone,
     view: 'mobile-applications',
+    accent: 'from-blue-400/20 to-indigo-500/10',
   },
   {
     id: 'ai-tech',
@@ -61,6 +66,7 @@ const SERVICES: ServiceItem[] = [
     description: 'Smart chatbots, document search, and workflow automation tailored to your business.',
     icon: Cpu,
     view: 'ai-internships',
+    accent: 'from-cyan-400/20 to-indigo-500/10',
   },
   {
     id: 'ui-ux',
@@ -69,6 +75,7 @@ const SERVICES: ServiceItem[] = [
     description: 'Clean, modern interfaces and interactive prototypes that feel effortless to use.',
     icon: Palette,
     view: 'web-development',
+    accent: 'from-indigo-400/20 to-violet-500/10',
   },
   {
     id: 'custom-software',
@@ -77,6 +84,7 @@ const SERVICES: ServiceItem[] = [
     description: 'Scalable dashboards, billing tools, and internal SaaS platforms built for reliability.',
     icon: Server,
     view: 'web-development',
+    accent: 'from-sky-400/20 to-blue-500/10',
   },
   {
     id: 'project-doc',
@@ -85,6 +93,7 @@ const SERVICES: ServiceItem[] = [
     description: 'Live AI internships and final-year IEEE projects with full code, report, and mentorship.',
     icon: FileText,
     view: 'academic-projects',
+    accent: 'from-emerald-400/20 to-cyan-500/10',
   },
 ];
 
@@ -135,49 +144,49 @@ const ServiceCard: React.FC<{
     <div
       onMouseMove={handleMouseMove}
       onClick={() => {
-        if (onNavigate) {
-          onNavigate(service.view);
-        } else if (onOpenInquiry) {
-          onOpenInquiry(service.title);
-        }
+        if (onNavigate) onNavigate(service.view);
+        else if (onOpenInquiry) onOpenInquiry(service.title);
       }}
-      className="group relative rounded-2xl p-6 sm:p-7 bg-[#0B0F19]/60 border border-white/[0.08] hover:border-[#00F2FE]/40 transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1 cursor-pointer"
+      className="group aurora-card aurora-border-glow relative rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col justify-between overflow-hidden cursor-pointer h-full"
     >
       <motion.div
-        className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="pointer-events-none absolute -inset-px rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{
           background: useMotionTemplate`
             radial-gradient(
-              260px circle at ${mouseX}px ${mouseY}px,
-              rgba(0, 242, 254, 0.10),
-              transparent 70%
+              320px circle at ${mouseX}px ${mouseY}px,
+              rgba(0, 242, 254, 0.14),
+              rgba(79, 124, 255, 0.06) 45%,
+              transparent 75%
             )
           `,
         }}
       />
 
       <div className="relative z-10">
-        <div className="flex items-center justify-between mb-5">
-          <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-[#00F2FE] group-hover:bg-[#00F2FE]/10 group-hover:border-[#00F2FE]/30 transition-all duration-300">
+        <div className="flex items-center justify-between mb-6">
+          <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${service.accent} border border-white/10 flex items-center justify-center text-[#00F2FE] group-hover:scale-110 transition-transform duration-300 shadow-[0_8px_24px_-8px_rgba(0,242,254,0.35)]`}>
             <Icon className="w-5 h-5" />
           </div>
-          <span className="text-xs font-medium text-slate-400 group-hover:text-cyan-300 transition-colors">
+          <span className="aurora-pill text-[11px] font-semibold px-3 py-1 rounded-full">
             {service.priceHint}
           </span>
         </div>
 
-        <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight group-hover:text-[#00F2FE] transition-colors">
+        <h3 className="text-lg sm:text-xl font-bold text-[#F0F6FC] tracking-tight group-hover:text-cyan-200 transition-colors">
           {service.title}
         </h3>
 
-        <p className="text-sm text-slate-400 leading-relaxed mt-2">
+        <p className="text-sm text-slate-300/80 leading-relaxed mt-2.5">
           {service.description}
         </p>
       </div>
 
-      <div className="relative z-10 mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-white transition-colors">
-        <span>Explore details</span>
-        <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#00F2FE] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+      <div className="relative z-10 mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-slate-300 group-hover:text-[#00F2FE] transition-colors">
+        <span>Explore solution</span>
+        <div className="w-7 h-7 rounded-full bg-white/[0.05] group-hover:bg-[#00F2FE] group-hover:text-[#03050A] flex items-center justify-center transition-all duration-300">
+          <ArrowUpRight className="w-4 h-4" />
+        </div>
       </div>
     </div>
   );
@@ -185,47 +194,50 @@ const ServiceCard: React.FC<{
 
 export const EngineeringPipeline: React.FC = () => {
   return (
-    <section id="pipeline" className="relative w-full bg-[#050B14] text-white py-20 sm:py-28 border-t border-white/[0.06]">
+    <section id="pipeline" className="relative w-full text-white py-20 sm:py-28">
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12 sm:mb-14">
-          <p className="text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-2">
-            How We Work
-          </p>
-          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-            From idea to live launch in 4 simple steps.
+        <ScrollReveal direction="up" className="max-w-2xl mb-12 sm:mb-16">
+          <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>How We Work</span>
+          </span>
+          <h3 className="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+            From idea to <span className="aurora-text">live launch</span> in 4 simple steps.
           </h3>
-          <p className="text-sm sm:text-base text-slate-400 mt-3 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-300/80 mt-3 leading-relaxed">
             A clear, transparent process with zero guesswork and regular live previews.
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {WORKFLOW_PHASES.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.phase}
-                className="group rounded-2xl p-6 bg-[#0B0F19]/60 border border-white/[0.08] hover:border-white/20 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="text-xs font-semibold text-[#00F2FE] tracking-wider">
-                      STEP {item.phase}
-                    </span>
-                    <div className="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center text-slate-400 group-hover:text-white transition-colors">
-                      <Icon className="w-4 h-4" />
+        <div className="relative">
+          {/* Connecting aurora line on desktop */}
+          <div className="hidden lg:block absolute top-11 left-8 right-8 h-px bg-gradient-to-r from-[#00F2FE]/40 via-[#4F7CFF]/40 to-[#6366F1]/40 pointer-events-none" />
+
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {WORKFLOW_PHASES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <StaggerItem key={item.phase}>
+                  <div className="aurora-card relative rounded-2xl sm:rounded-3xl p-6 sm:p-7 h-full flex flex-col">
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="text-xs font-bold tracking-widest text-[#00F2FE] bg-[#03050A]/80 px-2.5 py-1 rounded-full border border-[#00F2FE]/25">
+                        {item.phase}
+                      </span>
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border border-white/10 flex items-center justify-center text-cyan-200">
+                        <Icon className="w-4.5 h-4.5" />
+                      </div>
                     </div>
+                    <h4 className="text-lg font-bold text-white tracking-tight">
+                      {item.title}
+                    </h4>
+                    <p className="text-sm text-slate-300/80 leading-relaxed mt-2">
+                      {item.description}
+                    </p>
                   </div>
-                  <h4 className="text-lg font-bold text-white tracking-tight">
-                    {item.title}
-                  </h4>
-                  <p className="text-sm text-slate-400 leading-relaxed mt-2">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+                </StaggerItem>
+              );
+            })}
+          </StaggerGrid>
         </div>
       </div>
     </section>
@@ -237,34 +249,36 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onOpenInquiryWithService,
 }) => {
   return (
-    <section id="services" className="relative w-full bg-[#050B14] text-white py-20 sm:py-28 border-t border-white/[0.06]">
+    <section id="services" className="relative w-full text-white pt-16 sm:pt-24 pb-20 sm:pb-28">
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 sm:mb-14">
+        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-2">
-              What We Do
-            </p>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-              Everything you need to build, launch, and grow.
+            <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>What We Do</span>
+            </span>
+            <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-[1.15]">
+              Everything you need to <span className="aurora-text">build, launch, and grow.</span>
             </h2>
           </div>
-          <p className="text-slate-400 text-sm sm:text-base max-w-md leading-relaxed">
-            Whether you are launching a business, automating with AI, or completing an IEEE project, we make it simple.
+          <p className="text-slate-300/80 text-sm sm:text-base max-w-md leading-relaxed">
+            Whether you are launching a business, automating with AI, or completing an IEEE project, we make it effortless.
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {SERVICES.map((service) => (
-            <ServiceCard
-              key={service.id}
-              service={service}
-              onNavigate={onNavigate}
-              onOpenInquiry={(title) =>
-                onOpenInquiryWithService && onOpenInquiryWithService(title)
-              }
-            />
+            <StaggerItem key={service.id}>
+              <ServiceCard
+                service={service}
+                onNavigate={onNavigate}
+                onOpenInquiry={(title) =>
+                  onOpenInquiryWithService && onOpenInquiryWithService(title)
+                }
+              />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

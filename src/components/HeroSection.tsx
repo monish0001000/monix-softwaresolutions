@@ -74,7 +74,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="hero"
-      className="relative min-h-[100dvh] lg:h-[100dvh] w-full flex flex-col justify-center items-center overflow-hidden bg-[#07090E] text-white pt-14 md:pt-16 snap-section"
+      className="relative min-h-[100dvh] lg:h-[100dvh] w-full flex flex-col justify-center items-center overflow-hidden bg-[#03050A] text-white pt-14 md:pt-16"
     >
       {/* =========================================================================
           1. RESPONSIVE BACKGROUND VIDEOS (Native Hardware-Accelerated Looping)
@@ -110,7 +110,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           2. VIGNETTE & CONTRAST OVERLAY (Balanced for High Brightness & Legibility)
           ========================================================================= */}
       <div 
-        className="absolute inset-0 bg-gradient-to-b from-[#07090E]/75 via-[#07090E]/30 to-[#07090E]/90 z-10 pointer-events-none" 
+        className="absolute inset-0 bg-gradient-to-b from-[#03050A]/75 via-[#03050A]/25 to-[#03050A]/92 z-10 pointer-events-none" 
       />
 
       {/* Subtle Matrix Ambient Mesh Layer */}
@@ -231,8 +231,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       </div>
 
-      {/* Bottom Vignette Fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#07090E] via-[#07090E]/80 to-transparent pointer-events-none z-10" />
+      {/* Bottom Vignette Fade — melts seamlessly into #03050A canvas */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 sm:h-44 bg-gradient-to-t from-[#03050A] via-[#03050A]/80 to-transparent pointer-events-none z-10" />
     </section>
   );
 };

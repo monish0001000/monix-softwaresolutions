@@ -378,12 +378,9 @@ export const AboutUsDeepDive: React.FC<AboutUsDeepDiveProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#07090E] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 font-sans relative overflow-hidden pb-24">
-      {/* Subtle Mesh Background Grids & Ambient Glow Lights */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-      
-      {/* Top Ambient Glow Spotlights */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-gradient-to-b from-[#00F2FE]/15 via-[#6366F1]/10 to-transparent blur-[140px]" />
+    <div className="min-h-screen monix-aurora-canvas text-[#F0F6FC] selection:bg-cyan-400/30 selection:text-cyan-100 font-sans relative overflow-hidden pb-24">
+      {/* Top Ambient Aurora Glow Spotlights */}
+      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-gradient-to-b from-[#00F2FE]/12 via-[#4F7CFF]/10 to-transparent blur-[140px]" />
       <div className="pointer-events-none absolute top-[35%] -left-32 w-[500px] h-[500px] bg-cyan-600/10 blur-[150px]" />
       <div className="pointer-events-none absolute top-[65%] -right-32 w-[550px] h-[550px] bg-indigo-600/10 blur-[160px]" />
 

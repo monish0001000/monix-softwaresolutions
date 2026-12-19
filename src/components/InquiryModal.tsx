@@ -3,10 +3,11 @@ import {
   X, Check, Upload, Sparkles, Send, ShieldCheck, ArrowRight, ArrowLeft, 
   Copy, FileText, AlertCircle, MessageCircle, Lock, RefreshCw, Trash2,
   Award, Clock, CheckCircle2, Zap, Star, PartyPopper, Mail, User, Phone,
-  Layers, ChevronRight, Terminal
+  Layers, ChevronRight, Terminal, Building2
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Language, InquiryFormData } from '../types';
+import { dispatchInquiry } from '../config/contact';
 import { translations } from '../data/translations';
 import { WEB_CATEGORIES, MOBILE_CATEGORIES, INTERNSHIP_PROGRAMS, PROJECT_CATEGORIES } from '../data/content';
 
@@ -22,8 +23,10 @@ interface FormErrors {
   name?: string;
   phone?: string;
   email?: string;
+  company?: string;
   captcha?: string;
   requirement?: string;
+  submit?: string;
 }
 
 export const InquiryModal: React.FC<InquiryModalProps> = ({
@@ -54,6 +57,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
     name: '',
     phone: '',
     email: '',
+    company: '',
     service: preselectedService,
     category: preselectedCategory || WEB_CATEGORIES[0],
     budget: '₹4,999 - ₹10,000 (Standard)',
@@ -88,6 +92,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
         name: '',
         phone: '',
         email: '',
+        company: '',
         service: preselectedService || 'Website Development',
         category: preselectedCategory || WEB_CATEGORIES[0],
         budget: preselectedService === 'Mobile Applications' ? '₹7,999 - ₹15,000' : '₹4,999 - ₹10,000',
@@ -231,7 +236,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (honeypot.trim() !== '') {
@@ -239,7 +244,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
       return;
     }
 
-    // Rate Limiting Cooldown Check (30 seconds)
+    // Rate Limiting Cooldown Check (30 seconds client-side)
     const lastSubTime = localStorage.getItem('monix_last_inquiry_time');
     if (lastSubTime) {
       const elapsed = Date.now() - parseInt(lastSubTime, 10);
@@ -247,7 +252,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
         const remainingSecs = Math.ceil((30000 - elapsed) / 1000);
         setErrors(prev => ({
           ...prev,
-          captcha: `Rate limit active: Please wait ${remainingSecs}s before sending another inquiry.`
+          submit: `Rate limit active: Please wait ${remainingSecs}s before submitting another inquiry.`
         }));
         return;
       }
@@ -255,86 +260,75 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
 
     if (!validateStep3()) return;
 
-    localStorage.setItem('monix_last_inquiry_time', Date.now().toString());
     setSubmitting(true);
-
-    const generatedId = `MONIX-${Math.floor(100000 + Math.random() * 900000)}`;
-    setRefId(generatedId);
-
-    // Telegram & Google Sheet Dispatch Configuration
-    const TELEGRAM_BOT_TOKEN = "8251796240:AAGPRIAZH50aUl6Vlmtu1ZKOFmANOiH2lYc";
-    const TELEGRAM_CHAT_ID = "-1003676902980";
-    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzB_OxIcpvXWgqw2hkoDc9u8mrROqsvgRURUhd1l-G5MMQ4n30fxt-ch7C_njXYrXgU1A/exec";
-    const GOOGLE_SHEET_VIEW_URL = "https://docs.google.com/spreadsheets/d/1TTbSQXCOWDICz3EZw_E8BeQdWI17oyonYGyZlS-jGI4/edit?usp=sharing";
-
-    const escapeHtml = (str: string) => (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-    // 1. Dispatch to Google Sheet Web App
-    const sheetPayload = {
-      ticketId: generatedId,
-      timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      programType: formData.category || formData.service || "General Inquiry",
-      program: formData.service || formData.category || "General Inquiry",
-      dynamicVal: `[Ticket: ${generatedId}] ` + (formData.budget || ""),
-      message: `Inquiry Ticket Ref: ${generatedId} | Details: ${formData.requirement || "None"}`,
-      source: `Inquiry Modal (${generatedId})`,
-      url: window.location.href
-    };
+    setErrors(prev => ({ ...prev, submit: undefined }));
 
     try {
-      const payloadString = JSON.stringify(sheetPayload);
-      if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
-        const blob = new Blob([payloadString], { type: 'text/plain;charset=utf-8' });
-        navigator.sendBeacon(GOOGLE_SHEET_WEBAPP_URL, blob);
-      } else {
-        fetch(GOOGLE_SHEET_WEBAPP_URL, {
+      const payload = {
+        fullName: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        company: formData.company || '',
+        service: `${formData.service} (${formData.category || 'General'})`,
+        budget: formData.budget,
+        message: (formData.requirement || 'No additional scope specified.') +
+          (formData.timeline ? ` | Timeline: ${formData.timeline}` : '') +
+          (formData.documentName ? ` | Attachment: ${formData.documentName}` : ''),
+        sourcePage: typeof window !== 'undefined' ? window.location.pathname || '/' : '/',
+        honeypot: honeypot
+      };
+
+      // On static hosting (Firebase Hosting), /api/inquiry is unavailable — fall back seamlessly to client dispatch
+      let handledByApi = false;
+      try {
+        const response = await fetch('/api/inquiry', {
           method: 'POST',
-          mode: 'no-cors',
-          cache: 'no-cache',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: payloadString
-        }).catch(() => {});
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const contentType = response.headers.get('content-type') || '';
+        if (response.ok && contentType.includes('application/json')) {
+          const data = await response.json();
+          if (data.success) {
+            handledByApi = true;
+            localStorage.setItem('monix_last_inquiry_time', Date.now().toString());
+            setRefId(data.inquiryId || `MNX-${Math.floor(100000 + Math.random() * 900000)}`);
+            setSubmitting(false);
+            setSubmitted(true);
+            fireGrandCelebration();
+          }
+        }
+      } catch {
+        handledByApi = false;
       }
-    } catch {
-      // Safe fallback
-    }
 
-    // 2. Dispatch to Telegram Bot
-    const telegramText = `
-🌟 <b>New Website Enquiry Received!</b> 🌟
-━━━━━━━━━━━━━━━━━━
-🎫 <b>Inquiry Reference Ticket ID:</b> <code>${generatedId}</code>
-📝 <b>Source / Category:</b> ${escapeHtml(formData.category || formData.service)}
-💼 <b>Service / Program:</b> ${escapeHtml(formData.service || formData.category)}
-✏️ <b>Target Timeline:</b> ${escapeHtml(formData.timeline || 'Standard')}
-👤 <b>Client Name:</b> ${escapeHtml(formData.name)}
-📞 <b>WhatsApp Phone:</b> +91 ${escapeHtml(formData.phone)}
-📧 <b>Email Address:</b> ${escapeHtml(formData.email)}
-💰 <b>Estimated Budget:</b> ${escapeHtml(formData.budget)}
-🕒 <b>Time (IST):</b> ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
-📊 <b>Google Sheet:</b> <a href="${GOOGLE_SHEET_VIEW_URL}">Open Leads Database ↗</a>
-━━━━━━━━━━━━━━━━━━
-    `.trim();
-
-    fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: TELEGRAM_CHAT_ID,
-        text: telegramText,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true
-      })
-    }).catch(err => console.error('Telegram notification dispatch error:', err));
-
-    setTimeout(() => {
+      if (!handledByApi) {
+        const fallbackTicket = `MNX-${Math.floor(100000 + Math.random() * 900000)}`;
+        await dispatchInquiry({
+          ticketId: fallbackTicket,
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company || '',
+          category: `${formData.service} (${formData.category || 'General'})`,
+          budget: formData.budget,
+          message: payload.message,
+          source: 'Inquiry Modal Popup',
+        });
+        localStorage.setItem('monix_last_inquiry_time', Date.now().toString());
+        setRefId(fallbackTicket);
+        setSubmitting(false);
+        setSubmitted(true);
+        fireGrandCelebration();
+      }
+    } catch (err: any) {
+      console.error('Inquiry submission network error:', err);
       setSubmitting(false);
-      setSubmitted(true);
-      fireGrandCelebration();
-    }, 1200);
+      setErrors(prev => ({
+        ...prev,
+        submit: 'Network error communicating with the server. Please check your connection and retry.'
+      }));
+    }
   };
 
   const copyRefId = () => {
@@ -522,7 +516,9 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                 <div className="grid grid-cols-2 gap-2.5 text-xs font-mono">
                   <div>
                     <span className="text-slate-400 block text-[10px]">Client / Org</span>
-                    <span className="font-bold text-slate-100 truncate block">{formData.name}</span>
+                    <span className="font-bold text-slate-100 truncate block">
+                      {formData.name}{formData.company ? ` (${formData.company})` : ''}
+                    </span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[10px]">WhatsApp Phone</span>
@@ -672,6 +668,27 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                           ? 'border-rose-500/80 focus:border-rose-500'
                           : 'border-white/10 focus:border-[#00F2FE] focus:ring-1 focus:ring-[#00F2FE]/50'
                       }`}
+                    />
+                  </div>
+
+                  {/* Company or Organization Field */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-mono font-bold text-slate-300 flex items-center justify-between">
+                      <span className="flex items-center space-x-1.5">
+                        <Building2 className="w-3.5 h-3.5 text-[#00F2FE]" />
+                        <span>Company or Organization <span className="text-slate-500 font-normal">(Optional)</span></span>
+                      </span>
+                      {errors.company && <span className="text-[11px] text-rose-400 font-mono">{errors.company}</span>}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Acme Corp / MIT / Freelance"
+                      value={formData.company || ''}
+                      onChange={(e) => {
+                        setFormData({ ...formData, company: e.target.value });
+                        if (errors.company) setErrors({ ...errors, company: undefined });
+                      }}
+                      className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-[#0D1424] border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 transition-all font-mono focus:border-[#00F2FE] focus:ring-1 focus:ring-[#00F2FE]/50"
                     />
                   </div>
 
@@ -926,6 +943,17 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                       <p><span className="text-slate-500">Timeline:</span> {formData.timeline}</p>
                     </div>
                   </div>
+
+                  {/* Server Submission Error Banner */}
+                  {errors.submit && (
+                    <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-mono flex items-start space-x-2.5 animate-fade-in shadow-lg">
+                      <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                      <div className="space-y-0.5">
+                        <span className="font-bold text-rose-300 block">Submission Alert</span>
+                        <p className="text-[11px] leading-relaxed text-rose-200/90">{errors.submit}</p>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Step 3 Actions */}
                   <div className="flex justify-between pt-2 border-t border-white/10">

@@ -517,6 +517,110 @@ html:not(.snap-down) {
   scroll-margin-top: 4.5rem;
 }
 
+/* ====================================================
+   HERO-VIDEO-MATCHED AURORA OBSIDIAN DESIGN SYSTEM
+   Void Black-Navy #03050A | Aurora Cyan #00F2FE | Electric Cobalt #4F7CFF / #6366F1
+   ==================================================== */
+:root {
+  --bg-void: #03050A;
+  --bg-abyss: #050916;
+  --surface-glass: rgba(8, 13, 28, 0.62);
+  --surface-glass-hover: rgba(12, 20, 42, 0.78);
+  --border-glass: rgba(148, 197, 255, 0.11);
+  --border-glass-hover: rgba(0, 242, 254, 0.38);
+  --accent-cyan: #00F2FE;
+  --accent-cobalt: #4F7CFF;
+  --accent-indigo: #6366F1;
+  --text-ice: #F0F6FC;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-ice);
+}
+
+.aurora-card {
+  background: linear-gradient(155deg, rgba(11, 18, 36, 0.72) 0%, rgba(5, 9, 20, 0.78) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 197, 255, 0.10);
+  box-shadow: 0 14px 40px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.aurora-card:hover {
+  border-color: rgba(0, 242, 254, 0.36);
+  box-shadow: 0 22px 55px -20px rgba(0, 242, 254, 0.18), 0 0 0 1px rgba(79, 124, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  transform: translateY(-4px);
+}
+
+.aurora-text {
+  background: linear-gradient(110deg, #F0F6FC 0%, #67E8F9 42%, #60A5FA 72%, #818CF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.aurora-btn-primary {
+  background: linear-gradient(120deg, #00F2FE 0%, #38BDF8 45%, #4F7CFF 100%);
+  color: #03050A;
+  box-shadow: 0 10px 30px -10px rgba(0, 242, 254, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.aurora-btn-primary:hover {
+  box-shadow: 0 14px 36px -8px rgba(0, 242, 254, 0.72), 0 0 24px rgba(79, 124, 255, 0.35);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.aurora-pill {
+  background: linear-gradient(135deg, rgba(0, 242, 254, 0.10), rgba(79, 124, 255, 0.10));
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  color: #67E8F9;
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -18px, 0) scale(1.05); }
+}
+
+.animate-float-orb {
+  animation: floatOrb 11s ease-in-out infinite;
+}
+
+@keyframes auroraShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.aurora-border-glow {
+  position: relative;
+}
+.aurora-border-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(125deg, rgba(0, 242, 254, 0.35), rgba(79, 124, 255, 0.18), rgba(255, 255, 255, 0.04), rgba(99, 102, 241, 0.30));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Smooth page backdrop matching hero video void + dual aurora mists */
+.monix-aurora-canvas {
+  background:
+    radial-gradient(ellipse 65% 45% at 10% 18%, rgba(0, 242, 254, 0.065), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 90% 42%, rgba(79, 124, 255, 0.075), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 18% 72%, rgba(14, 165, 233, 0.055), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 85% 90%, rgba(99, 102, 241, 0.07), transparent 65%),
+    linear-gradient(180deg, #03050A 0%, #050916 32%, #040712 65%, #03050A 100%);
+}
+
+
 
 
 

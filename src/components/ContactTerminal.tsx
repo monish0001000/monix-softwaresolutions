@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
-  Send, CheckCircle2, Copy, User, Mail, MessageSquare, MapPin, RefreshCw, ArrowRight, Clock, ShieldCheck
+  Send, CheckCircle2, Copy, User, Mail, MessageSquare, MapPin, RefreshCw, ArrowRight, Clock, ShieldCheck, AlertTriangle, Sparkles
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Language, ExecutiveContactFormData, InquiryCategory } from '../types';
 import { InteractiveGlobe } from './InteractiveGlobe';
+import { ScrollReveal } from './ScrollReveal';
+import { dispatchInquiry, DispatchResult } from '../config/contact';
 
 interface ContactTerminalProps {
   lang?: Language;
@@ -30,6 +32,7 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [ticketId, setTicketId] = useState('');
+  const [dispatchResult, setDispatchResult] = useState<DispatchResult | null>(null);
   const [copiedTicket, setCopiedTicket] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -95,75 +98,30 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
 
     setStatus('submitting');
 
-    const newTicket = `MNX-SLA-${Math.floor(100000 + Math.random() * 900000)}`;
+    const newTicket = `MNX-${Math.floor(100000 + Math.random() * 900000)}`;
     setTicketId(newTicket);
 
-    const sheetPayload = {
-      timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-      name: formData.name,
-      email: formData.email,
-      phone: 'Direct Email / Contact Form',
-      programType: formData.category,
-      program: formData.category,
-      dynamicVal: newTicket,
-      message: formData.message,
+    const result = await dispatchInquiry({
+      ticketId: newTicket,
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      category: formData.category,
+      message: formData.message.trim(),
       source: 'Website Contact Section',
-      url: typeof window !== 'undefined' ? window.location.href : 'https://monix-softwaresolutions.web.app',
-    };
+    });
+
+    setDispatchResult(result);
 
     try {
-      const GOOGLE_SHEET_WEBAPP_URL =
-        'https://script.google.com/macros/s/AKfycbzB_OxIcpvXWgqw2hkoDc9u8mrROqsvgRURUhd1l-G5MMQ4n30fxt-ch7C_njXYrXgU1A/exec';
-      if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
-        const blob = new Blob([JSON.stringify(sheetPayload)], { type: 'text/plain' });
-        navigator.sendBeacon(GOOGLE_SHEET_WEBAPP_URL, blob);
-      } else {
-        fetch(GOOGLE_SHEET_WEBAPP_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(sheetPayload),
-        }).catch(() => {});
-      }
+      confetti({
+        particleCount: 45,
+        spread: 65,
+        origin: { y: 0.6 },
+        colors: ['#00F2FE', '#4F7CFF', '#6366F1', '#F0F6FC'],
+      });
+    } catch {}
 
-      const TELEGRAM_BOT_TOKEN = '8251796240:AAGPRIAZH50aUl6Vlmtu1ZKOFmANOiH2lYc';
-      const TELEGRAM_CHAT_ID = '-1003676902980';
-      const telegramMessage =
-        `⚡ *NEW MONIX WEBSITE INQUIRY*\n` +
-        `━━━━━━━━━━━━━━━━━━━━\n` +
-        `🎫 *Ticket:* \`${newTicket}\`\n` +
-        `🏷️ *Category:* ${formData.category}\n` +
-        `👤 *Client / Org:* ${formData.name}\n` +
-        `📧 *Email:* ${formData.email}\n` +
-        `⏱️ *Response:* < 2 Hours\n` +
-        `📝 *Scope:* ${formData.message}\n` +
-        `━━━━━━━━━━━━━━━━━━━━\n` +
-        `🔒 Govt. MSME Verified • 100% IP Transfer`;
-
-      fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: TELEGRAM_CHAT_ID,
-          text: telegramMessage,
-          parse_mode: 'Markdown',
-        }),
-      }).catch((err) => console.warn('Telegram notification silent fail:', err));
-
-      try {
-        confetti({
-          particleCount: 50,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#00F2FE', '#6366F1', '#10B981', '#F8FAFC'],
-        });
-      } catch (err) {}
-
-      setStatus('success');
-    } catch (err: any) {
-      console.error('Submission error:', err);
-      setStatus('success');
-    }
+    setStatus('success');
   };
 
   const handleReset = () => {
@@ -174,62 +132,80 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
       message: '',
     });
     setErrors({});
+    setDispatchResult(null);
     setStatus('idle');
   };
 
   return (
     <section
       id="contact"
-      className="relative w-full bg-[#050B14] text-[#F8FAFC] py-20 sm:py-28 border-t border-white/[0.06]"
+      className="relative w-full text-[#F0F6FC] py-20 sm:py-28"
     >
       <div id="executive-contact" className="absolute -top-24 left-0 pointer-events-none" />
 
       <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12 sm:mb-14">
-          <p className="text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-2">
-            Start a Project
-          </p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#F8FAFC] tracking-tight">
-            Ready to build something great?
+        <ScrollReveal direction="up" className="max-w-2xl mb-12 sm:mb-14">
+          <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Start a Project</span>
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-bold text-[#F0F6FC] tracking-tight">
+            Ready to build <span className="aurora-text">something extraordinary?</span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-400 mt-3 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-300/80 mt-3 leading-relaxed">
             Tell us what you want to create and our team will get back to you within 2 hours.
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           {/* Left Column: Clean Modern Contact Form */}
-          <div className="lg:col-span-7 order-2 lg:order-1">
-            <div className="rounded-2xl bg-[#0B0F19]/80 border border-white/[0.08] p-6 sm:p-8">
+          <ScrollReveal direction="right" className="lg:col-span-7 order-2 lg:order-1">
+            <div className="rounded-3xl aurora-card aurora-border-glow p-6 sm:p-8">
               {status === 'success' ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="py-8 text-center space-y-6"
+                  className="py-6 sm:py-8 text-center space-y-6"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-[#00F2FE]/10 border border-[#00F2FE]/30 flex items-center justify-center text-[#00F2FE] mx-auto">
-                    <CheckCircle2 className="w-7 h-7" />
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 border border-[#00F2FE]/35 flex items-center justify-center text-[#00F2FE] mx-auto shadow-[0_0_30px_rgba(0,242,254,0.25)]">
+                    <CheckCircle2 className="w-8 h-8" />
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-bold text-[#F8FAFC]">
+                    <h3 className="text-2xl font-bold text-[#F0F6FC]">
                       Message received!
                     </h3>
-                    <p className="text-slate-400 text-sm max-w-md mx-auto leading-relaxed">
-                      Thank you, {formData.name}. Our team will reply to <strong className="text-white">{formData.email}</strong> within 2 hours.
+                    <p className="text-slate-300/85 text-sm max-w-md mx-auto leading-relaxed">
+                      Thank you, <strong className="text-white">{formData.name}</strong>. We&apos;ll reply to <strong className="text-cyan-200">{formData.email}</strong> within 2 hours.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#07090E]/80 border border-white/[0.08] max-w-sm mx-auto text-left space-y-2">
+                  {dispatchResult && !dispatchResult.telegramSent && (
+                    <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs max-w-md mx-auto flex items-start gap-2.5 text-left">
+                      <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
+                      <span>
+                        Instant Telegram alert could not be sent ({dispatchResult.telegramError || 'token unavailable'}). Please also click <strong>Email Directly</strong> below so nothing is missed.
+                      </span>
+                    </div>
+                  )}
+
+                  {dispatchResult?.telegramSent && (
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>Instant Telegram notification delivered</span>
+                    </div>
+                  )}
+
+                  <div className="p-4 rounded-2xl bg-[#03050A]/70 border border-white/[0.08] max-w-sm mx-auto text-left space-y-2">
                     <div className="flex items-center justify-between text-xs text-slate-400">
                       <span>Reference ID</span>
                       <span className="text-[#00F2FE] font-medium">&lt; 2h response</span>
                     </div>
-                    <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-white/[0.08] font-mono text-sm text-white font-bold">
+                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/90 border border-white/[0.08] font-mono text-sm text-white font-bold">
                       <span>{ticketId}</span>
                       <button
                         onClick={handleCopyTicket}
-                        className="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/15 text-xs transition-colors flex items-center space-x-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-xs transition-colors flex items-center space-x-1 cursor-pointer"
                       >
                         <Copy className="w-3 h-3" />
                         <span>{copiedTicket ? 'Copied' : 'Copy'}</span>
@@ -239,15 +215,15 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
 
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <a
-                      href={`mailto:monixsoftwaresolutions@gmail.com?subject=${encodeURIComponent(`Inquiry ${ticketId}`)}&body=${encodeURIComponent(`Hello MONIX Team,\n\nReference: ${ticketId}\nName: ${formData.name}\nCategory: ${formData.category}\n\nThank you.`)}`}
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-white hover:bg-cyan-50 text-slate-950 font-semibold text-xs transition-colors flex items-center justify-center space-x-2 cursor-pointer"
+                      href={`mailto:monixsoftwaresolutions@gmail.com?subject=${encodeURIComponent(`Inquiry ${ticketId} — ${formData.category}`)}&body=${encodeURIComponent(`Hello MONIX Team,\n\nReference: ${ticketId}\nName: ${formData.name}\nEmail: ${formData.email}\nCategory: ${formData.category}\nMessage:\n${formData.message}\n\nThank you.`)}`}
+                      className="aurora-btn-primary w-full sm:w-auto px-6 py-2.5 rounded-full font-bold text-xs flex items-center justify-center space-x-2 cursor-pointer"
                     >
                       <Mail className="w-3.5 h-3.5" />
                       <span>Email Directly</span>
                     </a>
                     <button
                       onClick={handleReset}
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-medium transition-colors flex items-center justify-center space-x-2 cursor-pointer"
+                      className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold transition-colors flex items-center justify-center space-x-2 cursor-pointer"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>Send Another</span>
@@ -268,7 +244,7 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-medium text-slate-300 flex items-center justify-between">
+                      <label className="text-xs font-semibold text-slate-200 flex items-center justify-between">
                         <span className="flex items-center space-x-1.5">
                           <User className="w-3.5 h-3.5 text-[#00F2FE]" />
                           <span>Your Name</span>
@@ -280,16 +256,16 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
                         value={formData.name}
                         onChange={(e) => handleInputChange('name', e.target.value)}
                         placeholder="e.g. Karthik Sundaram"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#07090E]/80 border text-sm text-[#F8FAFC] placeholder-slate-500 transition-all focus:outline-none ${
+                        className={`w-full px-4 py-3 rounded-xl bg-[#03050A]/75 border text-sm text-[#F0F6FC] placeholder-slate-500 transition-all focus:outline-none ${
                           errors.name
                             ? 'border-rose-500/70 focus:border-rose-500'
-                            : 'border-white/[0.08] focus:border-[#00F2FE]/60'
+                            : 'border-white/10 focus:border-[#00F2FE]/60'
                         }`}
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-medium text-slate-300 flex items-center justify-between">
+                      <label className="text-xs font-semibold text-slate-200 flex items-center justify-between">
                         <span className="flex items-center space-x-1.5">
                           <Mail className="w-3.5 h-3.5 text-[#00F2FE]" />
                           <span>Email Address</span>
@@ -301,17 +277,17 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
                         value={formData.email}
                         onChange={(e) => handleInputChange('email', e.target.value)}
                         placeholder="you@company.com"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#07090E]/80 border text-sm text-[#F8FAFC] placeholder-slate-500 transition-all focus:outline-none ${
+                        className={`w-full px-4 py-3 rounded-xl bg-[#03050A]/75 border text-sm text-[#F0F6FC] placeholder-slate-500 transition-all focus:outline-none ${
                           errors.email
                             ? 'border-rose-500/70 focus:border-rose-500'
-                            : 'border-white/[0.08] focus:border-[#00F2FE]/60'
+                            : 'border-white/10 focus:border-[#00F2FE]/60'
                         }`}
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-slate-300 block">
+                    <label className="text-xs font-semibold text-slate-200 block">
                       What can we help you with?
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -322,10 +298,10 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
                             key={cat.label}
                             type="button"
                             onClick={() => handleInputChange('category', cat.label)}
-                            className={`px-3 py-2.5 rounded-xl text-xs font-medium border transition-all cursor-pointer text-center ${
+                            className={`px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-center ${
                               isSelected
-                                ? 'bg-white text-slate-950 border-white font-semibold'
-                                : 'bg-[#07090E]/60 border-white/[0.08] text-slate-400 hover:text-white hover:border-white/20'
+                                ? 'aurora-btn-primary'
+                                : 'bg-[#03050A]/60 border border-white/10 text-slate-300 hover:text-white hover:border-cyan-400/30'
                             }`}
                           >
                             {cat.short}
@@ -336,12 +312,12 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
                   </div>
 
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs font-medium text-slate-300">
+                    <div className="flex items-center justify-between text-xs font-semibold text-slate-200">
                       <span className="flex items-center space-x-1.5">
                         <MessageSquare className="w-3.5 h-3.5 text-[#00F2FE]" />
                         <span>Project Details</span>
                       </span>
-                      <span className="text-xs text-slate-500">{formData.message.length}/1000</span>
+                      <span className="text-xs font-normal text-slate-500">{formData.message.length}/1000</span>
                     </div>
                     <textarea
                       rows={4}
@@ -349,10 +325,10 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
                       value={formData.message}
                       onChange={(e) => handleInputChange('message', e.target.value)}
                       placeholder="Briefly share what you'd like to build, your timeline, or any questions..."
-                      className={`w-full px-4 py-3 rounded-xl bg-[#07090E]/80 border text-sm text-[#F8FAFC] placeholder-slate-500 transition-all resize-none focus:outline-none ${
+                      className={`w-full px-4 py-3 rounded-xl bg-[#03050A]/75 border text-sm text-[#F0F6FC] placeholder-slate-500 transition-all resize-none focus:outline-none ${
                         errors.message
                           ? 'border-rose-500/70 focus:border-rose-500'
-                          : 'border-white/[0.08] focus:border-[#00F2FE]/60'
+                          : 'border-white/10 focus:border-[#00F2FE]/60'
                       }`}
                     />
                     {errors.message && <p className="text-xs text-rose-400">{errors.message}</p>}
@@ -361,11 +337,11 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="w-full py-3.5 px-6 rounded-full bg-white hover:bg-cyan-50 text-slate-950 font-semibold text-sm transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
+                    className="aurora-btn-primary w-full py-3.5 px-6 rounded-full font-bold text-sm flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
                   >
                     {status === 'submitting' ? (
                       <>
-                        <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-4 h-4 border-2 border-[#03050A] border-t-transparent rounded-full animate-spin" />
                         <span>Sending...</span>
                       </>
                     ) : (
@@ -379,10 +355,10 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
                 </form>
               )}
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Interactive Globe & Direct Contact Info */}
-          <div className="lg:col-span-5 order-1 lg:order-2 space-y-5">
+          <ScrollReveal direction="left" delay={0.08} className="lg:col-span-5 order-1 lg:order-2 space-y-5">
             <InteractiveGlobe
               onSelectCity={(city) => {
                 if (!formData.message.includes(city.name)) {
@@ -396,17 +372,17 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
               }}
             />
 
-            <div className="p-6 rounded-2xl bg-[#0B0F19]/80 border border-white/[0.08] space-y-4">
+            <div className="p-6 rounded-3xl aurora-card space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start space-x-3 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-[#00F2FE] shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border border-white/10 flex items-center justify-center text-[#00F2FE] shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs text-slate-400">Email us directly</p>
                     <a
                       href="mailto:monixsoftwaresolutions@gmail.com"
-                      className="text-sm font-semibold text-[#F8FAFC] hover:text-[#00F2FE] transition-colors truncate block"
+                      className="text-sm font-semibold text-[#F0F6FC] hover:text-[#00F2FE] transition-colors truncate block"
                     >
                       monixsoftwaresolutions@gmail.com
                     </a>
@@ -422,17 +398,17 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
               </div>
 
               <div className="flex items-start space-x-3 pt-3 border-t border-white/[0.06]">
-                <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-[#00F2FE] shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border border-white/10 flex items-center justify-center text-[#00F2FE] shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
                   <p className="text-xs text-slate-400">Based in</p>
-                  <p className="text-sm font-semibold text-[#F8FAFC]">Tiruvannamalai, Tamil Nadu, India</p>
+                  <p className="text-sm font-semibold text-[#F0F6FC]">Tiruvannamalai, Tamil Nadu, India</p>
                   <p className="text-xs text-slate-400 mt-0.5">Govt. MSME Registered • Serving clients worldwide</p>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-4 pt-3 border-t border-white/[0.06] text-xs text-slate-400">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t border-white/[0.06] text-xs text-slate-300">
                 <span className="flex items-center space-x-1.5">
                   <Clock className="w-3.5 h-3.5 text-[#00F2FE]" />
                   <span>&lt; 2h reply time</span>
@@ -443,7 +419,7 @@ export const ContactTerminal: React.FC<ContactTerminalProps> = () => {
                 </span>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

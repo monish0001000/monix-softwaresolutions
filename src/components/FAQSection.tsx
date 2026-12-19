@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, Search, ArrowRight } from 'lucide-react';
+import { ChevronDown, Search, ArrowRight, Sparkles } from 'lucide-react';
 import { Language, FAQItem } from '../types';
+import { ScrollReveal, StaggerGrid, StaggerItem } from './ScrollReveal';
 
 interface FAQSectionProps {
   lang?: Language;
@@ -51,10 +52,6 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const toggleIndex = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
-
   const filteredFaqs = useMemo(() => {
     if (!searchQuery.trim()) return FAQ_DATA;
     const q = searchQuery.toLowerCase();
@@ -67,44 +64,43 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry }) => {
   }, [searchQuery]);
 
   return (
-    <section id="faq" className="relative w-full bg-[#07090E] py-20 sm:py-28 border-t border-white/[0.06]">
+    <section id="faq" className="relative w-full py-20 sm:py-28">
       <div className="relative max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10 sm:mb-12">
-          <p className="text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-2">
-            FAQ
-          </p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#F8FAFC] tracking-tight">
-            Common questions, clear answers.
+        <ScrollReveal direction="up" className="text-center mb-10 sm:mb-12">
+          <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>FAQ</span>
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-bold text-[#F0F6FC] tracking-tight">
+            Common questions, <span className="aurora-text">clear answers.</span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base mt-3">
+          <p className="text-slate-300/80 text-sm sm:text-base mt-3">
             Everything you need to know about timelines, pricing, ownership, and support.
           </p>
-        </div>
+        </ScrollReveal>
 
-        {/* Simple Search Input */}
-        <div className="relative mb-6">
+        <ScrollReveal direction="up" delay={0.05} className="relative mb-6">
           <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search a question..."
-            className="w-full pl-11 pr-16 py-3 rounded-full bg-[#0B0F19] border border-white/10 text-sm text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus:border-[#00F2FE]/60 transition-all"
+            className="w-full pl-11 pr-16 py-3.5 rounded-full bg-[#080D1C]/80 border border-white/10 text-sm text-[#F0F6FC] placeholder-slate-500 focus:outline-none focus:border-[#00F2FE]/55 transition-all backdrop-blur-xl"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white cursor-pointer"
+              className="absolute right-5 top-1/2 -translate-y-1/2 text-xs text-cyan-200 hover:text-white cursor-pointer"
             >
               Clear
             </button>
           )}
-        </div>
+        </ScrollReveal>
 
-        {/* Accordion List */}
-        <div className="space-y-3">
+        <StaggerGrid className="space-y-3" stagger={0.05}>
           {filteredFaqs.length === 0 ? (
-            <div className="text-center py-8 rounded-2xl bg-[#0B0F19]/60 border border-white/[0.08]">
+            <div className="text-center py-8 rounded-2xl aurora-card">
               <p className="text-slate-400 text-sm">No questions match &ldquo;{searchQuery}&rdquo;.</p>
               <button
                 onClick={() => setSearchQuery('')}
@@ -117,52 +113,50 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry }) => {
             filteredFaqs.map((faq, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div
-                  key={faq.q}
-                  className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                    isOpen
-                      ? 'bg-[#0B0F19] border-white/20'
-                      : 'bg-[#0B0F19]/50 border-white/[0.08] hover:border-white/15'
-                  }`}
-                >
-                  <button
-                    onClick={() => toggleIndex(idx)}
-                    aria-expanded={isOpen}
-                    className="w-full px-5 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none group"
+                <StaggerItem key={faq.q}>
+                  <div
+                    className={`rounded-2xl transition-all duration-300 overflow-hidden ${
+                      isOpen ? 'aurora-card aurora-border-glow' : 'bg-[#080D1C]/55 border border-white/[0.08] hover:border-white/20'
+                    }`}
                   >
-                    <h3 className="text-sm sm:text-base font-semibold text-[#F8FAFC] group-hover:text-[#00F2FE] transition-colors leading-snug">
-                      {faq.q}
-                    </h3>
-                    <ChevronDown
-                      className={`w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#00F2FE]' : ''
-                      }`}
-                    />
-                  </button>
+                    <button
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-5 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none group"
+                    >
+                      <h3 className="text-sm sm:text-base font-semibold text-[#F0F6FC] group-hover:text-cyan-200 transition-colors leading-snug">
+                        {faq.q}
+                      </h3>
+                      <ChevronDown
+                        className={`w-4 h-4 shrink-0 text-slate-400 transition-transform duration-300 ${
+                          isOpen ? 'rotate-180 text-[#00F2FE]' : ''
+                        }`}
+                      />
+                    </button>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: 'easeInOut' }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 text-sm text-slate-400 leading-relaxed">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 text-sm text-slate-300/85 leading-relaxed">
+                            {faq.a}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </StaggerItem>
               );
             })
           )}
-        </div>
+        </StaggerGrid>
 
-        {/* Simple Bottom Prompt */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-[#0B0F19]/70 border border-white/[0.08]">
+        <ScrollReveal direction="up" delay={0.1} className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 p-6 rounded-2xl aurora-card">
           <div>
             <h4 className="font-semibold text-sm text-white">Still have a question?</h4>
             <p className="text-xs text-slate-400 mt-0.5">
@@ -181,12 +175,12 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry }) => {
                 onOpenInquiry('Enterprise Project');
               }
             }}
-            className="w-full sm:w-auto shrink-0 px-5 py-2.5 rounded-full bg-white hover:bg-cyan-50 text-slate-950 font-semibold text-xs transition-all flex items-center justify-center space-x-2 cursor-pointer"
+            className="aurora-btn-primary w-full sm:w-auto shrink-0 px-6 py-2.5 rounded-full font-bold text-xs flex items-center justify-center space-x-2 cursor-pointer"
           >
             <span>Contact Us</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

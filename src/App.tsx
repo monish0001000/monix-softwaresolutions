@@ -25,6 +25,7 @@ import { FAQSection } from './components/FAQSection';
 import { CTASection } from './components/CTASection';
 import { FloatingAURAButton } from './components/FloatingAURAButton';
 import { CyberShowcaseSection } from './components/CyberShowcaseSection';
+import { SeamlessAuroraBridge } from './components/ScrollReveal';
 
 // Lazy Loaded Sub-Pages for Core Web Vitals & Performance Optimization
 const WebDevPage = lazy(() => import('./components/pages/WebDevPage').then(module => ({ default: module.WebDevPage })));
@@ -84,7 +85,7 @@ export default function App() {
   };
 
   return (
-    <div className="w-full max-w-[100vw] min-h-[100svh] overflow-x-hidden flex flex-col bg-[#050B14] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div className="w-full max-w-[100vw] min-h-[100svh] overflow-x-hidden flex flex-col bg-[#03050A] text-[#F0F6FC] font-sans antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
       
       {/* Dynamic SEO Head Manager */}
       <SEOHead currentView={currentView} selectedCategory={selectedCatTitle} lang={lang} />
@@ -127,7 +128,7 @@ export default function App() {
             transition={{ duration: 0.35, ease: 'easeInOut' }}
           >
             {currentView === 'home' && (
-              <>
+              <div className="monix-aurora-canvas">
                 <Hero
                   lang={lang}
                   onExploreServices={() => {
@@ -137,8 +138,8 @@ export default function App() {
                   }}
                   onOpenInquiry={() => handleOpenInquiry('Website Development')}
                 />
-                
-                {/* 1. Our Core Services */}
+
+                {/* Seamless flowing content canvas (zero hard borders!) */}
                 <ServicesSection
                   lang={lang}
                   onNavigate={(view) => {
@@ -148,37 +149,53 @@ export default function App() {
                   onOpenInquiryWithService={(service, category) => handleOpenInquiry(service, category)}
                 />
 
-                {/* Authoritative Featured Domains & AI-Driven Internships Cyber Showcase */}
+                <SeamlessAuroraBridge variant="cyan-left" />
+
                 <CyberShowcaseSection
                   lang={lang}
                   onOpenInquiry={(service, category) => handleOpenInquiry(service, category)}
                   onSelectCategoryDetail={(cat, serviceType) => handleOpenCategoryDetail(cat, serviceType)}
                 />
 
-                {/* 2. Uncompromising Standards - Why Choose MONIX (Placed directly after Core Services) */}
+                <SeamlessAuroraBridge variant="cobalt-right" />
+
                 <WhyChooseUs lang={lang} />
 
-                {/* 3. Live Portfolio Showcase Gallery */}
+                <SeamlessAuroraBridge variant="center" />
+
                 <PortfolioGallery
                   lang={lang}
                   onOpenInquiry={(service, category) => handleOpenInquiry(service, category)}
                 />
 
-                {/* 4. Interactive Project Cost Calculator */}
+                <SeamlessAuroraBridge variant="cyan-left" />
+
                 <CostCalculator
                   lang={lang}
                   onOpenInquiryWithEstimate={(service, details) => handleOpenInquiry(service, details)}
                 />
 
+                <SeamlessAuroraBridge variant="cobalt-right" />
+
                 <ProcessTimeline lang={lang} />
+
+                <SeamlessAuroraBridge variant="center" />
+
                 <StatsSection lang={lang} />
+
                 <TestimonialsSection lang={lang} />
+
+                <SeamlessAuroraBridge variant="cyan-left" />
+
                 <FAQSection lang={lang} />
+
+                <SeamlessAuroraBridge variant="cobalt-right" />
+
                 <CTASection
                   lang={lang}
                   onOpenInquiry={() => handleOpenInquiry('Website Development')}
                 />
-              </>
+              </div>
             )}
 
             {currentView === 'about' && (

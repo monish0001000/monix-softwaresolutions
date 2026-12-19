@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Language } from '../types';
+import { dispatchInquiry } from '../config/contact';
 
 export interface InternshipsDeepDiveProps {
   lang?: Language;
@@ -327,46 +328,24 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = ({
     };
 
     try {
-      const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzB_OxIcpvXWgqw2hkoDc9u8mrROqsvgRURUhd1l-G5MMQ4n30fxt-ch7C_njXYrXgU1A/exec";
-      if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
-        const blob = new Blob([JSON.stringify(sheetPayload)], { type: 'text/plain' });
-        navigator.sendBeacon(GOOGLE_SHEET_WEBAPP_URL, blob);
-      } else {
-        fetch(GOOGLE_SHEET_WEBAPP_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(sheetPayload)
-        }).catch(() => {});
-      }
-
-      // Telegram Bot Alert
-      const TELEGRAM_BOT_TOKEN = "8251796240:AAGPRIAZH50aUl6Vlmtu1ZKOFmANOiH2lYc";
-      const TELEGRAM_CHAT_ID = "-1003676902980";
-      const telegramMsg = `🎓 *NEW INTERNSHIP APPLICATION*\n` +
-        `━━━━━━━━━━━━━━━━━━━━\n` +
-        `🎫 *Ticket:* \`${newTicket}\`\n` +
-        `🔬 *Track:* ${applyTrack.title}\n` +
-        `⏱️ *Duration:* ${applyForm.duration}\n` +
-        `👤 *Candidate:* ${applyForm.name}\n` +
-        `📧 *Email:* ${applyForm.email}\n` +
-        `📱 *Phone:* ${applyForm.phone}\n` +
-        `🏫 *College/Org:* ${applyForm.collegeOrOrg || 'Not specified'}\n` +
-        `━━━━━━━━━━━━━━━━━━━━\n` +
-        `🛡️ Govt. of India MSME Verified Track • Live Production Labs`;
-
-      fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: telegramMsg, parse_mode: 'Markdown' })
-      }).catch(() => {});
+      await dispatchInquiry({
+        ticketId: newTicket,
+        name: applyForm.name,
+        email: applyForm.email,
+        phone: applyForm.phone,
+        company: applyForm.collegeOrOrg || 'N/A',
+        category: 'AI Internship Track',
+        budget: applyForm.duration,
+        message: `Track: ${applyTrack.title} (${applyForm.duration}). College/Org: ${applyForm.collegeOrOrg || 'N/A'}.`,
+        source: 'AI Internships Portal',
+      });
 
       try {
         confetti({
           particleCount: 50,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ['#00F2FE', '#10B981', '#6366F1', '#F8FAFC']
+          colors: ['#00F2FE', '#4F7CFF', '#6366F1', '#F0F6FC']
         });
       } catch (err) {}
 
@@ -405,10 +384,9 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = ({
   };
 
   return (
-    <section className="bg-[#07090E] text-[#F8FAFC] relative overflow-hidden py-10 sm:py-14 lg:py-24 selection:bg-[#00F2FE]/30 selection:text-white">
-      {/* Background Cyber Grid & Lighting Orbs */}
-      <div className="absolute inset-0 cyber-grid-pattern opacity-40 pointer-events-none" />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-gradient-to-r from-emerald-500/10 via-[#00F2FE]/15 to-[#6366F1]/10 blur-[140px] pointer-events-none" />
+    <section className="text-[#F0F6FC] relative overflow-hidden py-10 sm:py-14 lg:py-20 selection:bg-cyan-400/30 selection:text-white">
+      {/* Soft Aurora Lighting Orb */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-gradient-to-r from-[#00F2FE]/10 via-[#4F7CFF]/12 to-[#6366F1]/10 blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -453,7 +431,7 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = ({
 
           {/* Section Main Title */}
           <div className="text-center max-w-3xl mx-auto space-y-2.5 sm:space-y-4">
-            <h2 className="font-cinzel text-xl sm:text-2xl lg:text-4xl font-black text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
               Enterprise <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00F2FE] via-sky-300 to-emerald-400">Tech Labs</span> & AI Internships
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl mx-auto">

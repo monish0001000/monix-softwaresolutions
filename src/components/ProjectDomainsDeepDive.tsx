@@ -336,10 +336,9 @@ export const ProjectDomainsDeepDive: React.FC<ProjectDomainsProps> = ({
   };
 
   return (
-    <section id="project-domains" className="py-10 sm:py-14 lg:py-24 bg-[#07090E] text-[#F8FAFC] relative overflow-hidden">
-      {/* Ambient Cyber Grid & Glow */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f293714_1px,transparent_1px),linear-gradient(to_bottom,#1f293714_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[350px] bg-gradient-to-r from-[#00F2FE]/10 via-[#6366F1]/10 to-transparent blur-[140px] pointer-events-none" />
+    <section id="project-domains" className="py-10 sm:py-14 lg:py-20 text-[#F0F6FC] relative overflow-hidden">
+      {/* Soft Aurora Ambient Glow */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[340px] bg-gradient-to-r from-[#00F2FE]/8 via-[#4F7CFF]/10 to-transparent blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         

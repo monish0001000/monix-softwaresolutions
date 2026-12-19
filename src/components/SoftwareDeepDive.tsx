@@ -9,13 +9,12 @@ import {
   ShieldCheck,
   Zap,
   ArrowUpRight,
-  Terminal,
   Sparkles,
-  Layers,
   CheckCircle2,
-  Lock
+  ArrowRight,
 } from 'lucide-react';
 import { Language } from '../types';
+import { ScrollReveal, StaggerGrid, StaggerItem, SeamlessAuroraBridge } from './ScrollReveal';
 
 export interface SoftwareDeepDiveProps {
   lang?: Language;
@@ -26,312 +25,232 @@ export interface SoftwareDeepDiveProps {
 interface SoftwareSolution {
   id: string;
   headline: string;
-  impactDesc: string; // Strictly 6-word punchy impact description
-  techChips: [string, string, string]; // Strictly 3 modern tech chips
-  tag: string;
+  desc: string;
+  highlights: string[];
+  badge: string;
+  priceHint: string;
   icon: React.ComponentType<{ className?: string }>;
-  accentColor: string;
-  colSpan: string;
-  category: 'flagship' | 'cloud' | 'web' | 'mobile' | 'security';
-  metric: string;
-  badge?: string;
+  category: 'all' | 'web' | 'mobile' | 'ai' | 'cloud';
 }
 
 const SOLUTIONS: SoftwareSolution[] = [
   {
-    id: 'ai-autonomous',
-    headline: 'AI Autonomous Workflows',
-    impactDesc: 'Autonomous agents automating complex business operations.',
-    techChips: ['Next.js 15', 'FastAPI', 'PostgreSQL'],
-    tag: 'FLAGSHIP AI',
+    id: 'web-platforms',
+    headline: 'Business Websites & Portals',
+    desc: 'Fast, SEO-friendly websites, landing pages, and e-commerce stores crafted to look sharp on every screen.',
+    highlights: ['Mobile-First Design', 'Google SEO Ready', 'Fast Edge Hosting'],
+    badge: 'Most Popular',
+    priceHint: 'From ₹4,999',
+    icon: Globe,
+    category: 'web',
+  },
+  {
+    id: 'mobile-apps',
+    headline: 'Android & iOS Mobile Apps',
+    desc: 'Smooth, reliable mobile apps for bookings, delivery, e-commerce, and startup products.',
+    highlights: ['Android & iOS', 'Push Notifications', 'Store Publishing'],
+    badge: 'Mobile',
+    priceHint: 'From ₹7,999',
+    icon: Smartphone,
+    category: 'mobile',
+  },
+  {
+    id: 'ai-automation',
+    headline: 'AI Assistants & Automation',
+    desc: 'Custom chatbots, document search (RAG), and smart workflow automation that save your team hours every day.',
+    highlights: ['24/7 AI Chat', 'Company Knowledge Base', 'Workflow Automation'],
+    badge: 'AI Flagship',
+    priceHint: 'Custom Scope',
     icon: Cpu,
-    accentColor: '#00F2FE',
-    colSpan: 'lg:col-span-2 md:col-span-2',
-    category: 'flagship',
-    metric: '< 15ms Latency',
-    badge: 'FLAGSHIP OFFERING'
+    category: 'ai',
   },
   {
     id: 'cloud-saas',
-    headline: 'Cloud SaaS Platforms',
-    impactDesc: 'Multi-tenant architectures scaling to millions globally.',
-    techChips: ['Docker', 'Kubernetes', 'Redis'],
-    tag: 'ENTERPRISE SAAS',
+    headline: 'Cloud SaaS & Dashboards',
+    desc: 'Custom web software, billing portals, CRM systems, and admin dashboards built to scale with your business.',
+    highlights: ['Admin Controls', 'Role Permissions', 'Cloud Database'],
+    badge: 'Enterprise',
+    priceHint: 'From ₹24,999',
     icon: Cloud,
-    accentColor: '#6366F1',
-    colSpan: 'lg:col-span-1 md:col-span-1',
     category: 'cloud',
-    metric: '99.99% Uptime'
   },
   {
-    id: 'web-architecture',
-    headline: 'High-Performance Web Architecture',
-    impactDesc: 'Sub-second edge portals built for conversions.',
-    techChips: ['React 19', 'Tailwind', 'Edge CDN'],
-    tag: 'CORE WEB',
-    icon: Globe,
-    accentColor: '#00F2FE',
-    colSpan: 'lg:col-span-1 md:col-span-1',
-    category: 'web',
-    metric: '100/100 Lighthouse'
-  },
-  {
-    id: 'microservices',
-    headline: 'Enterprise Microservices Engine',
-    impactDesc: 'Distributed event-driven backends with zero downtime.',
-    techChips: ['Kafka', 'Go / Python', 'GraphQL'],
-    tag: 'HIGH CONCURRENCY',
+    id: 'api-backends',
+    headline: 'APIs & Backend Systems',
+    desc: 'Clean, well-documented backend services that connect your web apps, mobile apps, and payment gateways.',
+    highlights: ['REST & GraphQL', 'Payment Gateways', 'High Reliability'],
+    badge: 'Backend',
+    priceHint: 'Custom Scope',
     icon: Server,
-    accentColor: '#6366F1',
-    colSpan: 'lg:col-span-2 md:col-span-2',
-    category: 'flagship',
-    metric: '10k+ Req/Sec'
-  },
-  {
-    id: 'native-mobile',
-    headline: 'Native Mobile Engines',
-    impactDesc: 'Hardware-accelerated mobile apps with native fluidity.',
-    techChips: ['Flutter', 'React Native', 'Kotlin'],
-    tag: 'MOBILE APPS',
-    icon: Smartphone,
-    accentColor: '#10B981',
-    colSpan: 'lg:col-span-1 md:col-span-1',
-    category: 'mobile',
-    metric: '120 FPS Motion'
-  },
-  {
-    id: 'zero-trust',
-    headline: 'Zero-Trust Security Gateways',
-    impactDesc: 'Military-grade perimeter encryption and automated compliance.',
-    techChips: ['OAuth2 / OIDC', 'AES-256', 'TLS 1.3'],
-    tag: 'CYBERSECURITY',
-    icon: ShieldCheck,
-    accentColor: '#00F2FE',
-    colSpan: 'lg:col-span-1 md:col-span-1',
-    category: 'security',
-    metric: 'SOC-2 Ready'
-  },
-  {
-    id: 'realtime-data',
-    headline: 'Real-Time Streaming Pipelines',
-    impactDesc: 'Live bi-directional telemetry synchronizing distributed nodes.',
-    techChips: ['WebSockets', 'gRPC', 'TimescaleDB'],
-    tag: 'STREAMING',
-    icon: Zap,
-    accentColor: '#818CF8',
-    colSpan: 'lg:col-span-1 md:col-span-1',
     category: 'cloud',
-    metric: 'Sub-5ms Sync'
-  }
+  },
+  {
+    id: 'security-hardening',
+    headline: 'Security & Performance Audits',
+    desc: 'We audit existing websites and apps for vulnerabilities, slow loading, and mobile UX bottlenecks.',
+    highlights: ['OWASP Checks', 'Speed Tuning', 'SSL & Auth Hardening'],
+    badge: 'Security',
+    priceHint: 'Fast Audit',
+    icon: ShieldCheck,
+    category: 'web',
+  },
 ];
 
-// Interactive Bento Card with Localized Radial Spotlight Border Glow
-const BentoCard: React.FC<{
+const FILTERS = [
+  { id: 'all', label: 'All Solutions' },
+  { id: 'web', label: 'Websites' },
+  { id: 'mobile', label: 'Mobile Apps' },
+  { id: 'ai', label: 'AI Systems' },
+  { id: 'cloud', label: 'Cloud & APIs' },
+] as const;
+
+const SolutionCard: React.FC<{
   item: SoftwareSolution;
-  onOpenInquiry?: (solutionTitle: string) => void;
-}> = ({ item, onOpenInquiry }) => {
+  onInquire: (title: string) => void;
+}> = ({ item, onInquire }) => {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-
-  function handleMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent<HTMLDivElement>) {
-    const { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
-  }
-
-  const IconComponent = item.icon;
+  const Icon = item.icon;
 
   return (
-    <motion.div
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
-      onMouseMove={handleMouseMove}
-      onClick={() => onOpenInquiry && onOpenInquiry(item.headline)}
-      className={`group relative rounded-3xl p-6 sm:p-8 bg-[#111827]/70 backdrop-blur-xl border border-white/10 hover:border-white/20 flex flex-col justify-between overflow-hidden shadow-[0_10px_35px_-10px_rgba(0,0,0,0.7)] hover:shadow-[0_15px_40px_-5px_rgba(0,242,254,0.15)] cursor-pointer transition-all ${item.colSpan}`}
+    <div
+      onMouseMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        mouseX.set(e.clientX - rect.left);
+        mouseY.set(e.clientY - rect.top);
+      }}
+      onClick={() => onInquire(item.headline)}
+      className="group aurora-card aurora-border-glow relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between overflow-hidden cursor-pointer h-full"
     >
-      {/* Localized Radial Spotlight Border Glow Tracking Cursor */}
       <motion.div
-        className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"
+        className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{
-          background: useMotionTemplate`
-            radial-gradient(
-              320px circle at ${mouseX}px ${mouseY}px,
-              rgba(0, 242, 254, 0.25),
-              rgba(99, 102, 241, 0.12),
-              transparent 70%
-            )
-          `,
+          background: useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, rgba(0, 242, 254, 0.14), transparent 75%)`,
         }}
       />
 
-      {/* Subtle Inner Glass Refraction Layer */}
-      <motion.div
-        className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(
-              400px circle at ${mouseX}px ${mouseY}px,
-              rgba(0, 242, 254, 0.05),
-              transparent 70%
-            )
-          `,
-        }}
-      />
-
-      {/* Card Header: Icon, Micro Badge & Metric */}
-      <div className="relative z-10 flex items-center justify-between mb-6">
-        <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#00F2FE] group-hover:border-[#00F2FE]/40 group-hover:shadow-[0_0_20px_rgba(0,242,254,0.3)] transition-all duration-300">
-          <IconComponent className="w-6 h-6" />
-        </div>
-
-        <div className="flex items-center space-x-2">
-          {item.badge && (
-            <span className="font-mono text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full bg-[#00F2FE]/10 text-[#00F2FE] border border-[#00F2FE]/30 shadow-[0_0_12px_rgba(0,242,254,0.2)]">
-              {item.badge}
-            </span>
-          )}
-          <span className="font-mono text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-white/5 text-slate-300 border border-white/5 group-hover:text-white">
-            {item.metric}
+      <div className="relative z-10">
+        <div className="flex items-center justify-between gap-2 mb-5">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 border border-white/10 flex items-center justify-center text-[#00F2FE] group-hover:scale-110 transition-transform">
+            <Icon className="w-5 h-5" />
+          </div>
+          <span className="aurora-pill text-[11px] font-semibold px-3 py-1 rounded-full">
+            {item.priceHint}
           </span>
         </div>
-      </div>
 
-      {/* Punchy Headline & 6-Word Impact Description */}
-      <div className="relative z-10 my-auto">
-        <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-[#00F2FE] transition-colors">
+        <p className="text-[11px] font-semibold text-cyan-300/80 uppercase tracking-wider mb-1.5">
+          {item.badge}
+        </p>
+        <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-cyan-200 transition-colors">
           {item.headline}
         </h3>
-        <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed mt-2.5">
-          {item.impactDesc}
+        <p className="text-sm text-slate-300/85 leading-relaxed mt-2.5 mb-5">
+          {item.desc}
         </p>
+
+        <ul className="space-y-1.5 mb-6">
+          {item.highlights.map((h) => (
+            <li key={h} className="flex items-center gap-2 text-xs text-slate-200">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#00F2FE] shrink-0" />
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {/* 3 Modern Tech Chips & Action Indicator */}
-      <div className="relative z-10 mt-7 pt-5 border-t border-white/5 flex items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {item.techChips.map((chip) => (
-            <span
-              key={chip}
-              className="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/5 group-hover:border-white/10 transition-colors"
-            >
-              {chip}
-            </span>
-          ))}
-        </div>
-
-        <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 group-hover:text-slate-950 group-hover:bg-[#00F2FE] transition-all duration-200 shrink-0">
+      <div className="relative z-10 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-slate-200 group-hover:text-[#00F2FE] transition-colors">
+        <span>Request a quote</span>
+        <div className="w-7 h-7 rounded-full bg-white/[0.05] group-hover:bg-[#00F2FE] group-hover:text-[#03050A] flex items-center justify-center transition-all">
           <ArrowUpRight className="w-4 h-4" />
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
 export const SoftwareDeepDive: React.FC<SoftwareDeepDiveProps> = ({
   onOpenInquiry,
-  onBackToHome,
 }) => {
-  const [activeFilter, setActiveFilter] = useState<'all' | 'flagship' | 'cloud' | 'web'>('all');
+  const [filter, setFilter] = useState<'all' | 'web' | 'mobile' | 'ai' | 'cloud'>('all');
 
-  const filteredSolutions = SOLUTIONS.filter((s) => {
-    if (activeFilter === 'all') return true;
-    if (activeFilter === 'flagship') return s.category === 'flagship';
-    if (activeFilter === 'cloud') return s.category === 'cloud' || s.category === 'security';
-    if (activeFilter === 'web') return s.category === 'web' || s.category === 'mobile';
-    return true;
-  });
+  const filtered = filter === 'all' ? SOLUTIONS : SOLUTIONS.filter((s) => s.category === filter);
 
   return (
-    <div className="min-h-screen bg-[#07090E] text-white pt-28 sm:pt-36 pb-24 overflow-hidden relative">
-      {/* Background Matrix Grid Accent */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(0,242,254,0.06)_1px,transparent_1px)] [background-size:32px_32px] pointer-events-none opacity-40" />
+    <div className="monix-aurora-canvas text-[#F0F6FC] min-h-screen pb-24">
+      {/* Hero Banner */}
+      <div className="relative pt-16 sm:pt-24 pb-12 sm:pb-16">
+        <ScrollReveal direction="up" className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+          <span className="aurora-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Software Engineering Studio</span>
+          </span>
 
-      {/* Ambient Cyber Neon Orbs */}
-      <div className="absolute top-1/4 -left-40 w-96 h-96 rounded-full bg-[#00F2FE]/10 blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/3 -right-40 w-96 h-96 rounded-full bg-[#6366F1]/10 blur-[140px] pointer-events-none" />
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+            Custom Software Built for <span className="aurora-text">Speed &amp; Scale.</span>
+          </h1>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        {/* Header Strip: Apple/Linear Minimalist Hierarchy */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-[#00F2FE] tracking-widest uppercase mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-[#00F2FE]" />
-              <span>ENTERPRISE SOLUTIONS CATALOGUE</span>
-            </div>
-            
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08]">
-              Software Architecture.{' '}
-              <span className="bg-gradient-to-r from-[#00F2FE] via-[#38BDF8] to-[#6366F1] bg-clip-text text-transparent">
-                Engineered for Scale.
-              </span>
-            </h1>
+          <p className="text-sm sm:text-lg text-slate-300/85 max-w-2xl mx-auto leading-relaxed">
+            From business websites and mobile apps to AI automation and cloud platforms — clean, fast, and 100% owned by you.
+          </p>
 
-            <p className="text-slate-400 text-base sm:text-lg font-normal leading-relaxed mt-4">
-              Mission-critical web, AI autonomous workflows, and cloud SaaS platforms deployed with zero text bloat.
-            </p>
-          </div>
-
-          {/* Filter Navigation Pills */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#0B0F19]/90 border border-white/10 backdrop-blur-md self-start md:self-end">
-            {(
-              [
-                { id: 'all', label: 'All Solutions' },
-                { id: 'flagship', label: 'Flagship' },
-                { id: 'cloud', label: 'Cloud & SaaS' },
-                { id: 'web', label: 'Web & Mobile' },
-              ] as const
-            ).map((tab) => (
+          <div className="pt-3 flex flex-wrap items-center justify-center gap-2">
+            {FILTERS.map((f) => (
               <button
-                key={tab.id}
-                onClick={() => setActiveFilter(tab.id)}
-                className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer ${
-                  activeFilter === tab.id
-                    ? 'bg-gradient-to-r from-[#00F2FE] to-[#6366F1] text-slate-950 font-bold shadow-md shadow-cyan-500/20'
-                    : 'text-slate-400 hover:text-white'
+                key={f.id}
+                onClick={() => setFilter(f.id)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                  filter === f.id
+                    ? 'aurora-btn-primary'
+                    : 'bg-[#080D1C]/75 text-slate-300 border border-white/10 hover:text-white hover:border-cyan-400/35'
                 }`}
               >
-                {tab.label}
+                {f.label}
               </button>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
+      </div>
 
-        {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredSolutions.map((solution) => (
-            <BentoCard
-              key={solution.id}
-              item={solution}
-              onOpenInquiry={onOpenInquiry}
-            />
+      {/* Solutions Grid */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((item) => (
+            <StaggerItem key={item.id}>
+              <SolutionCard
+                item={item}
+                onInquire={(title) => onOpenInquiry && onOpenInquiry(title)}
+              />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
+      </div>
 
-        {/* Bottom Fast Action Terminal Strip */}
-        <div className="rounded-3xl p-6 sm:p-8 bg-[#0B0F19]/80 border border-white/10 backdrop-blur-xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#00F2FE] shrink-0">
-              <Terminal className="w-6 h-6" />
+      <SeamlessAuroraBridge variant="center" className="mt-16" />
+
+      {/* Bottom Trust Banner */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <ScrollReveal direction="scale">
+          <div className="aurora-card aurora-border-glow rounded-3xl p-8 sm:p-10 text-center space-y-5">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#00F2FE]">
+              <Zap className="w-4 h-4" />
+              <span>Govt. MSME Registered • 100% IP Ownership • 30-Day Support</span>
             </div>
-            <div>
-              <div className="text-white font-bold text-base sm:text-lg">
-                Need a Custom Cloud Architecture or Dedicated SLA?
-              </div>
-              <div className="text-slate-400 text-xs sm:text-sm font-mono mt-0.5">
-                Rapid turnaround • Direct technical WhatsApp & email support • &lt; 2 Hrs SLA
-              </div>
-            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Have a project idea? Let&apos;s turn it into reality.
+            </h2>
+            <p className="text-sm sm:text-base text-slate-300/80 max-w-xl mx-auto">
+              Tell us your goal and get a clear, fixed-price plan within 2 hours — no obligations.
+            </p>
+            <button
+              onClick={() => onOpenInquiry && onOpenInquiry('Custom Software Project')}
+              className="aurora-btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm cursor-pointer"
+            >
+              <span>Start Your Project</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
-
-          <button
-            onClick={() => onOpenInquiry && onOpenInquiry('Custom Software Architecture')}
-            className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#00F2FE] to-[#6366F1] text-slate-950 font-bold text-xs sm:text-sm tracking-wider uppercase font-sans hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-cyan-500/20 shrink-0 cursor-pointer"
-          >
-            Request Technical Quote →
-          </button>
-        </div>
-
+        </ScrollReveal>
       </div>
     </div>
   );
