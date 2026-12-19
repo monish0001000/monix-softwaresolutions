@@ -1,16 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import {
-  GraduationCap,
-  Code2,
-  ArrowRight,
-  Activity,
-  Landmark,
-  Bot,
-  Shield,
-  Terminal,
-  Cpu,
-} from 'lucide-react';
+import { GraduationCap, Code2, ArrowRight } from 'lucide-react';
 import { Language, PageView } from '../types';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -23,22 +13,25 @@ interface CyberShowcaseSectionProps {
 
 const DOMAIN_PREVIEWS = [
   {
-    title: 'AI & Healthcare',
-    desc: 'Smart diagnostics, patient portals & medical AI.',
+    title: 'AI & Neural Systems',
+    desc: 'Smart diagnostics, prediction models & IEEE research builds.',
     tag: 'IEEE 2026',
-    icon: Activity,
+    image: '/assets/service-ieee.webp',
+    alt: 'AI neural network project and research blueprint displayed on laptop',
   },
   {
-    title: 'FinTech & Banking',
-    desc: 'Payment dashboards, fraud alerts & wallets.',
+    title: 'FinTech & Analytics',
+    desc: 'Payment dashboards, fraud alerts & live cloud KPIs.',
     tag: 'High Demand',
-    icon: Landmark,
+    image: '/assets/service-cloud.webp',
+    alt: 'FinTech analytics and SaaS cloud dashboard with glowing graphs',
   },
   {
     title: 'Generative AI Agents',
-    desc: 'Custom chatbots, RAG search & automation.',
+    desc: 'Custom chatbots, document search & RAG automation.',
     tag: 'Flagship',
-    icon: Bot,
+    image: '/assets/service-ai.webp',
+    alt: 'Generative AI assistant connected to vector document search',
   },
 ];
 
@@ -47,19 +40,22 @@ const INTERNSHIP_PREVIEWS = [
     title: 'Generative AI & LLMs',
     desc: 'Build live AI chatbots & RAG apps in 5–30 days.',
     tag: 'MSME Cert',
-    icon: Cpu,
-  },
-  {
-    title: 'Cybersecurity & SOC',
-    desc: 'Hands-on web security & ethical hacking labs.',
-    tag: 'Live Labs',
-    icon: Shield,
+    image: '/assets/service-ai.webp',
+    alt: 'AI chatbot and RAG lab environment for LLM internship',
   },
   {
     title: 'Full-Stack Web & Cloud',
-    desc: 'Ship real React, API & cloud projects live.',
+    desc: 'Ship real React, Next.js & TypeScript apps live.',
     tag: 'Portfolio Ready',
-    icon: Terminal,
+    image: '/assets/intern-fullstack.webp',
+    alt: 'Full-stack React Next.js TypeScript coding internship workspace',
+  },
+  {
+    title: 'Product & UI/UX Engineering',
+    desc: 'Design modern web & mobile interfaces from scratch.',
+    tag: 'Hands-On Labs',
+    image: '/assets/service-uiux.webp',
+    alt: 'UI/UX design system and wireframe boards for hands-on training',
   },
 ];
 
@@ -123,52 +119,56 @@ export const CyberShowcaseSection: React.FC<CyberShowcaseSectionProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-5"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
           >
-            {items.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  onClick={() =>
-                    onOpenInquiry(
-                      activeTab === 'domains' ? 'Academic Projects' : 'AI Internship',
-                      item.title
-                    )
-                  }
-                  className="aurora-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer group"
-                >
+            {items.map((item) => (
+              <div
+                key={item.title}
+                onClick={() =>
+                  onOpenInquiry(
+                    activeTab === 'domains' ? 'Academic Projects' : 'AI Internship',
+                    item.title
+                  )
+                }
+                className="aurora-card aurora-border-glow rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer group"
+              >
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#03050A]">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060B18] via-[#060B18]/15 to-transparent" />
+                  <span className="aurora-pill backdrop-blur-md absolute top-3.5 right-3.5 text-[11px] font-semibold px-3 py-1 rounded-full">
+                    {item.tag}
+                  </span>
+                </div>
+
+                <div className="p-5 sm:p-6 pt-3 flex flex-col flex-grow justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border border-white/10 flex items-center justify-center text-[#00F2FE]">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <span className="aurora-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
-                        {item.tag}
-                      </span>
-                    </div>
                     <h3 className="text-lg font-bold text-white group-hover:text-cyan-200 transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-slate-300/80 mt-2 leading-relaxed">
+                    <p className="text-sm text-slate-300/80 mt-1.5 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center gap-1.5 text-xs font-semibold text-cyan-200 group-hover:text-white transition-colors">
+                  <div className="mt-5 flex items-center gap-1.5 text-xs font-semibold text-cyan-200 group-hover:text-white transition-colors">
                     <span>{activeTab === 'domains' ? 'Ask about domain' : 'Apply now'}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-8 flex justify-center">
+        <div className="mt-9 flex justify-center">
           <button
             onClick={handleExploreAll}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-sm font-semibold text-white transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-sm font-semibold text-white transition-all cursor-pointer"
           >
             <span>
               {activeTab === 'domains'

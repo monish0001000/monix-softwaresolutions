@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Terminal, Globe, Cpu, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { Language } from '../types';
 import { ScrollReveal, StaggerGrid, StaggerItem } from './ScrollReveal';
 
@@ -15,56 +15,56 @@ interface ProjectCard {
   category: string;
   desc: string;
   highlights: string[];
-  icon: React.ComponentType<{ className?: string }>;
+  image: string;
+  alt: string;
   serviceType: 'web' | 'mobile' | 'internship' | 'projects';
   inquiryService: string;
-  glow: string;
 }
 
 const FEATURED_PROJECTS: ProjectCard[] = [
   {
-    id: 'sentinel-soc',
-    title: 'Sentinel SOC',
-    category: 'Cybersecurity Platform',
-    desc: 'An AI security dashboard that monitors live network activity, detects threats early, and helps teams respond faster.',
-    highlights: ['Threat Monitoring', 'Automated Alerts'],
-    icon: Shield,
-    serviceType: 'projects',
-    inquiryService: 'Academic Projects',
-    glow: 'from-cyan-400/18 via-blue-500/8 to-transparent',
-  },
-  {
-    id: 'web-os',
-    title: 'MONIX Web-OS',
-    category: 'Cloud Workspace',
-    desc: 'A browser-based desktop environment with built-in file management, peer sharing, and voice AI assistance.',
-    highlights: ['Cloud Files', 'Voice AI'],
-    icon: Terminal,
+    id: 'commerce-suite',
+    title: 'MONIX Commerce Suite',
+    category: 'E-Commerce & Web',
+    desc: 'Responsive storefront & live inventory dashboard built for mobile shoppers and fast checkouts.',
+    highlights: ['Web + Mobile', 'Payments'],
+    image: '/assets/showcase-web.webp',
+    alt: 'E-commerce storefront and inventory dashboard on laptop and mobile',
     serviceType: 'web',
     inquiryService: 'Website Development',
-    glow: 'from-indigo-400/20 via-blue-500/8 to-transparent',
   },
   {
-    id: 'social-sim',
-    title: 'Security Awareness Suite',
-    category: 'Training & Simulation',
-    desc: 'An interactive training tool that demonstrates real-world phishing and web attack patterns so teams learn how to stay safe.',
-    highlights: ['Interactive Labs', 'OWASP Defense'],
-    icon: Globe,
+    id: 'sentinel-cloud',
+    title: 'Sentinel Cloud Monitor',
+    category: 'Analytics Platform',
+    desc: 'Real-time cloud analytics and anomaly dashboard built for high-uptime SaaS teams.',
+    highlights: ['Live Telemetry', 'Cloud SaaS'],
+    image: '/assets/service-cloud.webp',
+    alt: 'Real-time cloud SaaS analytics and growth monitoring dashboard',
     serviceType: 'projects',
     inquiryService: 'Academic Projects',
-    glow: 'from-emerald-400/16 via-cyan-500/8 to-transparent',
+  },
+  {
+    id: 'mobile-booking',
+    title: 'Pulse Booking App',
+    category: 'Native Mobile App',
+    desc: 'Cross-platform Android & iOS booking and checkout app with instant order tracking.',
+    highlights: ['Android & iOS', 'Smooth UI'],
+    image: '/assets/service-mobile.webp',
+    alt: 'Pulse booking and checkout mobile application shown on two phones',
+    serviceType: 'mobile',
+    inquiryService: 'Mobile Applications',
   },
   {
     id: 'aura-ai',
     title: 'Aura AI Assistant',
     category: 'Conversational AI',
-    desc: 'A custom AI chat assistant that answers customer questions using your own documents and company knowledge base.',
-    highlights: ['Document Search', 'Fast Responses'],
-    icon: Cpu,
+    desc: 'Custom AI assistant that answers customer questions directly from your company documents.',
+    highlights: ['Document Search', 'Smart Chat'],
+    image: '/assets/service-ai.webp',
+    alt: 'Aura AI Assistant chatbot connected to document search engine',
     serviceType: 'internship',
     inquiryService: 'AI Internship',
-    glow: 'from-sky-400/18 via-indigo-500/10 to-transparent',
   },
 ];
 
@@ -78,9 +78,9 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
   };
 
   return (
-    <section id="portfolio" className="relative w-full text-[#F0F6FC] py-20 sm:py-28">
+    <section id="portfolio" className="relative w-full text-[#F0F6FC] py-16 sm:py-24">
       <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
           <div className="max-w-2xl">
             <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4">
               <Sparkles className="w-3.5 h-3.5" />
@@ -91,41 +91,41 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
             </h2>
           </div>
           <p className="text-sm sm:text-base text-slate-300/80 max-w-md leading-relaxed">
-            Real-world platforms spanning AI assistants, cybersecurity dashboards, and modern web applications.
+            A glimpse of the stores, apps, dashboards, and AI assistants we build.
           </p>
         </ScrollReveal>
 
         <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {FEATURED_PROJECTS.map((project) => {
-            const Icon = project.icon;
-            return (
-              <StaggerItem key={project.id}>
-                <div
-                  onClick={() => handleAction(project)}
-                  className="group aurora-card aurora-border-glow relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between cursor-pointer overflow-hidden h-full"
-                >
-                  <div className={`pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-gradient-to-br ${project.glow} blur-2xl opacity-70 group-hover:opacity-100 transition-opacity duration-500`} />
+          {FEATURED_PROJECTS.map((project) => (
+            <StaggerItem key={project.id}>
+              <div
+                onClick={() => handleAction(project)}
+                className="group aurora-card aurora-border-glow relative rounded-3xl flex flex-col justify-between cursor-pointer overflow-hidden h-full"
+              >
+                <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#03050A]">
+                  <img
+                    src={project.image}
+                    alt={project.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060B18] via-[#060B18]/15 to-transparent" />
+                  <span className="aurora-pill backdrop-blur-md absolute top-4 left-4 text-xs font-semibold px-3 py-1 rounded-full">
+                    {project.category}
+                  </span>
+                </div>
 
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between gap-3 mb-6">
-                      <span className="aurora-pill text-xs font-semibold px-3 py-1 rounded-full">
-                        {project.category}
-                      </span>
-                      <div className="w-11 h-11 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-cyan-200 group-hover:scale-110 transition-transform">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                    </div>
-
+                <div className="relative z-10 p-6 sm:p-7 pt-4 flex flex-col flex-grow justify-between">
+                  <div>
                     <h3 className="text-xl sm:text-2xl font-bold text-[#F0F6FC] tracking-tight group-hover:text-cyan-200 transition-colors">
                       {project.title}
                     </h3>
-
-                    <p className="text-sm text-slate-300/80 leading-relaxed mt-2.5 mb-7">
+                    <p className="text-sm text-slate-300/80 leading-relaxed mt-2 mb-5">
                       {project.desc}
                     </p>
                   </div>
 
-                  <div className="relative z-10 pt-5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+                  <div className="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-2">
                       {project.highlights.map((chip, idx) => (
                         <span
@@ -138,14 +138,14 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                     </div>
 
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white group-hover:text-[#00F2FE] transition-colors shrink-0">
-                      <span>Inspect project</span>
+                      <span>Inspect</span>
                       <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </span>
                   </div>
                 </div>
-              </StaggerItem>
-            );
-          })}
+              </div>
+            </StaggerItem>
+          ))}
         </StaggerGrid>
       </div>
     </section>
