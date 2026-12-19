@@ -12,7 +12,6 @@ import {
   Code2,
   ShieldCheck,
   Rocket,
-  ArrowRight
 } from 'lucide-react';
 import { Language, PageView } from '../types';
 
@@ -25,114 +24,97 @@ export interface ServicesSectionProps {
 interface ServiceItem {
   id: string;
   title: string;
-  tag: string;
-  impactSentence: string; // Strictly 6-word impact sentence
-  chips: [string, string, string]; // Strictly 3 clean tech chips
+  priceHint: string;
+  description: string;
   icon: React.ComponentType<{ className?: string }>;
-  accent: string;
   view: PageView;
 }
 
 interface WorkflowPhase {
   phase: string;
   title: string;
-  deliverable: string;
+  description: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
-// 6 Core Services: 1 Headline, 1 Short 6-Word Impact Sentence, 3 Clean Tech Chips
 const SERVICES: ServiceItem[] = [
   {
     id: 'web-dev',
-    title: 'Web Development',
-    tag: 'FLAGSHIP',
-    impactSentence: 'High-converting full-stack web platforms shipped fast.',
-    chips: ['Next.js 15', 'React 19', 'Tailwind'],
+    title: 'Business Websites',
+    priceHint: 'From ₹4,999',
+    description: 'Fast, mobile-ready websites and company portals designed to turn visitors into customers.',
     icon: Globe,
-    accent: '#00F2FE',
     view: 'web-development',
-  },
-  {
-    id: 'ui-ux',
-    title: 'UI/UX Design',
-    tag: 'DESIGN',
-    impactSentence: 'Intuitive design systems with premium aesthetics.',
-    chips: ['Figma', 'Design Systems', 'Motion'],
-    icon: Palette,
-    accent: '#6366F1',
-    view: 'web-development',
-  },
-  {
-    id: 'ai-tech',
-    title: 'AI & Autonomous Systems',
-    tag: 'NEXT-GEN',
-    impactSentence: 'Production-grade AI workflows that automate operations.',
-    chips: ['LLMs', 'FastAPI', 'Vector RAG'],
-    icon: Cpu,
-    accent: '#00F2FE',
-    view: 'ai-internships',
   },
   {
     id: 'mobile-apps',
-    title: 'Mobile Applications',
-    tag: 'MOBILE',
-    impactSentence: 'High-performance native apps for iOS and Android.',
-    chips: ['Flutter', 'React Native', 'Kotlin'],
+    title: 'Mobile Apps',
+    priceHint: 'From ₹7,999',
+    description: 'Smooth Android and iOS applications built for e-commerce, bookings, and startups.',
     icon: Smartphone,
-    accent: '#10B981',
     view: 'mobile-applications',
+  },
+  {
+    id: 'ai-tech',
+    title: 'AI & Automation',
+    priceHint: 'Custom AI',
+    description: 'Smart chatbots, document search, and workflow automation tailored to your business.',
+    icon: Cpu,
+    view: 'ai-internships',
+  },
+  {
+    id: 'ui-ux',
+    title: 'UI / UX Design',
+    priceHint: 'Product Design',
+    description: 'Clean, modern interfaces and interactive prototypes that feel effortless to use.',
+    icon: Palette,
+    view: 'web-development',
   },
   {
     id: 'custom-software',
     title: 'Custom Cloud Software',
-    tag: 'ENTERPRISE',
-    impactSentence: 'Scalable cloud microservices with sub-second latency.',
-    chips: ['Docker', 'PostgreSQL', 'Microservices'],
+    priceHint: 'Enterprise',
+    description: 'Scalable dashboards, billing tools, and internal SaaS platforms built for reliability.',
     icon: Server,
-    accent: '#6366F1',
     view: 'web-development',
   },
   {
     id: 'project-doc',
-    title: 'Technical Architecture',
-    tag: 'STANDARDS',
-    impactSentence: 'IEEE-compliant architecture blueprints and system schemas.',
-    chips: ['SRS Specs', 'UML / ERD', 'OpenAPI'],
+    title: 'IEEE Projects & Internships',
+    priceHint: 'Students & Colleges',
+    description: 'Live AI internships and final-year IEEE projects with full code, report, and mentorship.',
     icon: FileText,
-    accent: '#00F2FE',
     view: 'academic-projects',
   },
 ];
 
-// 4 Phases: Ultra-Short Titles and Single-Line Deliverables
 const WORKFLOW_PHASES: WorkflowPhase[] = [
   {
     phase: '01',
-    title: 'Blueprints',
-    deliverable: 'SRS Architecture & Schema Specifications',
+    title: 'Share Your Idea',
+    description: 'Tell us your goal, timeline, and budget in a quick 15-minute call or message.',
     icon: Layers,
   },
   {
     phase: '02',
-    title: 'Core Build',
-    deliverable: 'Modular Clean Code & Tested APIs',
+    title: 'Design & Build',
+    description: 'We share a live preview early and build your product in clean, fast milestones.',
     icon: Code2,
   },
   {
     phase: '03',
-    title: 'Security',
-    deliverable: 'Zero-Defect Audit & Hardened SSL',
+    title: 'Test & Secure',
+    description: 'Every page and API is checked for speed, mobile responsiveness, and security.',
     icon: ShieldCheck,
   },
   {
     phase: '04',
-    title: 'Launch',
-    deliverable: 'Global Edge CDN & Instant Deployment',
+    title: 'Launch & Support',
+    description: 'We deploy your site or app live and stay available for updates and support.',
     icon: Rocket,
   },
 ];
 
-// Apple/Linear Minimalist Service Card
 const ServiceCard: React.FC<{
   service: ServiceItem;
   onNavigate?: (view: PageView) => void;
@@ -153,118 +135,92 @@ const ServiceCard: React.FC<{
     <div
       onMouseMove={handleMouseMove}
       onClick={() => {
-        if (onOpenInquiry) {
-          onOpenInquiry(service.title);
-        } else if (onNavigate) {
+        if (onNavigate) {
           onNavigate(service.view);
+        } else if (onOpenInquiry) {
+          onOpenInquiry(service.title);
         }
       }}
-      className="group relative rounded-xl lg:rounded-2xl p-3 sm:p-4 lg:p-4.5 bg-[#0B0F19]/80 backdrop-blur-xl border border-white/10 hover:border-[#00F2FE]/40 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.4)] hover:-translate-y-1 cursor-pointer"
+      className="group relative rounded-2xl p-6 sm:p-7 bg-[#0B0F19]/60 border border-white/[0.08] hover:border-[#00F2FE]/40 transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1 cursor-pointer"
     >
-      {/* Subtle Cursor Spotlight Tracking Layer */}
       <motion.div
-        className="pointer-events-none absolute -inset-px rounded-xl lg:rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{
           background: useMotionTemplate`
             radial-gradient(
-              240px circle at ${mouseX}px ${mouseY}px,
-              rgba(0, 242, 254, 0.15),
+              260px circle at ${mouseX}px ${mouseY}px,
+              rgba(0, 242, 254, 0.10),
               transparent 70%
             )
           `,
         }}
       />
 
-      <div>
-        {/* Top Header: Icon & Micro Tag */}
-        <div className="flex items-center justify-between mb-2 sm:mb-3">
-          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#00F2FE] group-hover:scale-105 group-hover:border-[#00F2FE]/40 group-hover:shadow-[0_0_15px_rgba(0,242,254,0.3)] transition-all duration-300">
-            <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+      <div className="relative z-10">
+        <div className="flex items-center justify-between mb-5">
+          <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-[#00F2FE] group-hover:bg-[#00F2FE]/10 group-hover:border-[#00F2FE]/30 transition-all duration-300">
+            <Icon className="w-5 h-5" />
           </div>
-          <span className="font-mono text-[9px] sm:text-[10px] tracking-widest uppercase px-2 py-0.5 rounded-full bg-white/5 text-slate-400 border border-white/5 group-hover:text-[#00F2FE] group-hover:border-[#00F2FE]/30 transition-colors">
-            {service.tag}
+          <span className="text-xs font-medium text-slate-400 group-hover:text-cyan-300 transition-colors">
+            {service.priceHint}
           </span>
         </div>
 
-        {/* 1. Headline */}
-        <h3 className="text-sm sm:text-base lg:text-lg font-bold text-white tracking-tight group-hover:text-[#00F2FE] transition-colors">
+        <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight group-hover:text-[#00F2FE] transition-colors">
           {service.title}
         </h3>
 
-        {/* 2. Short 6-Word Impact Sentence */}
-        <p className="text-xs text-slate-400 font-normal leading-relaxed mt-1 sm:mt-1.5 line-clamp-2">
-          {service.impactSentence}
+        <p className="text-sm text-slate-400 leading-relaxed mt-2">
+          {service.description}
         </p>
       </div>
 
-      {/* 3. Three Clean Tech Chips & Subtle Action Arrow */}
-      <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-white/5 flex items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1">
-          {service.chips.map((chip) => (
-            <span
-              key={chip}
-              className="text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/5 group-hover:border-white/10"
-            >
-              {chip}
-            </span>
-          ))}
-        </div>
-        <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/5 flex items-center justify-center text-slate-400 group-hover:text-white group-hover:bg-[#00F2FE] group-hover:text-slate-950 transition-all shrink-0">
-          <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-        </div>
+      <div className="relative z-10 mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-white transition-colors">
+        <span>Explore details</span>
+        <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#00F2FE] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
       </div>
     </div>
   );
 };
 
-// Apple/Linear Minimalist 4-Phase Engineering Pipeline
 export const EngineeringPipeline: React.FC = () => {
   return (
-    <section id="pipeline" className="relative min-h-[100dvh] w-full flex flex-col justify-center items-center bg-[#07090E] text-white py-8 sm:py-12 lg:py-16 snap-section">
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center py-4 sm:py-6 lg:py-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-8 lg:mb-10">
-          <div>
-            <div className="text-[10px] sm:text-xs font-mono text-[#00F2FE] tracking-widest uppercase mb-1">
-              PROCESS BLUEPRINT
-            </div>
-            <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
-              Engineering Pipeline
-            </h3>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-400 max-w-sm">
-            Four disciplined phases from specification to global production.
+    <section id="pipeline" className="relative w-full bg-[#050B14] text-white py-20 sm:py-28 border-t border-white/[0.06]">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-12 sm:mb-14">
+          <p className="text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-2">
+            How We Work
+          </p>
+          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
+            From idea to live launch in 4 simple steps.
+          </h3>
+          <p className="text-sm sm:text-base text-slate-400 mt-3 leading-relaxed">
+            A clear, transparent process with zero guesswork and regular live previews.
           </p>
         </div>
 
-        {/* 4 Pipeline Phases Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {WORKFLOW_PHASES.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.phase}
-                className="group relative rounded-xl lg:rounded-2xl p-4 sm:p-5 lg:p-6 bg-[#0B0F19]/70 border border-white/10 hover:border-[#00F2FE]/40 transition-all duration-300 flex flex-col justify-between shadow-sm hover:-translate-y-1"
+                className="group rounded-2xl p-6 bg-[#0B0F19]/60 border border-white/[0.08] hover:border-white/20 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3 sm:mb-4">
-                    <span className="font-mono text-xs font-bold text-[#00F2FE]">
-                      {item.phase}
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="text-xs font-semibold text-[#00F2FE] tracking-wider">
+                      STEP {item.phase}
                     </span>
-                    <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-slate-400 group-hover:text-white transition-colors">
+                    <div className="w-9 h-9 rounded-xl bg-white/[0.04] flex items-center justify-center text-slate-400 group-hover:text-white transition-colors">
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
-                  <h4 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                  <h4 className="text-lg font-bold text-white tracking-tight">
                     {item.title}
                   </h4>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-white/5">
-                  <span className="text-[9px] sm:text-[10px] font-mono text-slate-500 uppercase block tracking-wider">
-                    DELIVERABLE
-                  </span>
-                  <p className="text-xs text-slate-300 font-medium mt-0.5">
-                    {item.deliverable}
+                  <p className="text-sm text-slate-400 leading-relaxed mt-2">
+                    {item.description}
                   </p>
                 </div>
               </div>
@@ -281,29 +237,23 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onOpenInquiryWithService,
 }) => {
   return (
-    <section id="services" className="relative min-h-[100dvh] w-full flex flex-col justify-center items-center bg-[#07090E] text-white py-8 sm:py-12 lg:py-16 snap-section">
-      {/* Ambient Cyber Grid Accent */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(0,242,254,0.04)_1px,transparent_1px)] [background-size:32px_32px] pointer-events-none opacity-40" />
-
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center py-2 sm:py-4 lg:py-6">
-        
-        {/* Section Header: Minimalist & Focused */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-4 sm:mb-6 lg:mb-7">
-          <div className="max-w-xl">
-            <div className="inline-flex items-center space-x-2 px-2.5 py-0.5 sm:py-1 rounded-full bg-white/5 border border-white/10 text-[10px] sm:text-xs font-mono text-[#00F2FE] tracking-widest uppercase mb-1.5 sm:mb-2">
-              <span>CORE CAPABILITIES</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
-              High-Performance Services.
+    <section id="services" className="relative w-full bg-[#050B14] text-white py-20 sm:py-28 border-t border-white/[0.06]">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 sm:mb-14">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-2">
+              What We Do
+            </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
+              Everything you need to build, launch, and grow.
             </h2>
           </div>
-          <p className="text-slate-400 text-xs sm:text-sm max-w-md font-normal leading-relaxed">
-            Clean architectures engineered for performance, security, and exponential scale.
+          <p className="text-slate-400 text-sm sm:text-base max-w-md leading-relaxed">
+            Whether you are launching a business, automating with AI, or completing an IEEE project, we make it simple.
           </p>
         </div>
 
-        {/* Clean 6-Card Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5 lg:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {SERVICES.map((service) => (
             <ServiceCard
               key={service.id}
@@ -315,13 +265,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             />
           ))}
         </div>
-
       </div>
     </section>
   );
 };
 
-
-// Aliases for backwards compatibility
 export { EngineeringPipeline as EngineeringWorkflowTimeline };
 export default ServicesSection;

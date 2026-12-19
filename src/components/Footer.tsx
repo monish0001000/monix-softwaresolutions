@@ -38,18 +38,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate, onOpenInquiry 
   };
 
   return (
-    <footer className="bg-[#07090E] text-[#F8FAFC] border-t border-white/10 pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-12 relative overflow-hidden selection:bg-[#00F2FE]/30 selection:text-white">
-      {/* Attractive Glowing Cyber Gradient Top Border Line */}
-      <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-transparent via-[#00F2FE] via-sky-400 via-[#6366F1] to-transparent shadow-[0_0_25px_rgba(0,242,254,0.9),0_0_50px_rgba(99,102,241,0.5)] z-10" />
-
-      {/* Atmospheric Multi-Hue Ambient Gradient Glows */}
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[850px] h-[220px] bg-gradient-to-b from-[#00F2FE]/15 via-[#6366F1]/10 to-transparent blur-[90px] pointer-events-none" />
-      <div className="absolute -bottom-24 -left-20 w-[500px] h-[350px] bg-gradient-to-tr from-[#00F2FE]/15 via-[#3B82F6]/10 to-transparent blur-[100px] pointer-events-none" />
-      <div className="absolute -bottom-24 -right-20 w-[500px] h-[350px] bg-gradient-to-tl from-[#6366F1]/20 via-[#00F2FE]/10 to-transparent blur-[100px] pointer-events-none" />
-
-      {/* Background Cyber Grid Pattern */}
-      <div className="absolute inset-0 cyber-grid-pattern opacity-30 pointer-events-none" />
-
+    <footer className="bg-[#050B14] text-[#F8FAFC] border-t border-white/[0.08] pt-12 sm:pt-16 pb-10 relative overflow-hidden selection:bg-[#00F2FE]/30 selection:text-white">
       <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Operational Status Beacon Bar */}

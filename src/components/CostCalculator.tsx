@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calculator, Check, Sparkles, Send, ShieldCheck, Zap, Clock, ArrowRight } from 'lucide-react';
+import { Check, ShieldCheck, Clock, ArrowRight } from 'lucide-react';
 import { Language } from '../types';
 
 interface CostCalculatorProps {
@@ -27,64 +27,63 @@ interface CategoryConfig {
 const CATEGORY_CONFIGS: Record<ServiceCategoryKey, CategoryConfig> = {
   web: {
     name: 'Website Development',
-    starter: { price: 4999, label: 'Starter Business Page' },
-    pro: { price: 11999, label: 'Professional Corporate Portal' },
-    enterprise: { price: 24999, label: 'Enterprise Custom SaaS Platform' },
+    starter: { price: 4999, label: 'Starter Business Website' },
+    pro: { price: 11999, label: 'Professional Company Portal' },
+    enterprise: { price: 24999, label: 'Custom SaaS / Web Platform' },
     features: [
-      { id: 'ecommerce', name: 'E-Commerce & Payment Gateway', price: 3500 },
-      { id: 'ai', name: 'AI Chatbot & Smart Agent', price: 4000 },
-      { id: 'admin', name: 'Custom Admin Dashboard (CMS)', price: 2500 },
-      { id: 'multilang', name: 'Multi-Language Support (EN/TA)', price: 1500 },
-      { id: 'seo', name: 'Google SEO & 100/100 Lighthouse', price: 1500 },
-      { id: 'express', name: 'Priority 48-Hour Sprint Delivery', price: 3000 },
+      { id: 'ecommerce', name: 'Online Store & Payments', price: 3500 },
+      { id: 'ai', name: 'AI Chatbot Assistant', price: 4000 },
+      { id: 'admin', name: 'Admin Dashboard (CMS)', price: 2500 },
+      { id: 'multilang', name: 'Multi-Language (EN / TA)', price: 1500 },
+      { id: 'seo', name: 'Google SEO Optimization', price: 1500 },
+      { id: 'express', name: '48-Hour Express Delivery', price: 3000 },
     ],
   },
   mobile: {
     name: 'Mobile Applications',
-    starter: { price: 7999, label: 'Hybrid Mobile App' },
-    pro: { price: 17999, label: 'Full Native iOS & Android App' },
-    enterprise: { price: 34999, label: 'Enterprise Mobile Suite & Cloud APIs' },
+    starter: { price: 7999, label: 'Starter Android / iOS App' },
+    pro: { price: 17999, label: 'Full iOS & Android App' },
+    enterprise: { price: 34999, label: 'Enterprise App + Cloud API' },
     features: [
-      { id: 'push', name: 'Real-Time Push Notification Engine', price: 2500 },
-      { id: 'offline', name: 'Offline Data Sync & Encrypted Cache', price: 2000 },
-      { id: 'maps', name: 'Google Maps & Live GPS Telemetry', price: 3500 },
-      { id: 'store', name: 'Google Play & App Store Publishing', price: 3000 },
-      { id: 'biometric', name: 'Biometric Security & Fingerprint Auth', price: 2000 },
-      { id: 'analytics', name: 'In-App Telemetry & Usage Analytics', price: 1800 },
+      { id: 'push', name: 'Push Notifications', price: 2500 },
+      { id: 'offline', name: 'Offline Mode & Sync', price: 2000 },
+      { id: 'maps', name: 'Google Maps & Live GPS', price: 3500 },
+      { id: 'store', name: 'Play Store & App Store Setup', price: 3000 },
+      { id: 'biometric', name: 'Fingerprint / Face Login', price: 2000 },
+      { id: 'analytics', name: 'Usage Analytics Dashboard', price: 1800 },
     ],
   },
   internship: {
     name: 'AI Internship',
-    starter: { price: 1499, label: '1-Month Fast-Track AI Mentorship' },
-    pro: { price: 2999, label: '2-Month Full-Stack AI & ML Program' },
-    enterprise: { price: 4999, label: '3-Month Master Program + LOR & Verifiable Cert' },
+    starter: { price: 1499, label: '1-Month Fast-Track Program' },
+    pro: { price: 2999, label: '2-Month Full-Stack AI Program' },
+    enterprise: { price: 4999, label: '3-Month Master + LOR & Cert' },
     features: [
       { id: 'cert', name: 'Govt. MSME Verified Certificate', price: 500 },
-      { id: 'lor', name: 'Official Recommendation Letter (LOR)', price: 600 },
-      { id: 'mentor', name: '1-on-1 Direct Senior Lead Mentorship', price: 1000 },
-      { id: 'paper', name: 'IEEE Research Paper Writing Guidance', price: 1200 },
-      { id: 'resume', name: 'Tech Resume & GitHub Portfolio Review', price: 700 },
-      { id: 'hosting', name: 'Live Cloud Project Deployment Support', price: 800 },
+      { id: 'lor', name: 'Letter of Recommendation (LOR)', price: 600 },
+      { id: 'mentor', name: '1-on-1 Senior Mentorship', price: 1000 },
+      { id: 'paper', name: 'IEEE Paper Writing Guidance', price: 1200 },
+      { id: 'resume', name: 'Resume & GitHub Review', price: 700 },
+      { id: 'hosting', name: 'Live Cloud Deployment', price: 800 },
     ],
   },
   project: {
     name: 'IEEE & Academic Projects',
-    starter: { price: 2999, label: 'Mini Project Code + Abstract + PPT' },
-    pro: { price: 5999, label: 'Major IEEE Project + Full Code & Report' },
-    enterprise: { price: 12999, label: 'Custom Research Project + Paper Publishing' },
+    starter: { price: 2999, label: 'Mini Project + Abstract + PPT' },
+    pro: { price: 5999, label: 'Major IEEE Project + Full Report' },
+    enterprise: { price: 12999, label: 'Custom Research + Paper Support' },
     features: [
-      { id: 'synopsis', name: 'Complete Project Synopsis & Viva PPT', price: 1000 },
-      { id: 'execution', name: 'Live Code Execution & Explanation', price: 1500 },
-      { id: 'paper_pub', name: 'Journal & IEEE Paper Writing Support', price: 2500 },
-      { id: 'hardware', name: 'IoT / Hardware Sensor Integration', price: 3000 },
-      { id: 'express_proj', name: 'Urgent 24-48h Sprint Delivery', price: 2000 },
-      { id: 'plagiarism', name: 'Zero-Plagiarism Verified Report', price: 1200 },
+      { id: 'synopsis', name: 'Synopsis & Viva PPT', price: 1000 },
+      { id: 'execution', name: 'Live Code Walkthrough', price: 1500 },
+      { id: 'paper_pub', name: 'IEEE Paper Writing Support', price: 2500 },
+      { id: 'hardware', name: 'IoT / Sensor Integration', price: 3000 },
+      { id: 'express_proj', name: 'Urgent 48-Hour Delivery', price: 2000 },
+      { id: 'plagiarism', name: 'Plagiarism-Free Report', price: 1200 },
     ],
   },
 };
 
 export const CostCalculator: React.FC<CostCalculatorProps> = ({
-  lang = 'en',
   onOpenInquiryWithEstimate,
 }) => {
   const [serviceType, setServiceType] = useState<ServiceCategoryKey>('web');
@@ -130,47 +129,31 @@ export const CostCalculator: React.FC<CostCalculatorProps> = ({
   };
 
   return (
-    <section id="pricing-calculator" className="relative min-h-[100dvh] w-full flex flex-col justify-center items-center bg-[#07090E] text-[#F8FAFC] py-8 sm:py-12 lg:py-16 snap-section">
-      {/* Ambient Cyber Grid & Glow */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f293714_1px,transparent_1px),linear-gradient(to_bottom,#1f293714_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/4 w-[500px] h-[300px] bg-gradient-to-r from-[#00F2FE]/5 to-[#6366F1]/5 blur-[120px] pointer-events-none" />
-
-      <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center py-2 sm:py-3 lg:py-4">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-2 sm:mb-3 lg:mb-4 space-y-1 sm:space-y-1.5">
-          <div className="inline-flex items-center space-x-2 px-2.5 py-0.5 rounded-full bg-[#00F2FE]/10 border border-[#00F2FE]/25 text-[#00F2FE] text-[10px] sm:text-xs font-mono font-semibold tracking-wider uppercase shadow-[0_0_15px_rgba(0,242,254,0.12)]">
-            <Calculator className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-            <span>INTERACTIVE ESTIMATION ENGINE</span>
-          </div>
-
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#F8FAFC] tracking-tight">
-            Project Cost Calculator
-          </h2>
-
-          <p className="text-xs sm:text-sm text-slate-400 font-light max-w-xl mx-auto line-clamp-1">
-            Configure your technical scope, package tier, and add-ons for an instant, transparent architecture estimate.
+    <section id="pricing-calculator" className="relative w-full bg-[#050B14] text-[#F8FAFC] py-20 sm:py-28 border-t border-white/[0.06]">
+      <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-10 sm:mb-12">
+          <p className="text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-2">
+            Transparent Pricing
           </p>
-
-          <div className="w-10 sm:w-12 h-0.5 bg-gradient-to-r from-transparent via-[#00F2FE] to-transparent mx-auto rounded-full mt-1" />
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#F8FAFC] tracking-tight">
+            Estimate your project cost in seconds.
+          </h2>
+          <p className="text-sm sm:text-base text-slate-400 mt-3 leading-relaxed">
+            Pick what you need below to see an instant ballpark budget before we talk.
+          </p>
         </div>
 
-        {/* Calculator Widget Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start">
-          
-          {/* Options Column (8 cols) */}
-          <div className="lg:col-span-8 space-y-2 sm:space-y-3 p-3 sm:p-4 lg:p-4.5 rounded-xl lg:rounded-2xl bg-[#111827]/70 backdrop-blur-md border border-white/[0.08] shadow-[0_10px_35px_-15px_rgba(0,0,0,0.8)]">
-            
-            {/* Step 1: Service Category Selection */}
-            <div className="space-y-1.5">
-              <label className="text-[11px] font-mono font-semibold text-[#00F2FE] uppercase tracking-wider flex items-center justify-between">
-                <span>01. Select Category</span>
-                <span className="text-[10px] text-slate-400 font-normal">Customized configurations</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Options Column */}
+          <div className="lg:col-span-8 space-y-6 p-6 sm:p-8 rounded-2xl bg-[#0B0F19]/70 border border-white/[0.08]">
+            {/* Step 1: Service Category */}
+            <div>
+              <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-3">
+                1. What are you looking for?
               </label>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {[
-                  { id: 'web', name: 'Web Dev' },
+                  { id: 'web', name: 'Website' },
                   { id: 'mobile', name: 'Mobile App' },
                   { id: 'internship', name: 'AI Internship' },
                   { id: 'project', name: 'IEEE Project' },
@@ -178,9 +161,9 @@ export const CostCalculator: React.FC<CostCalculatorProps> = ({
                   <button
                     key={item.id}
                     onClick={() => handleCategoryChange(item.id as ServiceCategoryKey)}
-                    className={`px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-mono font-bold transition-all border cursor-pointer text-center ${
+                    className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all border cursor-pointer text-center ${
                       serviceType === item.id
-                        ? 'bg-[#00F2FE]/15 text-[#00F2FE] border-[#00F2FE] shadow-[0_0_15px_rgba(0,242,254,0.25)]'
+                        ? 'bg-white text-slate-950 border-white'
                         : 'bg-[#07090E]/60 text-slate-400 border-white/[0.08] hover:border-white/20 hover:text-white'
                     }`}
                   >
@@ -190,76 +173,70 @@ export const CostCalculator: React.FC<CostCalculatorProps> = ({
               </div>
             </div>
 
-            {/* Step 2: Package Scale / Tier */}
-            <div className="space-y-1.5">
-              <label className="text-[11px] font-mono font-semibold text-[#00F2FE] uppercase tracking-wider flex items-center justify-between">
-                <span>02. Select Package Scale</span>
-                <span className="text-[10px] text-emerald-400 font-mono">Live Price Updates</span>
+            {/* Step 2: Plan Tier */}
+            <div>
+              <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-3">
+                2. Choose a plan
               </label>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
                   { id: 'starter', title: 'Starter', cfg: currentConfig.starter },
-                  { id: 'pro', title: 'Pro (Popular)', cfg: currentConfig.pro },
-                  { id: 'enterprise', title: 'Enterprise', cfg: currentConfig.enterprise },
+                  { id: 'pro', title: 'Recommended', cfg: currentConfig.pro },
+                  { id: 'enterprise', title: 'Custom Scale', cfg: currentConfig.enterprise },
                 ].map((tier) => (
                   <button
                     key={tier.id}
                     onClick={() => setScale(tier.id as ScaleTierKey)}
-                    className={`p-2.5 sm:p-3 rounded-xl text-left transition-all border cursor-pointer flex flex-col justify-between ${
+                    className={`p-4 rounded-xl text-left transition-all border cursor-pointer flex flex-col justify-between ${
                       scale === tier.id
-                        ? 'bg-[#00F2FE]/10 border-[#00F2FE] ring-1 ring-[#00F2FE]/40 shadow-[0_0_20px_rgba(0,242,254,0.15)]'
+                        ? 'bg-[#00F2FE]/10 border-[#00F2FE]/60'
                         : 'bg-[#07090E]/60 border-white/[0.08] hover:border-white/20'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-0.5">
-                        <span className="text-xs sm:text-sm font-bold text-white">{tier.title}</span>
-                        {scale === tier.id && <Check className="w-3.5 h-3.5 text-[#00F2FE] shrink-0" />}
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-sm font-bold text-white">{tier.title}</span>
+                        {scale === tier.id && <Check className="w-4 h-4 text-[#00F2FE] shrink-0" />}
                       </div>
-                      <p className="text-[10px] text-slate-400 font-light leading-tight line-clamp-1">{tier.cfg.label}</p>
+                      <p className="text-xs text-slate-400 leading-snug">{tier.cfg.label}</p>
                     </div>
-
-                    <div className="mt-1.5 pt-1 border-t border-white/[0.06] text-[#00F2FE] text-[11px] sm:text-xs font-mono font-bold flex flex-wrap items-baseline justify-between gap-1">
-                      <span>~ ₹{tier.cfg.price.toLocaleString('en-IN')}</span>
-                      <span className="text-[9px] text-slate-500 font-normal">(Approx)</span>
+                    <div className="mt-3 pt-2.5 border-t border-white/[0.06] text-[#00F2FE] text-sm font-bold">
+                      ₹{tier.cfg.price.toLocaleString('en-IN')}
                     </div>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Step 3: Add-on Features Toggles */}
-            <div className="space-y-1.5">
-              <label className="text-[11px] font-mono font-semibold text-[#00F2FE] uppercase tracking-wider flex items-center justify-between">
-                <span>03. Architecture Add-ons</span>
-                <span className="text-[10px] text-slate-400 font-normal">Click to toggle</span>
+            {/* Step 3: Optional Add-ons */}
+            <div>
+              <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-3">
+                3. Optional add-ons
               </label>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {currentConfig.features.map((feat) => {
                   const isChecked = selectedFeatures.includes(feat.id);
                   return (
                     <button
                       key={feat.id}
                       onClick={() => toggleFeature(feat.id)}
-                      className={`p-2 rounded-lg border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
                         isChecked
-                          ? 'bg-[#6366F1]/15 border-[#6366F1]/50 text-white shadow-[0_0_15px_rgba(99,102,241,0.15)]'
-                          : 'bg-[#07090E]/50 border-white/[0.06] text-slate-400 hover:border-white/20 hover:text-slate-300'
+                          ? 'bg-white/[0.06] border-[#00F2FE]/40 text-white'
+                          : 'bg-[#07090E]/40 border-white/[0.06] text-slate-400 hover:border-white/20 hover:text-slate-200'
                       }`}
                     >
-                      <div className="flex items-center space-x-2 min-w-0 pr-1">
+                      <div className="flex items-center space-x-2.5 min-w-0">
                         <div
-                          className={`w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 transition-colors ${
+                          className={`w-4 h-4 rounded flex items-center justify-center shrink-0 transition-colors ${
                             isChecked ? 'bg-[#00F2FE] text-[#07090E]' : 'border border-slate-600'
                           }`}
                         >
-                          {isChecked && <Check className="w-2.5 h-2.5 stroke-[3]" />}
+                          {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                         </div>
-                        <span className="text-[11px] sm:text-xs font-medium truncate">{feat.name}</span>
+                        <span className="text-xs sm:text-sm font-medium truncate">{feat.name}</span>
                       </div>
-                      <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#00F2FE] shrink-0">
+                      <span className="text-xs font-semibold text-slate-300 shrink-0">
                         +₹{feat.price.toLocaleString('en-IN')}
                       </span>
                     </button>
@@ -267,37 +244,31 @@ export const CostCalculator: React.FC<CostCalculatorProps> = ({
                 })}
               </div>
             </div>
-
           </div>
 
-          {/* Estimate Summary Panel (4 cols) */}
+          {/* Estimate Summary Panel */}
           <div className="lg:col-span-4">
-            <div className="p-3.5 sm:p-4 lg:p-5 rounded-xl lg:rounded-2xl bg-[#111827]/80 backdrop-blur-xl border border-white/[0.08] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.8)] space-y-2.5 sm:space-y-3.5">
-              
+            <div className="p-6 sm:p-7 rounded-2xl bg-[#0B0F19] border border-white/[0.1] space-y-5 lg:sticky lg:top-24">
               <div>
-                <span className="text-[9px] font-mono uppercase tracking-widest text-[#00F2FE] bg-[#00F2FE]/10 px-2.5 py-0.5 rounded-full border border-[#00F2FE]/20 font-semibold">
-                  DYNAMIC ESTIMATE
-                </span>
-                <p className="text-[11px] text-slate-400 mt-1.5 font-light">
-                  Estimated budget based on your selected stack:
+                <p className="text-xs font-semibold text-[#00F2FE] uppercase tracking-wider">
+                  Estimated Total
                 </p>
-                <div className="mt-1 flex items-baseline space-x-2">
-                  <span className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight">
+                <div className="mt-2 flex items-baseline space-x-2">
+                  <span className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                     ₹{totalEstimate.toLocaleString('en-IN')}
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">*Approx</span>
+                  <span className="text-xs text-slate-400">approx.</span>
                 </div>
               </div>
 
-              {/* Scope Breakdown */}
-              <div className="p-2.5 rounded-xl bg-[#07090E]/70 border border-white/[0.06] space-y-1 text-xs font-mono">
-                <div className="flex justify-between text-slate-300 pb-1 border-b border-white/[0.06]">
-                  <span className="truncate pr-2">{currentConfig.name} ({scale.toUpperCase()})</span>
-                  <span className="text-[#00F2FE] shrink-0">₹{currentConfig[scale].price.toLocaleString('en-IN')}</span>
+              <div className="p-3.5 rounded-xl bg-[#07090E]/70 border border-white/[0.06] space-y-2 text-xs">
+                <div className="flex justify-between text-slate-300 pb-2 border-b border-white/[0.06]">
+                  <span className="truncate pr-2">{currentConfig.name}</span>
+                  <span className="text-white font-semibold shrink-0">₹{currentConfig[scale].price.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="flex justify-between text-slate-400 pt-0.5">
+                <div className="flex justify-between text-slate-400">
                   <span>Add-ons ({selectedFeatures.length})</span>
-                  <span className="text-[#00F2FE]">
+                  <span className="text-white">
                     +₹{selectedFeatures
                       .reduce((acc, fId) => acc + (currentConfig.features.find((f) => f.id === fId)?.price || 0), 0)
                       .toLocaleString('en-IN')}
@@ -305,34 +276,28 @@ export const CostCalculator: React.FC<CostCalculatorProps> = ({
                 </div>
               </div>
 
-              {/* SLA & Security Trust Notes */}
-              <div className="space-y-1 text-[10px] font-mono text-slate-400">
-                <div className="flex items-center space-x-1.5 text-emerald-400">
-                  <ShieldCheck className="w-3 h-3 shrink-0" />
-                  <span>256-Bit SSL Encrypted & NDA Protected</span>
+              <div className="space-y-2 text-xs text-slate-400">
+                <div className="flex items-center space-x-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>No hidden fees • 100% code ownership</span>
                 </div>
-                <div className="flex items-center space-x-1.5 text-[#00F2FE]">
-                  <Clock className="w-3 h-3 shrink-0" />
-                  <span>Official Quote Delivered &lt; 2 Hours</span>
+                <div className="flex items-center space-x-2">
+                  <Clock className="w-4 h-4 text-[#00F2FE] shrink-0" />
+                  <span>Detailed quote sent within 2 hours</span>
                 </div>
               </div>
 
-              {/* CTA Action Button */}
               <button
                 onClick={handleRequestQuote}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#00F2FE] via-sky-400 to-[#6366F1] hover:opacity-95 text-slate-950 font-bold text-xs transition-all duration-300 shadow-[0_0_20px_rgba(0,242,254,0.3)] flex items-center justify-center space-x-1.5 cursor-pointer"
+                className="w-full py-3 px-5 rounded-full bg-white hover:bg-cyan-50 text-slate-950 font-semibold text-sm transition-all flex items-center justify-center space-x-2 cursor-pointer"
               >
-                <span>Request Official Proposal</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Get Exact Quote</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
-
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );
-
 };

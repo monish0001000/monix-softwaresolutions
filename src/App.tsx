@@ -65,66 +65,9 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Directional Scroll Snapping:
-  // Forward scroll (down) applies scroll-snap-type mandatory for full-screen section locking.
-  // Reverse scroll (up) immediately removes snapping for free, unhindered upward scrolling.
+  // Ensure natural smooth scrolling without forced section snap locking
   useEffect(() => {
-    let touchStartY = 0;
-
-    const handleWheel = (e: WheelEvent) => {
-      if (currentView !== 'home') {
-        document.documentElement.classList.remove('snap-down');
-        return;
-      }
-      if (e.deltaY > 12) {
-        document.documentElement.classList.add('snap-down');
-      } else if (e.deltaY < -12) {
-        document.documentElement.classList.remove('snap-down');
-      }
-    };
-
-    const handleTouchStart = (e: TouchEvent) => {
-      if (e.touches && e.touches[0]) {
-        touchStartY = e.touches[0].clientY;
-      }
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      if (currentView !== 'home' || !e.touches || !e.touches[0]) {
-        document.documentElement.classList.remove('snap-down');
-        return;
-      }
-      const currentY = e.touches[0].clientY;
-      const diff = touchStartY - currentY; // positive = swiping up = scrolling down
-      if (diff > 16) {
-        document.documentElement.classList.add('snap-down');
-      } else if (diff < -16) {
-        document.documentElement.classList.remove('snap-down');
-      }
-      touchStartY = currentY;
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (currentView !== 'home') return;
-      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
-        document.documentElement.classList.add('snap-down');
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-        document.documentElement.classList.remove('snap-down');
-      }
-    };
-
-    window.addEventListener('wheel', handleWheel, { passive: true });
-    window.addEventListener('touchstart', handleTouchStart, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      window.removeEventListener('wheel', handleWheel);
-      window.removeEventListener('touchstart', handleTouchStart);
-      window.removeEventListener('touchmove', handleTouchMove);
-      window.removeEventListener('keydown', handleKeyDown);
-      document.documentElement.classList.remove('snap-down');
-    };
+    document.documentElement.classList.remove('snap-down');
   }, [currentView]);
 
   const handleOpenInquiry = (service: string = 'Website Development', category: string = '') => {
