@@ -161,14 +161,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </span>
         </motion.h1>
 
-        {/* Crisp Subtext — instant 2-second clarity of what MONIX does */}
+        {/* Crisp Subtext — instant 2-second clarity of what MONIX builds */}
         <motion.p
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-xs sm:text-sm md:text-base text-slate-200/90 font-medium max-w-2xl mx-auto leading-relaxed mt-3 md:mt-4"
+          className="text-xs sm:text-sm md:text-base text-slate-200/95 font-medium max-w-2xl mx-auto leading-relaxed mt-3 md:mt-4"
         >
-          Websites &bull; Mobile Apps &bull; AI Automation &bull; Internships &amp; IEEE Projects
+          Custom Software &bull; Websites &bull; Mobile Apps &bull; AI Automation &bull; Internships &amp; IEEE Projects
         </motion.p>
 
         {/* Action Buttons: Primary Cyan Glow CTA & Secondary Glass Button */}

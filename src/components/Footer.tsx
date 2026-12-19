@@ -44,7 +44,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 MONIX
               </span>
               <span className="text-xs text-slate-400 block mt-1">
-                Websites, Apps, AI &amp; Internships.
+                Custom Software, Websites, Apps, AI &amp; Internships.
               </span>
             </div>
           </button>
@@ -98,8 +98,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Single Clean Copyright Row */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        {/* Single Clean Copyright Row (right padding clears floating AURA AI button) */}
+        <div className="pt-6 pb-8 sm:pb-2 sm:pr-36 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <p>&copy; 2026 MONIX Software Solutions &middot; Govt. MSME Registered</p>
           <p>monixsoftwaresolutions@gmail.com &middot; Tamil Nadu, India</p>
         </div>

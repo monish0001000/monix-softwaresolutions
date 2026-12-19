@@ -1,6 +1,17 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { GraduationCap, Code2, ArrowRight } from 'lucide-react';
+import {
+  GraduationCap,
+  Code2,
+  ArrowRight,
+  Activity,
+  Landmark,
+  Bot,
+  Shield,
+  Terminal,
+  Cpu,
+  CheckCircle2,
+} from 'lucide-react';
 import { Language, PageView } from '../types';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -13,49 +24,61 @@ interface CyberShowcaseSectionProps {
 
 const DOMAIN_PREVIEWS = [
   {
-    title: 'AI & Neural Systems',
-    desc: 'Smart diagnostics, prediction models & IEEE research builds.',
+    title: 'AI & Healthcare',
+    desc: 'Smart diagnostics, patient portals & medical prediction models.',
     tag: 'IEEE 2026',
-    image: '/assets/service-ieee.webp',
-    alt: 'AI neural network project and research blueprint displayed on laptop',
+    perks: ['Full Source Code', '50+ Page Report'],
+    icon: Activity,
+    gradient: 'from-cyan-500/20 via-teal-500/10 to-transparent',
+    iconColor: 'text-cyan-300',
   },
   {
-    title: 'FinTech & Analytics',
-    desc: 'Payment dashboards, fraud alerts & live cloud KPIs.',
+    title: 'FinTech & Banking',
+    desc: 'Payment dashboards, fraud alerts & digital wallet systems.',
     tag: 'High Demand',
-    image: '/assets/service-cloud.webp',
-    alt: 'FinTech analytics and SaaS cloud dashboard with glowing graphs',
+    perks: ['Working APIs', 'Viva PPT Deck'],
+    icon: Landmark,
+    gradient: 'from-blue-500/20 via-indigo-500/10 to-transparent',
+    iconColor: 'text-blue-300',
   },
   {
     title: 'Generative AI Agents',
-    desc: 'Custom chatbots, document search & RAG automation.',
+    desc: 'Custom chatbots, document search & automated RAG workflows.',
     tag: 'Flagship',
-    image: '/assets/service-ai.webp',
-    alt: 'Generative AI assistant connected to vector document search',
+    perks: ['Live Cloud Demo', 'IEEE Paper Guide'],
+    icon: Bot,
+    gradient: 'from-indigo-500/25 via-cyan-500/10 to-transparent',
+    iconColor: 'text-indigo-300',
   },
 ];
 
 const INTERNSHIP_PREVIEWS = [
   {
     title: 'Generative AI & LLMs',
-    desc: 'Build live AI chatbots & RAG apps in 5–30 days.',
+    desc: 'Build live AI chatbots & RAG apps in 5, 15, or 30 days.',
     tag: 'MSME Cert',
-    image: '/assets/service-ai.webp',
-    alt: 'AI chatbot and RAG lab environment for LLM internship',
+    perks: ['Live Mentorship', 'Deployed Project'],
+    icon: Cpu,
+    gradient: 'from-cyan-500/22 via-blue-500/10 to-transparent',
+    iconColor: 'text-cyan-300',
+  },
+  {
+    title: 'Cybersecurity & SOC',
+    desc: 'Hands-on ethical hacking, OWASP defense & threat labs.',
+    tag: 'Live Labs',
+    perks: ['Real Audit Report', 'QR Certificate'],
+    icon: Shield,
+    gradient: 'from-emerald-500/20 via-cyan-500/10 to-transparent',
+    iconColor: 'text-emerald-300',
   },
   {
     title: 'Full-Stack Web & Cloud',
-    desc: 'Ship real React, Next.js & TypeScript apps live.',
+    desc: 'Ship production React, Next.js & API systems live.',
     tag: 'Portfolio Ready',
-    image: '/assets/intern-fullstack.webp',
-    alt: 'Full-stack React Next.js TypeScript coding internship workspace',
-  },
-  {
-    title: 'Product & UI/UX Engineering',
-    desc: 'Design modern web & mobile interfaces from scratch.',
-    tag: 'Hands-On Labs',
-    image: '/assets/service-uiux.webp',
-    alt: 'UI/UX design system and wireframe boards for hands-on training',
+    perks: ['GitHub Workflow', 'Senior Review'],
+    icon: Terminal,
+    gradient: 'from-indigo-500/22 via-sky-500/10 to-transparent',
+    iconColor: 'text-indigo-300',
   },
 ];
 
@@ -121,47 +144,55 @@ export const CyberShowcaseSection: React.FC<CyberShowcaseSectionProps> = ({
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-1 md:grid-cols-3 gap-6"
           >
-            {items.map((item) => (
-              <div
-                key={item.title}
-                onClick={() =>
-                  onOpenInquiry(
-                    activeTab === 'domains' ? 'Academic Projects' : 'AI Internship',
-                    item.title
-                  )
-                }
-                className="aurora-card aurora-border-glow rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer group"
-              >
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#03050A]">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060B18] via-[#060B18]/15 to-transparent" />
-                  <span className="aurora-pill backdrop-blur-md absolute top-3.5 right-3.5 text-[11px] font-semibold px-3 py-1 rounded-full">
-                    {item.tag}
-                  </span>
-                </div>
+            {items.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  onClick={() =>
+                    onOpenInquiry(
+                      activeTab === 'domains' ? 'Academic Projects' : 'AI Internship',
+                      item.title
+                    )
+                  }
+                  className="aurora-card aurora-border-glow relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer group overflow-hidden"
+                >
+                  <div className={`pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gradient-to-br ${item.gradient} blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500`} />
 
-                <div className="p-5 sm:p-6 pt-3 flex flex-col flex-grow justify-between">
-                  <div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-cyan-200 transition-colors">
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-6">
+                      <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.gradient} border border-white/10 flex items-center justify-center ${item.iconColor} group-hover:scale-110 transition-transform`}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="aurora-pill text-[11px] font-semibold px-3 py-1 rounded-full">
+                        {item.tag}
+                      </span>
+                    </div>
+
+                    <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-200 transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-slate-300/80 mt-1.5 leading-relaxed">
+                    <p className="text-sm text-slate-300/80 mt-2 leading-relaxed">
                       {item.desc}
                     </p>
+
+                    <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5">
+                      {item.perks.map((perk) => (
+                        <span key={perk} className="inline-flex items-center gap-1.5 text-xs text-slate-300">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#00F2FE] shrink-0" />
+                          <span>{perk}</span>
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="mt-5 flex items-center gap-1.5 text-xs font-semibold text-cyan-200 group-hover:text-white transition-colors">
+                  <div className="relative z-10 mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-cyan-200 group-hover:text-white transition-colors">
                     <span>{activeTab === 'domains' ? 'Ask about domain' : 'Apply now'}</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </motion.div>
         </AnimatePresence>
 
