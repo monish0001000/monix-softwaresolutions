@@ -10,7 +10,7 @@ interface ProjectShowcaseProps {
 }
 
 const MiniSentinelPreview: React.FC = () => (
-  <div className="w-full h-full bg-gradient-to-br from-[#06111F] via-[#040812] to-[#0A1026] p-5 flex flex-col justify-between">
+  <div className="w-full h-full bg-gradient-to-br from-[#06111F] via-[#040812] to-[#0A1026] p-5 pt-14 flex flex-col justify-between">
     <div className="flex items-center justify-between">
       <div className="inline-flex items-center gap-2 text-[11px] font-semibold text-emerald-300">
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -48,7 +48,7 @@ const MiniSentinelPreview: React.FC = () => (
 );
 
 const MiniAuraPreview: React.FC = () => (
-  <div className="w-full h-full bg-gradient-to-br from-[#070E22] via-[#050814] to-[#0E1330] p-5 flex flex-col justify-between">
+  <div className="w-full h-full bg-gradient-to-br from-[#070E22] via-[#050814] to-[#0E1330] p-5 pt-14 flex flex-col justify-between">
     <div className="flex items-center justify-between">
       <div className="inline-flex items-center gap-2 text-[11px] font-semibold text-cyan-200">
         <Bot className="w-3.5 h-3.5 text-[#00F2FE]" />
