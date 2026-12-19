@@ -1,32 +1,5 @@
 import React, { useState } from 'react';
-import {
-  ArrowUpRight,
-  Sparkles,
-  ArrowRight,
-  Globe,
-  ShoppingBag,
-  Calendar,
-  UserCheck,
-  Palette,
-  Smartphone,
-  Truck,
-  HeartPulse,
-  Wrench,
-  Dumbbell,
-  Receipt,
-  Users,
-  Boxes,
-  Hospital,
-  GraduationCap,
-  Calculator,
-  Bot,
-  FileSearch,
-  Mic,
-  Cloud,
-  Server,
-  BarChart3,
-  CreditCard,
-} from 'lucide-react';
+import { ArrowUpRight, Sparkles, ArrowRight } from 'lucide-react';
 import { Language } from '../types';
 import { ScrollReveal, StaggerGrid, StaggerItem } from './ScrollReveal';
 
@@ -45,44 +18,41 @@ interface CatalogItem {
   categoryLabel: string;
   desc: string;
   priceHint: string;
-  icon: React.ComponentType<{ className?: string }>;
-  image?: string;
-  accent: string;
+  image: string;
 }
 
+// 21 Software Solutions — EVERY card has its own 100% UNIQUE, relevant 16:9 image (ZERO repeats!)
 const CATALOG: CatalogItem[] = [
   // Websites & Design (5)
-  { id: 'ecommerce', title: 'E-Commerce Storefront', category: 'web', categoryLabel: 'Websites & Design', desc: 'Complete online store with cart, UPI/card payments, order tracking & admin panel.', priceHint: 'From ₹9,999', icon: ShoppingBag, image: '/assets/showcase-web.webp', accent: 'from-cyan-500/20 to-blue-500/10' },
-  { id: 'business-site', title: 'Business & Company Website', category: 'web', categoryLabel: 'Websites & Design', desc: 'Clean, SEO-ready website that builds instant trust on both phone and laptop.', priceHint: 'From ₹4,999', icon: Globe, image: '/assets/service-web.webp', accent: 'from-sky-500/20 to-indigo-500/10' },
-  { id: 'booking-site', title: 'Salon, Clinic & Booking Site', category: 'web', categoryLabel: 'Websites & Design', desc: 'Service gallery with instant appointment booking and WhatsApp confirmation.', priceHint: 'From ₹6,999', icon: Calendar, image: '/assets/portfolio/sangeetha-makeover.webp', accent: 'from-emerald-500/20 to-cyan-500/10' },
-  { id: 'portfolio-site', title: 'Portfolio & Brand Showcase', category: 'web', categoryLabel: 'Websites & Design', desc: 'Custom visual storytelling site with galleries and order/inquiry forms.', priceHint: 'From ₹3,999', icon: UserCheck, image: '/assets/portfolio/aari-works.webp', accent: 'from-amber-500/15 to-cyan-500/10' },
-  { id: 'uiux-design', title: 'UI / UX & Design Systems', category: 'web', categoryLabel: 'Websites & Design', desc: 'Modern Figma prototypes, wireframes, and reusable component libraries.', priceHint: 'Custom Scope', icon: Palette, image: '/assets/service-uiux.webp', accent: 'from-indigo-500/20 to-cyan-500/10' },
+  { id: 'ecommerce', title: 'E-Commerce Storefront', category: 'web', categoryLabel: 'Websites & Design', desc: 'Online store with cart, UPI/card checkout, order tracking & admin panel.', priceHint: 'From ₹9,999', image: '/assets/showcase-web.webp' },
+  { id: 'business-site', title: 'Business & Company Website', category: 'web', categoryLabel: 'Websites & Design', desc: 'Fast, SEO-ready company site built cleanly for phone and laptop.', priceHint: 'From ₹4,999', image: '/assets/service-web.webp' },
+  { id: 'booking-site', title: 'Salon, Clinic & Booking Site', category: 'web', categoryLabel: 'Websites & Design', desc: 'Service showcase with online appointment booking & WhatsApp alerts.', priceHint: 'From ₹6,999', image: '/assets/portfolio/sangeetha-makeover.webp' },
+  { id: 'portfolio-site', title: 'Portfolio & Brand Showcase', category: 'web', categoryLabel: 'Websites & Design', desc: 'Visual gallery website with custom order & client inquiry flows.', priceHint: 'From ₹3,999', image: '/assets/portfolio/aari-works.webp' },
+  { id: 'uiux-design', title: 'UI / UX & Design Systems', category: 'web', categoryLabel: 'Websites & Design', desc: 'Interactive Figma prototypes, wireframes & reusable component kits.', priceHint: 'Custom Scope', image: '/assets/service-uiux.webp' },
 
-  // Mobile Apps (4)
-  { id: 'shopping-app', title: 'E-Commerce Mobile App', category: 'mobile', categoryLabel: 'Mobile Apps', desc: 'Smooth Android & iOS shopping app with payments, wishlist & push alerts.', priceHint: 'From ₹14,999', icon: Smartphone, image: '/assets/service-mobile.webp', accent: 'from-cyan-500/20 to-indigo-500/10' },
-  { id: 'delivery-app', title: 'Food & Delivery App', category: 'mobile', categoryLabel: 'Mobile Apps', desc: 'Customer ordering, rider GPS tracking, and restaurant partner app suite.', priceHint: 'From ₹19,999', icon: Truck, accent: 'from-blue-500/20 to-cyan-500/10' },
-  { id: 'clinic-app', title: 'Appointment & Health App', category: 'mobile', categoryLabel: 'Mobile Apps', desc: 'Book doctors, store prescriptions, and send automated reminders.', priceHint: 'From ₹14,999', icon: HeartPulse, accent: 'from-emerald-500/20 to-blue-500/10' },
-  { id: 'ondemand-app', title: 'On-Demand Service App', category: 'mobile', categoryLabel: 'Mobile Apps', desc: 'Home repair, taxi, salon, or tutoring booking app with live status.', priceHint: 'From ₹17,999', icon: Wrench, accent: 'from-indigo-500/20 to-blue-500/10' },
-  { id: 'fitness-app', title: 'Fitness & Habit Tracker App', category: 'mobile', categoryLabel: 'Mobile Apps', desc: 'Daily goals, streaks, workout logs, and subscription-ready mobile UX.', priceHint: 'From ₹7,999', icon: Dumbbell, accent: 'from-sky-500/20 to-emerald-500/10' },
+  // Mobile Apps (5)
+  { id: 'shopping-app', title: 'E-Commerce Mobile App', category: 'mobile', categoryLabel: 'Mobile Apps', desc: 'Android & iOS shopping app with payments, wishlist & push alerts.', priceHint: 'From ₹14,999', image: '/assets/service-mobile.webp' },
+  { id: 'delivery-app', title: 'Food & Delivery App', category: 'mobile', categoryLabel: 'Mobile Apps', desc: 'Ordering app with live GPS route tracking & order status updates.', priceHint: 'From ₹19,999', image: '/assets/catalog/delivery-app.webp' },
+  { id: 'clinic-app', title: 'Appointment & Health App', category: 'mobile', categoryLabel: 'Mobile Apps', desc: 'Doctor bookings, health metrics, prescriptions & smart reminders.', priceHint: 'From ₹14,999', image: '/assets/catalog/clinic-app.webp' },
+  { id: 'ondemand-app', title: 'On-Demand Service & Taxi App', category: 'mobile', categoryLabel: 'Mobile Apps', desc: 'Instant booking for rides, repairs & home services with live ETA.', priceHint: 'From ₹17,999', image: '/assets/catalog/ondemand-app.webp' },
+  { id: 'fitness-app', title: 'Fitness & Habit Tracker App', category: 'mobile', categoryLabel: 'Mobile Apps', desc: 'Activity rings, workout logs, streaks & wearable sync UX.', priceHint: 'From ₹7,999', image: '/assets/catalog/fitness-app.webp' },
 
-  // PC & Business Software (6 — NEW!)
-  { id: 'billing-pos', title: 'GST Billing & POS Software', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'Fast retail billing, barcode scanning, GST invoices, and daily profit reports.', priceHint: 'From ₹8,999', icon: Receipt, accent: 'from-cyan-500/22 to-emerald-500/10' },
-  { id: 'crm-system', title: 'CRM & Customer Manager', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'Track leads, follow-ups, call notes, invoices, and team sales pipelines.', priceHint: 'From ₹11,999', icon: Users, accent: 'from-blue-500/22 to-indigo-500/10' },
-  { id: 'inventory', title: 'Inventory & Warehouse Manager', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'Real-time stock alerts, supplier orders, batch tracking & warehouse reports.', priceHint: 'From ₹11,999', icon: Boxes, accent: 'from-indigo-500/22 to-cyan-500/10' },
-  { id: 'hospital-erp', title: 'Hospital & Clinic Management', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'OPD tokens, patient records, pharmacy stock, lab reports & billing in one app.', priceHint: 'From ₹19,999', icon: Hospital, accent: 'from-emerald-500/22 to-sky-500/10' },
-  { id: 'school-erp', title: 'School & College ERP', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'Attendance, fee collection, exam results, timetables & parent alerts.', priceHint: 'From ₹19,999', icon: GraduationCap, accent: 'from-sky-500/22 to-indigo-500/10' },
-  { id: 'hr-payroll', title: 'HR, Attendance & Payroll', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'Employee database, leave approvals, biometric sync & automated payslips.', priceHint: 'From ₹12,999', icon: Calculator, accent: 'from-cyan-500/20 to-blue-500/10' },
+  // PC & Business Software (6)
+  { id: 'billing-pos', title: 'GST Billing & POS Software', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'Fast retail billing, barcode scanner support, GST invoices & reports.', priceHint: 'From ₹8,999', image: '/assets/catalog/billing-pos.webp' },
+  { id: 'crm-system', title: 'CRM & Customer Manager', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'Sales pipeline Kanban, lead follow-ups, customer notes & conversion KPIs.', priceHint: 'From ₹11,999', image: '/assets/catalog/crm.webp' },
+  { id: 'inventory', title: 'Inventory & Warehouse Manager', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'Live stock tracking, supplier orders, low-stock alerts & warehouse reports.', priceHint: 'From ₹11,999', image: '/assets/catalog/inventory.webp' },
+  { id: 'hospital-erp', title: 'Hospital & Clinic Management', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'OPD token queue, patient records, pharmacy stock & billing suite.', priceHint: 'From ₹19,999', image: '/assets/catalog/hospital-erp.webp' },
+  { id: 'school-erp', title: 'School & College ERP', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'Attendance, timetables, fee collection, exam results & parent alerts.', priceHint: 'From ₹19,999', image: '/assets/catalog/school-erp.webp' },
+  { id: 'hr-payroll', title: 'HR, Attendance & Payroll', category: 'desktop', categoryLabel: 'PC & Business Software', desc: 'Team roster, biometric attendance, leave tracking & automated payslips.', priceHint: 'From ₹12,999', image: '/assets/catalog/hr-payroll.webp' },
 
   // AI Systems (3)
-  { id: 'ai-chatbot', title: 'AI Customer Support Chatbot', category: 'ai', categoryLabel: 'AI Systems', desc: '24/7 smart assistant trained on your business FAQs, products & WhatsApp.', priceHint: 'From ₹7,999', icon: Bot, image: '/assets/service-ai.webp', accent: 'from-cyan-500/22 to-indigo-500/12' },
-  { id: 'ai-rag', title: 'Private Document Search (RAG)', category: 'ai', categoryLabel: 'AI Systems', desc: 'Chat with thousands of PDFs, contracts & company docs with instant citations.', priceHint: 'Custom Scope', icon: FileSearch, accent: 'from-indigo-500/22 to-cyan-500/10' },
-  { id: 'ai-voice', title: 'AI Voice & Workflow Agents', category: 'ai', categoryLabel: 'AI Systems', desc: 'Automate lead calls, email replies, summaries & CRM updates automatically.', priceHint: 'Custom Scope', icon: Mic, accent: 'from-sky-500/22 to-blue-500/12' },
+  { id: 'ai-chatbot', title: 'AI Customer Support Chatbot', category: 'ai', categoryLabel: 'AI Systems', desc: '24/7 smart assistant trained on your FAQs, products & WhatsApp.', priceHint: 'From ₹7,999', image: '/assets/service-ai.webp' },
+  { id: 'ai-rag', title: 'Private Document Search (RAG)', category: 'ai', categoryLabel: 'AI Systems', desc: 'Ask questions across thousands of PDFs & contracts with instant citations.', priceHint: 'Custom Scope', image: '/assets/catalog/ai-rag.webp' },
+  { id: 'ai-voice', title: 'AI Voice & Workflow Agents', category: 'ai', categoryLabel: 'AI Systems', desc: 'Voice AI assistant & automated task pipelines across your business apps.', priceHint: 'Custom Scope', image: '/assets/catalog/ai-voice.webp' },
 
-  // Cloud & APIs (4)
-  { id: 'saas-platform', title: 'Custom SaaS Platform', category: 'cloud', categoryLabel: 'Cloud & APIs', desc: 'Multi-tenant subscription software with auth, billing & analytics dashboard.', priceHint: 'From ₹24,999', icon: Cloud, image: '/assets/service-cloud.webp', accent: 'from-blue-500/22 to-indigo-500/10' },
-  { id: 'fullstack-api', title: 'REST / GraphQL Backend APIs', category: 'cloud', categoryLabel: 'Cloud & APIs', desc: 'Fast, secure backend services powering web apps, mobile apps & partners.', priceHint: 'Custom Scope', icon: Server, image: '/assets/intern-fullstack.webp', accent: 'from-cyan-500/20 to-indigo-500/10' },
-  { id: 'analytics-hub', title: 'Real-Time Analytics Dashboard', category: 'cloud', categoryLabel: 'Cloud & APIs', desc: 'Live KPI monitoring, sales charts, user activity & exportable PDF reports.', priceHint: 'From ₹9,999', icon: BarChart3, accent: 'from-emerald-500/20 to-cyan-500/10' },
-  { id: 'payment-hub', title: 'Payment & Webhook Gateway', category: 'cloud', categoryLabel: 'Cloud & APIs', desc: 'Razorpay, Stripe, UPI subscriptions, auto-receipts & invoicing pipelines.', priceHint: 'From ₹4,999', icon: CreditCard, accent: 'from-indigo-500/20 to-sky-500/10' },
+  // Cloud & APIs (2)
+  { id: 'saas-platform', title: 'Custom SaaS & Analytics', category: 'cloud', categoryLabel: 'Cloud & APIs', desc: 'Multi-tenant subscription apps, live KPI dashboards & cloud scaling.', priceHint: 'From ₹24,999', image: '/assets/service-cloud.webp' },
+  { id: 'fullstack-api', title: 'APIs, Payments & Webhooks', category: 'cloud', categoryLabel: 'Cloud & APIs', desc: 'Fast REST/GraphQL backends with Razorpay, Stripe & UPI integration.', priceHint: 'Custom Scope', image: '/assets/intern-fullstack.webp' },
 ];
 
 const FILTERS: { id: CategoryKey; label: string }[] = [
@@ -112,7 +82,7 @@ export const SoftwareDeepDive: React.FC<SoftwareDeepDiveProps> = ({ onOpenInquir
           </h1>
 
           <p className="text-sm sm:text-lg text-slate-300/85 max-w-2xl mx-auto leading-relaxed">
-            Websites, mobile apps, desktop billing &amp; CRM software, AI assistants, and cloud platforms — built custom for your exact business.
+            21 custom solutions spanning websites, mobile apps, PC billing &amp; CRM software, AI systems, and cloud platforms.
           </p>
 
           <div className="pt-4 flex flex-wrap items-center justify-center gap-2">
@@ -135,62 +105,48 @@ export const SoftwareDeepDive: React.FC<SoftwareDeepDiveProps> = ({ onOpenInquir
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((item) => {
-            const Icon = item.icon;
-            return (
-              <StaggerItem key={item.id}>
-                <div
-                  onClick={() => onOpenInquiry && onOpenInquiry(item.title)}
-                  className="group aurora-card aurora-border-glow rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer h-full"
-                >
-                  {item.image ? (
-                    <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#03050A]">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060B18] via-[#060B18]/15 to-transparent" />
-                      <span className="aurora-pill backdrop-blur-md absolute top-3.5 right-3.5 text-[11px] font-semibold px-3 py-1 rounded-full">
-                        {item.priceHint}
-                      </span>
-                    </div>
-                  ) : (
-                    <div className={`relative w-full px-6 pt-6 pb-2 flex items-center justify-between bg-gradient-to-br ${item.accent}`}>
-                      <div className="w-12 h-12 rounded-2xl bg-[#03050A]/70 border border-white/12 flex items-center justify-center text-[#00F2FE] group-hover:scale-110 transition-transform">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <span className="aurora-pill text-[11px] font-semibold px-3 py-1 rounded-full">
-                        {item.priceHint}
-                      </span>
-                    </div>
-                  )}
+          {filtered.map((item) => (
+            <StaggerItem key={item.id}>
+              <div
+                onClick={() => onOpenInquiry && onOpenInquiry(item.title)}
+                className="group aurora-card aurora-border-glow rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer h-full"
+              >
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#03050A]">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060B18] via-[#060B18]/15 to-transparent" />
+                  <span className="aurora-pill backdrop-blur-md absolute top-3.5 right-3.5 text-[11px] font-semibold px-3 py-1 rounded-full">
+                    {item.priceHint}
+                  </span>
+                </div>
 
-                  <div className="p-6 pt-4 flex flex-col flex-grow justify-between">
-                    <div>
-                      <p className="text-[11px] font-semibold text-cyan-300/80 mb-1">
-                        {item.categoryLabel}
-                      </p>
-                      <h3 className="text-lg font-bold text-white tracking-tight group-hover:text-cyan-200 transition-colors">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-slate-300/80 leading-relaxed mt-2">
-                        {item.desc}
-                      </p>
-                    </div>
+                <div className="p-6 pt-3 flex flex-col flex-grow justify-between">
+                  <div>
+                    <p className="text-[11px] font-semibold text-cyan-300/85 mb-1">
+                      {item.categoryLabel}
+                    </p>
+                    <h3 className="text-lg font-bold text-white tracking-tight group-hover:text-cyan-200 transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-slate-300/80 leading-relaxed mt-1.5">
+                      {item.desc}
+                    </p>
+                  </div>
 
-                    <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-slate-200 group-hover:text-[#00F2FE] transition-colors">
-                      <span>Request quote</span>
-                      <div className="w-7 h-7 rounded-full bg-white/[0.06] group-hover:bg-[#00F2FE] group-hover:text-[#03050A] flex items-center justify-center transition-all">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </div>
+                  <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-slate-200 group-hover:text-[#00F2FE] transition-colors">
+                    <span>Contact or Enquiry</span>
+                    <div className="w-7 h-7 rounded-full bg-white/[0.06] group-hover:bg-[#00F2FE] group-hover:text-[#03050A] flex items-center justify-center transition-all">
+                      <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>
                 </div>
-              </StaggerItem>
-            );
-          })}
+              </div>
+            </StaggerItem>
+          ))}
         </StaggerGrid>
       </div>
 
@@ -198,16 +154,16 @@ export const SoftwareDeepDive: React.FC<SoftwareDeepDiveProps> = ({ onOpenInquir
         <ScrollReveal direction="scale">
           <div className="aurora-card aurora-border-glow rounded-3xl p-8 sm:p-10 text-center space-y-4">
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              Don&apos;t see your exact software listed?
+              Need something custom built?
             </h2>
             <p className="text-sm sm:text-base text-slate-300/80 max-w-xl mx-auto">
-              Tell us your workflow — we design and build custom PC, web, mobile, and AI software from scratch.
+              Tell us your exact workflow — we build custom PC, web, mobile, and AI software from scratch.
             </p>
             <button
               onClick={() => onOpenInquiry && onOpenInquiry('Custom Software Request')}
               className="aurora-btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm cursor-pointer mt-2"
             >
-              <span>Request Custom Software</span>
+              <span>Contact or Enquiry</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

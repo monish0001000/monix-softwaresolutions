@@ -257,7 +257,7 @@ export default function App() {
 
             {currentView === 'contact' && (
               <Suspense fallback={<PageSkeleton />}>
-                <ContactPage lang={lang} />
+                <ContactPage lang={lang} onOpenInquiry={() => handleOpenInquiry('Website')} />
               </Suspense>
             )}
 
@@ -298,10 +298,14 @@ export default function App() {
         />
       )}
 
-      {/* Multi-step Glassmorphism Inquiry Modal Popup */}
+      {/* Redesigned Glassmorphism Contact or Enquiry Popup */}
       <InquiryModal
         isOpen={inquiryModalOpen}
         onClose={() => setInquiryModalOpen(false)}
+        onReturnHome={() => {
+          setCurrentView('home');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         lang={lang}
         preselectedService={preselectedService}
         preselectedCategory={preselectedCategory}

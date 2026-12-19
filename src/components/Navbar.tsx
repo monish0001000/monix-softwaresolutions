@@ -33,23 +33,21 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Specified navigation items
+  // Specified navigation items — About Us placed last as requested
   const navItems: { label: string; view: PageView | 'about'; id: string }[] = [
-    { label: "About Us", view: 'about', id: 'about' },
     { label: "Software", view: 'web-development', id: 'software' },
     { label: "Project Domains", view: 'academic-projects', id: 'projects' },
     { label: "AI Internships", view: 'ai-internships', id: 'internships' },
-    { label: "Contact", view: 'contact', id: 'contact' },
+    { label: "Contact Us", view: 'contact', id: 'contact' },
+    { label: "About Us", view: 'about', id: 'about' },
   ];
 
   const handleNavClick = (view: PageView | 'about') => {
     setMobileMenuOpen(false);
-    if (view === 'about') {
-      setCurrentView('about');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (view === 'contact') {
+      onOpenInquiry();
       return;
     }
-
     setCurrentView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

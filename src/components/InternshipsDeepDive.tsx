@@ -286,6 +286,13 @@ const getTrackGlow = (color: DeepDiveTrack['accentColor']) => {
   }
 };
 
+const getTrackImage = (id: string) => {
+  if (id === 'generative-ai-llms') return '/assets/catalog/ai-rag.webp';
+  if (id === 'cybersecurity-soc') return '/assets/portfolio/sentinel-soc.webp';
+  if (id === 'full-stack-web') return '/assets/intern-fullstack.webp';
+  return '/assets/service-cloud.webp';
+};
+
 export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
   const [selectedTrack, setSelectedTrack] = useState<DeepDiveTrack | null>(null);
   const [isSyllabusOpen, setIsSyllabusOpen] = useState(false);
@@ -443,68 +450,53 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {MODULAR_TRACKS.map((track) => {
-              const Icon = getTrackIcon(track.id);
+              const trackImg = getTrackImage(track.id);
               return (
                 <StaggerItem key={track.id}>
-                  <div className="aurora-card aurora-border-glow relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden h-full group">
-                    <div className={`pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full bg-gradient-to-br ${getTrackGlow(track.accentColor)} blur-2xl opacity-75 group-hover:opacity-100 transition-opacity`} />
-
-                    <div className="relative z-10">
-                      <div className="flex items-center justify-between gap-3 mb-5">
-                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border border-white/10 flex items-center justify-center text-[#00F2FE]">
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <span className="aurora-pill text-[11px] font-semibold px-3 py-1 rounded-full">
-                          {track.badge}
-                        </span>
-                      </div>
-
-                      <p className="text-xs font-medium text-cyan-300/80 mb-1">
-                        {track.badgeCategory}
-                      </p>
-                      <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                        {track.title}
-                      </h3>
-                      <p className="text-sm text-slate-300/85 leading-relaxed mt-2.5">
-                        {track.shortDesc}
-                      </p>
-
-                      {/* Clean Tech Chips */}
-                      <div className="flex flex-wrap gap-2 mt-5">
-                        {track.stack.slice(0, 5).map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-1 rounded-full text-xs bg-white/[0.04] border border-white/[0.08] text-slate-200"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Outcome Highlight */}
-                      <div className="mt-5 p-3.5 rounded-2xl bg-[#03050A]/55 border border-white/[0.06] flex items-start gap-2.5 text-xs text-slate-300">
-                        <CheckCircle2 className="w-4 h-4 text-[#00F2FE] shrink-0 mt-0.5" />
-                        <span>
-                          <strong className="text-white">You build:</strong> {track.capstoneProject}
-                        </span>
-                      </div>
+                  <div className="aurora-card aurora-border-glow relative rounded-3xl flex flex-col justify-between overflow-hidden h-full group">
+                    {/* Edge-to-edge Visual Header */}
+                    <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#03050A]">
+                      <img
+                        src={trackImg}
+                        alt={track.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060B18] via-[#060B18]/15 to-transparent" />
+                      <span className="aurora-pill backdrop-blur-md absolute top-4 right-4 text-[11px] font-semibold px-3 py-1 rounded-full">
+                        {track.badge}
+                      </span>
                     </div>
 
-                    <div className="relative z-10 mt-6 pt-5 border-t border-white/[0.06] flex flex-col sm:flex-row gap-3">
-                      <button
-                        onClick={() => handleOpenSyllabus(track)}
-                        className="flex-1 py-2.5 px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer inline-flex items-center justify-center gap-2"
-                      >
-                        <BookOpen className="w-4 h-4 text-[#00F2FE]" />
-                        <span>View Syllabus</span>
-                      </button>
-                      <button
-                        onClick={() => handleOpenFastApply(track)}
-                        className="aurora-btn-primary flex-1 py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold cursor-pointer inline-flex items-center justify-center gap-2"
-                      >
-                        <span>Apply Now</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
+                    <div className="relative z-10 p-6 sm:p-7 pt-4 flex flex-col flex-grow justify-between">
+                      <div>
+                        <p className="text-xs font-medium text-cyan-300/85 mb-1">
+                          {track.badgeCategory} &middot; {track.metrics.projectsBuilt}
+                        </p>
+                        <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-cyan-200 transition-colors">
+                          {track.title}
+                        </h3>
+                        <p className="text-sm text-slate-300/85 leading-relaxed mt-2">
+                          {track.shortDesc}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-col sm:flex-row gap-3">
+                        <button
+                          onClick={() => handleOpenSyllabus(track)}
+                          className="flex-1 py-2.5 px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer inline-flex items-center justify-center gap-2"
+                        >
+                          <BookOpen className="w-4 h-4 text-[#00F2FE]" />
+                          <span>View Syllabus</span>
+                        </button>
+                        <button
+                          onClick={() => handleOpenFastApply(track)}
+                          className="aurora-btn-primary flex-1 py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold cursor-pointer inline-flex items-center justify-center gap-2"
+                        >
+                          <span>Apply Now</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </StaggerItem>
