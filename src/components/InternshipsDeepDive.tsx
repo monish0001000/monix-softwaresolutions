@@ -367,32 +367,32 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
   };
 
   return (
-    <section className="text-[#F0F6FC] relative overflow-hidden pt-14 sm:pt-20 pb-24">
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Clean Aurora Hero (matching homepage quality!) */}
-        <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-5">
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+    <section className="text-[#F0F6FC] relative overflow-hidden pt-10 sm:pt-16 lg:pt-20 pb-20 sm:pb-24">
+      <div className="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        {/* Clean Aurora Hero */}
+        <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-8 sm:mb-14 space-y-3.5 sm:space-y-5">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             <button
               onClick={() => setIsMSMEModalOpen(true)}
-              className="aurora-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer hover:brightness-110 transition-all"
+              className="aurora-pill inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold cursor-pointer hover:brightness-110 transition-all"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>Govt. MSME Verified Internships</span>
             </button>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white tracking-tight leading-[1.12]">
+          <h1 className="text-[clamp(1.6rem,6vw,3.35rem)] font-extrabold text-white tracking-tight leading-[1.12]">
             Learn AI &amp; Software by <span className="aurora-text">Building Real Products.</span>
           </h1>
 
-          <p className="text-sm sm:text-lg text-slate-300/85 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-lg text-slate-300/85 max-w-2xl mx-auto leading-relaxed">
             5, 15, and 30-day live mentorship programs with deployed projects and QR-verified MSME certificates.
           </p>
 
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
             <button
               onClick={() => handleOpenFastApply(MODULAR_TRACKS[0])}
-              className="aurora-btn-primary w-full sm:w-auto px-7 py-3.5 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="aurora-btn-primary w-full max-w-[280px] sm:max-w-none sm:w-auto px-7 py-3 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Apply for Next Batch</span>
               <ArrowRight className="w-4 h-4" />
@@ -402,7 +402,7 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
                 const el = document.getElementById('internship-tracks');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="w-full max-w-[280px] sm:max-w-none sm:w-auto px-7 py-3 sm:py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               <BookOpen className="w-4 h-4 text-[#00F2FE]" />
               <span>Explore Tracks</span>
@@ -411,51 +411,51 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
         </ScrollReveal>
 
         {/* Clean Minimal Stat Strip */}
-        <ScrollReveal direction="scale" className="mb-16 sm:mb-20">
-          <div className="aurora-card aurora-border-glow rounded-3xl p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <ScrollReveal direction="scale" className="mb-10 sm:mb-16">
+          <div className="aurora-card aurora-border-glow rounded-2xl sm:rounded-3xl p-4 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold aurora-text">1,420+</p>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">Students Certified</p>
+              <p className="text-xl sm:text-3xl font-extrabold aurora-text">1,420+</p>
+              <p className="text-[11px] sm:text-sm text-slate-300 mt-0.5 sm:mt-1">Students Certified</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold aurora-text">5 / 15 / 30</p>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">Flexible Day Tracks</p>
+              <p className="text-xl sm:text-3xl font-extrabold aurora-text">5 / 15 / 30</p>
+              <p className="text-[11px] sm:text-sm text-slate-300 mt-0.5 sm:mt-1">Flexible Day Tracks</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold aurora-text">100%</p>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">Hands-On Live Builds</p>
+              <p className="text-xl sm:text-3xl font-extrabold aurora-text">100%</p>
+              <p className="text-[11px] sm:text-sm text-slate-300 mt-0.5 sm:mt-1">Hands-On Live Builds</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold aurora-text">QR Seal</p>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">Verified MSME Cert</p>
+              <p className="text-xl sm:text-3xl font-extrabold aurora-text">QR Seal</p>
+              <p className="text-[11px] sm:text-sm text-slate-300 mt-0.5 sm:mt-1">Verified MSME Cert</p>
             </div>
           </div>
         </ScrollReveal>
 
         {/* 4 Clean Track Cards */}
-        <div id="internship-tracks" className="mb-10 sm:mb-12">
-          <ScrollReveal direction="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div id="internship-tracks" className="mb-8 sm:mb-12">
+          <ScrollReveal direction="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-6 sm:mb-10">
             <div>
-              <p className="text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-2">
+              <p className="text-[11px] sm:text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-1.5 sm:mb-2">
                 Choose Your Track
               </p>
               <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
                 Live Engineering <span className="aurora-text">Programs</span>
               </h2>
             </div>
-            <p className="text-sm text-slate-300/80 max-w-md">
+            <p className="text-xs sm:text-sm text-slate-300/80 max-w-md">
               Tap any track to inspect the full day-by-day syllabus or apply in 30 seconds.
             </p>
           </ScrollReveal>
 
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-6">
             {MODULAR_TRACKS.map((track) => {
               const trackImg = getTrackImage(track.id);
               return (
                 <StaggerItem key={track.id}>
-                  <div className="aurora-card aurora-border-glow relative rounded-3xl flex flex-col justify-between overflow-hidden h-full group">
+                  <div className="aurora-card aurora-border-glow relative rounded-2xl sm:rounded-3xl flex flex-col justify-between overflow-hidden h-full group">
                     {/* Edge-to-edge Visual Header */}
-                    <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#03050A]">
+                    <div className="relative w-full aspect-[16/8] sm:aspect-[16/9] overflow-hidden bg-[#03050A]">
                       <img
                         src={trackImg}
                         alt={track.title}
@@ -463,38 +463,38 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
                         className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060B18] via-[#060B18]/15 to-transparent" />
-                      <span className="aurora-pill backdrop-blur-md absolute top-4 right-4 text-[11px] font-semibold px-3 py-1 rounded-full">
+                      <span className="aurora-pill backdrop-blur-md absolute top-2.5 right-2.5 sm:top-4 sm:right-4 text-[9.5px] sm:text-[11px] font-semibold px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full">
                         {track.badge}
                       </span>
                     </div>
 
-                    <div className="relative z-10 p-6 sm:p-7 pt-4 flex flex-col flex-grow justify-between">
+                    <div className="relative z-10 p-4 sm:p-6 lg:p-7 pt-2.5 sm:pt-4 flex flex-col flex-grow justify-between">
                       <div>
-                        <p className="text-xs font-medium text-cyan-300/85 mb-1">
+                        <p className="text-[10.5px] sm:text-xs font-medium text-cyan-300/85 mb-0.5 sm:mb-1">
                           {track.badgeCategory} &middot; {track.metrics.projectsBuilt}
                         </p>
-                        <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-cyan-200 transition-colors">
+                        <h3 className="text-base sm:text-xl lg:text-2xl font-bold text-white tracking-tight group-hover:text-cyan-200 transition-colors leading-snug">
                           {track.title}
                         </h3>
-                        <p className="text-sm text-slate-300/85 leading-relaxed mt-2">
+                        <p className="text-xs sm:text-sm text-slate-300/85 leading-snug sm:leading-relaxed mt-1.5 sm:mt-2 line-clamp-2 sm:line-clamp-none">
                           {track.shortDesc}
                         </p>
                       </div>
 
-                      <div className="mt-6 pt-5 border-t border-white/[0.06] flex flex-col sm:flex-row gap-3">
+                      <div className="mt-4 pt-3.5 sm:mt-6 sm:pt-5 border-t border-white/[0.06] flex flex-row gap-2 sm:gap-3">
                         <button
                           onClick={() => handleOpenSyllabus(track)}
-                          className="flex-1 py-2.5 px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer inline-flex items-center justify-center gap-2"
+                          className="flex-1 py-2 sm:py-2.5 px-3 sm:px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] sm:text-sm font-semibold text-white transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                         >
-                          <BookOpen className="w-4 h-4 text-[#00F2FE]" />
-                          <span>View Syllabus</span>
+                          <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00F2FE] shrink-0" />
+                          <span>Syllabus</span>
                         </button>
                         <button
                           onClick={() => handleOpenFastApply(track)}
-                          className="aurora-btn-primary flex-1 py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold cursor-pointer inline-flex items-center justify-center gap-2"
+                          className="aurora-btn-primary flex-1 py-2 sm:py-2.5 px-3 sm:px-4 rounded-full text-[11px] sm:text-sm font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                         >
                           <span>Apply Now</span>
-                          <ArrowRight className="w-4 h-4" />
+                          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                         </button>
                       </div>
                     </div>
@@ -506,15 +506,15 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
         </div>
 
         {/* Clean Verification Trust Card */}
-        <ScrollReveal direction="up" className="mt-16">
-          <div className="aurora-card aurora-border-glow rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
-                <QrCode className="w-6 h-6" />
+        <ScrollReveal direction="up" className="mt-10 sm:mt-16">
+          <div className="aurora-card aurora-border-glow rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
+                <QrCode className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">Verified MSME Credentials</h3>
-                <p className="text-sm text-slate-300/80 mt-1 max-w-xl">
+                <h3 className="text-base sm:text-lg font-bold text-white">Verified MSME Credentials</h3>
+                <p className="text-xs sm:text-sm text-slate-300/80 mt-1 max-w-xl">
                   Every intern receives a Govt. MSME registered certificate with QR verification accepted by universities and recruiters.
                 </p>
               </div>
@@ -544,7 +544,7 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              className="relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl aurora-card aurora-border-glow p-6 sm:p-8"
+              className="relative z-10 w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl aurora-card aurora-border-glow p-5 sm:p-8"
             >
               <button
                 onClick={() => setIsSyllabusOpen(false)}
@@ -644,7 +644,7 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              className="relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl aurora-card aurora-border-glow p-6 sm:p-8"
+              className="relative z-10 w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl aurora-card aurora-border-glow p-5 sm:p-8"
             >
               <button
                 onClick={() => setIsFastApplyOpen(false)}
@@ -721,7 +721,7 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
                       placeholder="Full Name"
                       value={applyForm.name}
                       onChange={(e) => setApplyForm({ ...applyForm, name: e.target.value })}
-                      className="px-4 py-3 rounded-xl bg-[#03050A]/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00F2FE]/60"
+                      className="px-4 py-3 rounded-xl bg-[#03050A]/75 border border-white/10 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00F2FE]/60"
                     />
                     <input
                       required
@@ -729,7 +729,7 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
                       placeholder="Phone / WhatsApp"
                       value={applyForm.phone}
                       onChange={(e) => setApplyForm({ ...applyForm, phone: e.target.value })}
-                      className="px-4 py-3 rounded-xl bg-[#03050A]/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00F2FE]/60"
+                      className="px-4 py-3 rounded-xl bg-[#03050A]/75 border border-white/10 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00F2FE]/60"
                     />
                   </div>
                   <input
@@ -738,19 +738,19 @@ export const InternshipsDeepDive: React.FC<InternshipsDeepDiveProps> = () => {
                     placeholder="Email Address"
                     value={applyForm.email}
                     onChange={(e) => setApplyForm({ ...applyForm, email: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-[#03050A]/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00F2FE]/60"
+                    className="w-full px-4 py-3 rounded-xl bg-[#03050A]/75 border border-white/10 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00F2FE]/60"
                   />
                   <input
                     type="text"
                     placeholder="College / Organization (optional)"
                     value={applyForm.collegeOrOrg}
                     onChange={(e) => setApplyForm({ ...applyForm, collegeOrOrg: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-[#03050A]/75 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00F2FE]/60"
+                    className="w-full px-4 py-3 rounded-xl bg-[#03050A]/75 border border-white/10 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00F2FE]/60"
                   />
                   <select
                     value={applyForm.duration}
                     onChange={(e) => setApplyForm({ ...applyForm, duration: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-[#03050A]/90 border border-white/10 text-sm text-white focus:outline-none focus:border-[#00F2FE]/60"
+                    className="w-full px-4 py-3 rounded-xl bg-[#03050A]/90 border border-white/10 text-base sm:text-sm text-white focus:outline-none focus:border-[#00F2FE]/60"
                   >
                     <option value="5 Days Track">5-Day Fast-Track</option>
                     <option value="15 Days Track">15-Day Bootcamp (Popular)</option>

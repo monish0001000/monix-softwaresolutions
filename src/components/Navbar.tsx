@@ -139,11 +139,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
-          {/* Mobile Menu Action Controls */}
+          {/* Mobile & Tablet Menu Action Controls */}
           <div className="flex items-center space-x-2 lg:hidden">
             <button
+              onClick={onOpenInquiry}
+              className="hidden sm:inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full border border-cyan-400/50 bg-cyan-500/10 text-[#00F2FE] text-[11px] font-mono font-bold tracking-wider uppercase cursor-pointer active:scale-95 transition-all"
+            >
+              <span>GET QUOTE</span>
+              <ArrowRight className="w-3 h-3 text-cyan-400" />
+            </button>
+            <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 rounded-full border border-white/10 bg-white/5 text-slate-200 hover:text-white hover:border-[#00F2FE]/40 active:scale-95 transition-all cursor-pointer"
+              className="p-2 rounded-full border border-white/10 bg-white/5 text-slate-200 hover:text-white hover:border-[#00F2FE]/40 active:scale-95 transition-all cursor-pointer"
               aria-label="Toggle Navigation"
             >
               {mobileMenuOpen ? <X className="w-5 h-5 text-[#00F2FE]" /> : <Menu className="w-5 h-5" />}

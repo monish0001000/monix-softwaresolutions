@@ -48,41 +48,41 @@ const PILLARS = [
 
 export const WhyChooseMonix: React.FC<WhyChooseMonixProps> = () => {
   return (
-    <section id="why-choose-monix" className="relative w-full text-[#F0F6FC] py-20 sm:py-28">
-      <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal direction="up" className="max-w-2xl mb-12 sm:mb-16">
-          <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4">
+    <section id="why-choose-monix" className="relative w-full text-[#F0F6FC] py-11 sm:py-16 lg:py-24">
+      <div className="relative max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8">
+        <ScrollReveal direction="up" className="max-w-2xl mb-7 sm:mb-12">
+          <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide mb-3 sm:mb-4">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Why Trust MONIX</span>
           </span>
           <h2 className="text-2xl sm:text-4xl font-bold text-[#F0F6FC] tracking-tight">
             Built with <span className="aurora-text">clarity, speed, and reliability.</span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-300/80 mt-3 leading-relaxed">
+          <p className="text-xs sm:text-base text-slate-300/80 mt-2 sm:mt-3 leading-relaxed">
             Govt. MSME registered software studio focused on delivering products that feel world-class and earn instant trust.
           </p>
         </ScrollReveal>
 
-        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <StaggerGrid className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6">
           {PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <StaggerItem key={idx}>
-                <div className="group aurora-card rounded-2xl sm:rounded-3xl p-6 sm:p-7 h-full flex flex-col justify-between">
+                <div className="group aurora-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 lg:p-7 h-full flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border border-white/10 group-hover:border-[#00F2FE]/40 flex items-center justify-center text-[#00F2FE] transition-colors">
-                        <Icon className="w-5 h-5" />
+                    <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between mb-3 sm:mb-5">
+                      <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border border-white/10 group-hover:border-[#00F2FE]/40 flex items-center justify-center text-[#00F2FE] transition-colors shrink-0">
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
-                      <span className="text-[11px] font-medium text-cyan-200/80">
+                      <span className="text-[9.5px] sm:text-[11px] font-medium text-cyan-200/80 leading-tight">
                         {pillar.stat}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-[#F0F6FC] tracking-tight mb-2">
+                    <h3 className="text-[13.5px] sm:text-lg font-bold text-[#F0F6FC] tracking-tight mb-1 sm:mb-2 leading-snug">
                       {pillar.title}
                     </h3>
-                    <p className="text-sm text-slate-300/80 leading-relaxed">
+                    <p className="text-[11px] sm:text-sm text-slate-300/80 leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-none">
                       {pillar.desc}
                     </p>
                   </div>

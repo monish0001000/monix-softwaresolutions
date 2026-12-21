@@ -52,85 +52,85 @@ const WHAT_WE_BUILD = [
 
 export const AboutUsDeepDive: React.FC<AboutUsDeepDiveProps> = ({ onOpenInquiry }) => {
   return (
-    <div className="monix-aurora-canvas text-[#F0F6FC] min-h-screen pb-24">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 space-y-16 sm:space-y-20">
+    <div className="monix-aurora-canvas text-[#F0F6FC] min-h-screen pb-20 sm:pb-24">
+      <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-10 sm:pt-16 lg:pt-24 space-y-10 sm:space-y-16">
         {/* Clean Single-Screen Company Intro */}
-        <ScrollReveal direction="up" className="text-center space-y-5 max-w-3xl mx-auto">
-          <span className="aurora-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold">
+        <ScrollReveal direction="up" className="text-center space-y-3.5 sm:space-y-5 max-w-3xl mx-auto">
+          <span className="aurora-pill inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             <span>Govt. of India MSME Registered</span>
           </span>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-[clamp(1.6rem,6vw,3.1rem)] font-extrabold text-white tracking-tight leading-[1.14]">
             Built by <span className="aurora-text">Monish</span> to make software simple, fast &amp; reliable.
           </h1>
 
-          <p className="text-sm sm:text-lg text-slate-300/85 leading-relaxed">
+          <p className="text-xs sm:text-lg text-slate-300/85 leading-relaxed">
             <strong>MONIX Software Solutions</strong> is a software &amp; AI studio based in Tiruvannamalai, Tamil Nadu — building custom software, websites, mobile apps, and hands-on AI internships for businesses and students.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <a
               href="https://monishsrmportfolio.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="aurora-btn-primary px-6 py-3 rounded-full font-bold text-sm inline-flex items-center gap-2"
+              className="aurora-btn-primary px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-bold text-xs sm:text-sm inline-flex items-center gap-2"
             >
               <span>Founder Portfolio</span>
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </a>
             <button
               onClick={() => onOpenInquiry && onOpenInquiry('About Us Inquiry')}
-              className="px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-white font-semibold text-sm inline-flex items-center gap-2 cursor-pointer transition-all"
+              className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer transition-all"
             >
               <span>Work With Us</span>
-              <ArrowRight className="w-4 h-4 text-[#00F2FE]" />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00F2FE]" />
             </button>
           </div>
         </ScrollReveal>
 
         {/* Crisp 4-Number Impact Row */}
         <ScrollReveal direction="scale">
-          <div className="aurora-card aurora-border-glow rounded-3xl p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <div className="aurora-card aurora-border-glow rounded-2xl sm:rounded-3xl p-4 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold aurora-text">7+</p>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">Shipped Projects</p>
+              <p className="text-xl sm:text-3xl font-extrabold aurora-text">7+</p>
+              <p className="text-[11px] sm:text-sm text-slate-300 mt-0.5 sm:mt-1">Shipped Projects</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold aurora-text">1,420+</p>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">Students Certified</p>
+              <p className="text-xl sm:text-3xl font-extrabold aurora-text">1,420+</p>
+              <p className="text-[11px] sm:text-sm text-slate-300 mt-0.5 sm:mt-1">Students Certified</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold aurora-text">3+</p>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">Industry Internships</p>
+              <p className="text-xl sm:text-3xl font-extrabold aurora-text">3+</p>
+              <p className="text-[11px] sm:text-sm text-slate-300 mt-0.5 sm:mt-1">Industry Internships</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold aurora-text">100%</p>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">Client IP Ownership</p>
+              <p className="text-xl sm:text-3xl font-extrabold aurora-text">100%</p>
+              <p className="text-[11px] sm:text-sm text-slate-300 mt-0.5 sm:mt-1">Client IP Ownership</p>
             </div>
           </div>
         </ScrollReveal>
 
         {/* What We Do — 4 Clean Pillars */}
-        <section className="space-y-8">
+        <section className="space-y-5 sm:space-y-8">
           <ScrollReveal direction="up">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h2 className="text-xl sm:text-3xl font-bold text-white tracking-tight">
               What MONIX <span className="aurora-text">builds.</span>
             </h2>
           </ScrollReveal>
 
-          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <StaggerGrid className="grid grid-cols-2 gap-2.5 sm:gap-5">
             {WHAT_WE_BUILD.map((item) => {
               const Icon = item.icon;
               return (
                 <StaggerItem key={item.title}>
-                  <div className="aurora-card rounded-3xl p-6 flex items-start gap-4 h-full">
-                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border border-white/10 flex items-center justify-center text-[#00F2FE] shrink-0">
-                      <Icon className="w-5 h-5" />
+                  <div className="aurora-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 h-full">
+                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border border-white/10 flex items-center justify-center text-[#00F2FE] shrink-0">
+                      <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                     <div>
-                      <h3 className="text-base sm:text-lg font-bold text-white">{item.title}</h3>
-                      <p className="text-sm text-slate-300/80 mt-1 leading-relaxed">{item.desc}</p>
+                      <h3 className="text-[13px] sm:text-lg font-bold text-white leading-snug">{item.title}</h3>
+                      <p className="text-[11px] sm:text-sm text-slate-300/80 mt-1 leading-snug sm:leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
                 </StaggerItem>

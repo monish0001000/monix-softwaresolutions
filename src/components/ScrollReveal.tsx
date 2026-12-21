@@ -32,15 +32,16 @@ const getOffsets = (direction: RevealDirection, distance: number) => {
 
 /**
  * Bidirectional Scroll Reveal:
- * Animates elements smoothly IN when scrolling forward AND gracefully OUT on reverse scroll.
+ * Animates elements smoothly IN on scroll and stays guaranteed-visible on ALL viewport heights
+ * (never gets stuck hidden on tall mobile sections).
  */
 export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   direction = 'up' as RevealDirection,
   delay = 0,
-  duration = 0.6,
+  duration = 0.5,
   className = '',
-  distance = 22,
+  distance = 18,
 }) => {
   const offset = getOffsets(direction, distance);
 
@@ -48,7 +49,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     <motion.div
       initial={{ opacity: 0, x: offset.x, y: offset.y, scale: offset.scale }}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once: false, amount: 0.14 }}
+      viewport={{ once: true, amount: 0.01, margin: '0px 0px -24px 0px' }}
       transition={{
         duration,
         delay,
@@ -67,28 +68,16 @@ interface StaggerGridProps {
   stagger?: number;
 }
 
+/**
+ * StaggerGrid NEVER hides its children behind a parent intersection threshold
+ * (fixes the critical mobile bug where tall multi-row grids stayed stuck at opacity 0.1).
+ * Each StaggerItem animates individually as it enters the viewport.
+ */
 export const StaggerGrid: React.FC<StaggerGridProps> = ({
   children,
   className = '',
-  stagger = 0.07,
 }) => {
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: false, amount: 0.1 }}
-      variants={{
-        hidden: { opacity: 0.1 },
-        visible: {
-          opacity: 1,
-          transition: { staggerChildren: stagger },
-        },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 };
 
 export const StaggerItem: React.FC<{ children: React.ReactNode; className?: string }> = ({
@@ -97,19 +86,14 @@ export const StaggerItem: React.FC<{ children: React.ReactNode; className?: stri
 }) => {
   return (
     <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 20, scale: 0.975 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          transition: {
-            duration: 0.5,
-            ease: [0.22, 1, 0.36, 1],
-          },
-        },
+      initial={{ opacity: 0, y: 16, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.01, margin: '0px 0px -20px 0px' }}
+      transition={{
+        duration: 0.42,
+        ease: [0.22, 1, 0.36, 1],
       }}
-      className={className}
+      className={`h-full ${className}`}
     >
       {children}
     </motion.div>
@@ -118,11 +102,10 @@ export const StaggerItem: React.FC<{ children: React.ReactNode; className?: stri
 
 /**
  * Pure invisible spacing bridge (zero lines, zero clipped edges, pure smooth breath).
- * Soft ambient lighting comes from the continuous fixed page backdrop instead.
  */
 export const SeamlessAuroraBridge: React.FC<{
   variant?: 'cyan-left' | 'cobalt-right' | 'center';
   className?: string;
 }> = ({ className = '' }) => {
-  return <div aria-hidden="true" className={`w-full h-12 sm:h-20 ${className}`} />;
+  return <div aria-hidden="true" className={`w-full h-3 sm:h-8 lg:h-12 ${className}`} />;
 };

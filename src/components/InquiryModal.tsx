@@ -205,7 +205,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 18 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-gradient-to-br from-[#0A1326]/95 via-[#060C1A]/95 to-[#0B102B]/95 border border-cyan-300/20 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9),0_0_60px_-20px_rgba(0,242,254,0.22)] p-6 sm:p-8 font-sans"
+            className="relative z-10 w-full max-w-xl max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0A1326]/95 via-[#060C1A]/95 to-[#0B102B]/95 border border-cyan-300/20 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9),0_0_60px_-20px_rgba(0,242,254,0.22)] p-4 sm:p-8 font-sans"
           >
             {/* Subtle top ambient light */}
             <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[360px] h-[140px] bg-[radial-gradient(ellipse_at_center,rgba(0,242,254,0.20),rgba(79,124,255,0.12)_55%,transparent_80%)] blur-2xl" />
@@ -381,7 +381,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                         if (errors.name) setErrors((p) => ({ ...p, name: '' }));
                       }}
                       placeholder="Your full name"
-                      className={`w-full px-4 py-3 rounded-xl bg-[#03050A]/75 border text-sm text-white placeholder-slate-500 focus:outline-none transition-colors ${
+                      className={`w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-[#03050A]/75 border text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors ${
                         errors.name ? 'border-rose-500/70' : 'border-white/10 focus:border-[#00F2FE]/60'
                       }`}
                     />
@@ -405,7 +405,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                           if (errors.email) setErrors((p) => ({ ...p, email: '' }));
                         }}
                         placeholder="you@email.com"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#03050A]/75 border text-sm text-white placeholder-slate-500 focus:outline-none transition-colors ${
+                        className={`w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-[#03050A]/75 border text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors ${
                           errors.email ? 'border-rose-500/70' : 'border-white/10 focus:border-[#00F2FE]/60'
                         }`}
                       />
@@ -427,7 +427,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                           if (errors.phone) setErrors((p) => ({ ...p, phone: '' }));
                         }}
                         placeholder="+91 98765 43210"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#03050A]/75 border text-sm text-white placeholder-slate-500 focus:outline-none transition-colors ${
+                        className={`w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-[#03050A]/75 border text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none transition-colors ${
                           errors.phone ? 'border-rose-500/70' : 'border-white/10 focus:border-[#00F2FE]/60'
                         }`}
                       />
@@ -452,7 +452,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                         if (errors.message) setErrors((p) => ({ ...p, message: '' }));
                       }}
                       placeholder="Briefly describe your project, software need, or internship goal..."
-                      className={`w-full px-4 py-3 rounded-xl bg-[#03050A]/75 border text-sm text-white placeholder-slate-500 focus:outline-none resize-none transition-colors ${
+                      className={`w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-[#03050A]/75 border text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none resize-none transition-colors ${
                         errors.message ? 'border-rose-500/70' : 'border-white/10 focus:border-[#00F2FE]/60'
                       }`}
                     />

@@ -97,11 +97,11 @@ export const CyberShowcaseSection: React.FC<CyberShowcaseSectionProps> = ({
   };
 
   return (
-    <section id="cyber-showcase" className="relative py-16 sm:py-24">
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+    <section id="cyber-showcase" className="relative py-11 sm:py-16 lg:py-24">
+      <div className="w-full max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-11">
           <div>
-            <p className="text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-2">
+            <p className="text-[11px] sm:text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-1.5 sm:mb-2">
               For Students &amp; Teams
             </p>
             <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
@@ -109,28 +109,28 @@ export const CyberShowcaseSection: React.FC<CyberShowcaseSectionProps> = ({
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#080D1C]/80 border border-white/10 self-start md:self-auto">
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#080D1C]/85 border border-white/10 self-start md:self-auto w-full sm:w-auto">
             <button
               onClick={() => setActiveTab('domains')}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${
+              className={`flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'domains'
                   ? 'aurora-btn-primary'
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              <Code2 className="w-4 h-4" />
-              <span>Project Domains</span>
+              <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="whitespace-nowrap">Project Domains</span>
             </button>
             <button
               onClick={() => setActiveTab('internships')}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${
+              className={`flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'internships'
                   ? 'aurora-btn-primary'
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              <GraduationCap className="w-4 h-4" />
-              <span>AI Internships</span>
+              <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="whitespace-nowrap">AI Internships</span>
             </button>
           </div>
         </ScrollReveal>
@@ -138,11 +138,11 @@ export const CyberShowcaseSection: React.FC<CyberShowcaseSectionProps> = ({
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5 lg:gap-6"
           >
             {items.map((item) => {
               const Icon = item.icon;
@@ -155,40 +155,48 @@ export const CyberShowcaseSection: React.FC<CyberShowcaseSectionProps> = ({
                       item.title
                     )
                   }
-                  className="aurora-card aurora-border-glow relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer group overflow-hidden"
+                  className="aurora-card aurora-border-glow relative rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-row md:flex-col items-start md:items-stretch justify-between gap-3.5 md:gap-0 cursor-pointer group overflow-hidden"
                 >
-                  <div className={`pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gradient-to-br ${item.gradient} blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500`} />
+                  <div className={`pointer-events-none absolute -top-16 -right-16 w-44 h-44 rounded-full bg-gradient-to-br ${item.gradient} blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500`} />
 
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-6">
-                      <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.gradient} border border-white/10 flex items-center justify-center ${item.iconColor} group-hover:scale-110 transition-transform`}>
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <span className="aurora-pill text-[11px] font-semibold px-3 py-1 rounded-full">
-                        {item.tag}
-                      </span>
+                  {/* Mobile left icon tile / Desktop top row */}
+                  <div className="relative z-10 flex items-center justify-between md:mb-5 shrink-0">
+                    <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br ${item.gradient} border border-white/10 flex items-center justify-center ${item.iconColor} group-hover:scale-105 transition-transform`}>
+                      <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
                     </div>
-
-                    <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-200 transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-slate-300/80 mt-2 leading-relaxed">
-                      {item.desc}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5">
-                      {item.perks.map((perk) => (
-                        <span key={perk} className="inline-flex items-center gap-1.5 text-xs text-slate-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#00F2FE] shrink-0" />
-                          <span>{perk}</span>
-                        </span>
-                      ))}
-                    </div>
+                    <span className="hidden md:inline-flex aurora-pill text-[11px] font-semibold px-3 py-1 rounded-full">
+                      {item.tag}
+                    </span>
                   </div>
 
-                  <div className="relative z-10 mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-cyan-200 group-hover:text-white transition-colors">
-                    <span>{activeTab === 'domains' ? 'Ask about domain' : 'Apply now'}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <div className="relative z-10 flex-1 min-w-0 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-[14.5px] sm:text-lg lg:text-xl font-bold text-white group-hover:text-cyan-200 transition-colors leading-snug">
+                          {item.title}
+                        </h3>
+                        <span className="md:hidden aurora-pill text-[9.5px] font-semibold px-2 py-0.5 rounded-full shrink-0">
+                          {item.tag}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-300/80 mt-1 sm:mt-2 leading-snug sm:leading-relaxed">
+                        {item.desc}
+                      </p>
+
+                      <div className="mt-2.5 sm:mt-4 flex flex-wrap gap-x-3 gap-y-1">
+                        {item.perks.map((perk) => (
+                          <span key={perk} className="inline-flex items-center gap-1 text-[10.5px] sm:text-xs text-slate-300">
+                            <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#00F2FE] shrink-0" />
+                            <span>{perk}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-3 pt-2.5 sm:mt-5 sm:pt-4 border-t border-white/[0.06] flex items-center justify-between text-[11px] sm:text-xs font-semibold text-cyan-200 group-hover:text-white transition-colors">
+                      <span>{activeTab === 'domains' ? 'Ask about domain' : 'Apply now'}</span>
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
                   </div>
                 </div>
               );
@@ -196,17 +204,17 @@ export const CyberShowcaseSection: React.FC<CyberShowcaseSectionProps> = ({
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-9 flex justify-center">
+        <div className="mt-6 sm:mt-9 flex justify-center">
           <button
             onClick={handleExploreAll}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-sm font-semibold text-white transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer"
           >
             <span>
               {activeTab === 'domains'
                 ? 'Explore all project domains'
                 : 'Explore all AI internships & syllabus'}
             </span>
-            <ArrowRight className="w-4 h-4 text-[#00F2FE]" />
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00F2FE]" />
           </button>
         </div>
       </div>

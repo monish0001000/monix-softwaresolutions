@@ -274,7 +274,7 @@ export const FloatingAURAButton: React.FC<FloatingAURAButtonProps> = ({
   return (
     <>
       {/* Polar Aurora Borealis Icon-Only Floating Launcher */}
-      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+      <div className="fixed bottom-3.5 right-3.5 sm:bottom-6 sm:right-6 z-40">
         {/* Soft breathing aurora glow aura behind orb */}
         <div
           aria-hidden="true"
@@ -299,7 +299,7 @@ export const FloatingAURAButton: React.FC<FloatingAURAButtonProps> = ({
           whileHover={{ scale: 1.09 }}
           whileTap={{ scale: 0.92 }}
           aria-label={isOpen ? 'Close AURA chat' : 'Open AURA chat'}
-          className="relative w-13 h-13 sm:w-14 sm:h-14 rounded-full p-[2px] overflow-hidden cursor-pointer shadow-[0_12px_34px_-8px_rgba(0,0,0,0.9),0_0_28px_-4px_rgba(0,242,254,0.55)]"
+          className="relative w-11 h-11 sm:w-14 sm:h-14 rounded-full p-[2px] overflow-hidden cursor-pointer shadow-[0_12px_34px_-8px_rgba(0,0,0,0.9),0_0_24px_-4px_rgba(0,242,254,0.5)]"
         >
           {/* Rotating luminous Aurora conic ring */}
           <span
@@ -347,7 +347,7 @@ export const FloatingAURAButton: React.FC<FloatingAURAButtonProps> = ({
             style={{ transformOrigin: 'bottom right' }}
             role="dialog"
             aria-label="AURA Assistant"
-            className="fixed bottom-20 right-3 sm:bottom-[92px] sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[392px] h-[560px] max-h-[calc(100dvh-112px)] rounded-[28px] p-[1.5px] bg-gradient-to-br from-[#00F2FE]/65 via-[#4F7CFF]/45 to-[#6366F1]/65 shadow-[0_30px_90px_-14px_rgba(0,0,0,0.95),0_0_55px_-14px_rgba(0,242,254,0.42),0_0_40px_-16px_rgba(99,102,241,0.35)]"
+            className="fixed bottom-[68px] right-2.5 sm:bottom-[92px] sm:right-6 z-50 w-[calc(100vw-20px)] sm:w-[392px] h-[min(540px,calc(100dvh-88px))] rounded-[24px] sm:rounded-[28px] p-[1.5px] bg-gradient-to-br from-[#00F2FE]/65 via-[#4F7CFF]/45 to-[#6366F1]/65 shadow-[0_30px_90px_-14px_rgba(0,0,0,0.95),0_0_55px_-14px_rgba(0,242,254,0.42),0_0_40px_-16px_rgba(99,102,241,0.35)]"
           >
             <div className="relative w-full h-full rounded-[26.5px] bg-gradient-to-b from-[#070F22] via-[#040814] to-[#060D20] overflow-hidden flex flex-col font-sans">
               {/* Header with Polar Aurora Northern Lights Backdrop */}
@@ -528,7 +528,7 @@ export const FloatingAURAButton: React.FC<FloatingAURAButtonProps> = ({
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
                     placeholder="Ask AURA anything..."
-                    className="flex-1 bg-transparent text-[13px] text-white placeholder-slate-400 focus:outline-none min-w-0"
+                    className="flex-1 bg-transparent text-base sm:text-[13px] text-white placeholder-slate-400 focus:outline-none min-w-0"
                   />
                   <button
                     type="submit"

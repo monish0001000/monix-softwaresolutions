@@ -32,10 +32,10 @@ export const FAQSection: React.FC<FAQSectionProps> = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative w-full py-16 sm:py-24">
-      <div className="relative max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal direction="up" className="text-center mb-10 sm:mb-12">
-          <p className="text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-2">
+    <section id="faq" className="relative w-full py-11 sm:py-16 lg:py-24">
+      <div className="relative max-w-3xl w-full mx-auto px-3.5 sm:px-6 lg:px-8">
+        <ScrollReveal direction="up" className="text-center mb-7 sm:mb-11">
+          <p className="text-[11px] sm:text-xs font-semibold text-[#00F2FE] tracking-widest uppercase mb-1.5 sm:mb-2">
             FAQ
           </p>
           <h2 className="text-2xl sm:text-4xl font-bold text-[#F0F6FC] tracking-tight">

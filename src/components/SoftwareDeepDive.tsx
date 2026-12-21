@@ -69,31 +69,32 @@ export const SoftwareDeepDive: React.FC<SoftwareDeepDiveProps> = ({ onOpenInquir
   const filtered = filter === 'all' ? CATALOG : CATALOG.filter((i) => i.category === filter);
 
   return (
-    <div className="monix-aurora-canvas text-[#F0F6FC] min-h-screen pb-24">
-      <div className="relative pt-16 sm:pt-24 pb-10 sm:pb-14">
-        <ScrollReveal direction="up" className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
-          <span className="aurora-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold">
+    <div className="monix-aurora-canvas text-[#F0F6FC] min-h-screen pb-20 sm:pb-24">
+      <div className="relative pt-10 sm:pt-16 lg:pt-24 pb-7 sm:pb-12">
+        <ScrollReveal direction="up" className="max-w-4xl mx-auto px-3.5 sm:px-6 text-center space-y-3.5 sm:space-y-5">
+          <span className="aurora-pill inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Complete Software Catalog</span>
           </span>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-[clamp(1.6rem,6vw,3.5rem)] font-extrabold text-white tracking-tight leading-[1.12]">
             If You Can Imagine It, <span className="aurora-text">We Can Build It.</span>
           </h1>
 
-          <p className="text-sm sm:text-lg text-slate-300/85 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-lg text-slate-300/85 max-w-2xl mx-auto leading-relaxed">
             21 custom solutions spanning websites, mobile apps, PC billing &amp; CRM software, AI systems, and cloud platforms.
           </p>
 
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-2">
+          {/* Single-row scrollable filter strip on mobile -> centered wrapped pills on tablet/desktop */}
+          <div className="pt-2 flex flex-nowrap overflow-x-auto no-scrollbar justify-start sm:justify-center sm:flex-wrap gap-2 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 py-1">
             {FILTERS.map((f) => (
               <button
                 key={f.id}
                 onClick={() => setFilter(f.id)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   filter === f.id
                     ? 'aurora-btn-primary'
-                    : 'bg-[#080D1C]/80 text-slate-300 border border-white/10 hover:text-white hover:border-cyan-400/35'
+                    : 'bg-[#080D1C]/85 text-slate-300 border border-white/10 hover:text-white hover:border-cyan-400/35'
                 }`}
               >
                 {f.label}
@@ -103,15 +104,15 @@ export const SoftwareDeepDive: React.FC<SoftwareDeepDiveProps> = ({ onOpenInquir
         </ScrollReveal>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <StaggerGrid className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6">
           {filtered.map((item) => (
             <StaggerItem key={item.id}>
               <div
                 onClick={() => onOpenInquiry && onOpenInquiry(item.title)}
-                className="group aurora-card aurora-border-glow rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer h-full"
+                className="group aurora-card aurora-border-glow rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer h-full"
               >
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#03050A]">
+                <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#03050A]">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -119,28 +120,29 @@ export const SoftwareDeepDive: React.FC<SoftwareDeepDiveProps> = ({ onOpenInquir
                     className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060B18] via-[#060B18]/15 to-transparent" />
-                  <span className="aurora-pill backdrop-blur-md absolute top-3.5 right-3.5 text-[11px] font-semibold px-3 py-1 rounded-full">
+                  <span className="aurora-pill backdrop-blur-md absolute top-2 right-2 sm:top-3.5 sm:right-3.5 text-[9px] sm:text-[11px] font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full max-w-[85%] truncate">
                     {item.priceHint}
                   </span>
                 </div>
 
-                <div className="p-6 pt-3 flex flex-col flex-grow justify-between">
+                <div className="p-3 sm:p-5 lg:p-6 pt-2 sm:pt-3 flex flex-col flex-grow justify-between">
                   <div>
-                    <p className="text-[11px] font-semibold text-cyan-300/85 mb-1">
+                    <p className="text-[9.5px] sm:text-[11px] font-semibold text-cyan-300/85 mb-0.5 sm:mb-1 truncate">
                       {item.categoryLabel}
                     </p>
-                    <h3 className="text-lg font-bold text-white tracking-tight group-hover:text-cyan-200 transition-colors">
+                    <h3 className="text-[13px] sm:text-lg font-bold text-white tracking-tight leading-snug group-hover:text-cyan-200 transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-slate-300/80 leading-relaxed mt-1.5">
+                    <p className="text-[11px] sm:text-sm text-slate-300/80 leading-snug sm:leading-relaxed mt-1 sm:mt-1.5 line-clamp-2 sm:line-clamp-none">
                       {item.desc}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-slate-200 group-hover:text-[#00F2FE] transition-colors">
-                    <span>Contact or Enquiry</span>
-                    <div className="w-7 h-7 rounded-full bg-white/[0.06] group-hover:bg-[#00F2FE] group-hover:text-[#03050A] flex items-center justify-center transition-all">
-                      <ArrowUpRight className="w-4 h-4" />
+                  <div className="mt-3 pt-2.5 sm:mt-5 sm:pt-4 border-t border-white/[0.06] flex items-center justify-between text-[10.5px] sm:text-xs font-semibold text-slate-200 group-hover:text-[#00F2FE] transition-colors">
+                    <span className="sm:hidden">Enquire</span>
+                    <span className="hidden sm:inline">Contact or Enquiry</span>
+                    <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/[0.06] group-hover:bg-[#00F2FE] group-hover:text-[#03050A] flex items-center justify-center transition-all shrink-0">
+                      <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                   </div>
                 </div>
@@ -150,18 +152,18 @@ export const SoftwareDeepDive: React.FC<SoftwareDeepDiveProps> = ({ onOpenInquir
         </StaggerGrid>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+      <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-10 sm:pt-16">
         <ScrollReveal direction="scale">
-          <div className="aurora-card aurora-border-glow rounded-3xl p-8 sm:p-10 text-center space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+          <div className="aurora-card aurora-border-glow rounded-2xl sm:rounded-3xl p-6 sm:p-10 text-center space-y-3.5 sm:space-y-4">
+            <h2 className="text-xl sm:text-3xl font-bold text-white">
               Need something custom built?
             </h2>
-            <p className="text-sm sm:text-base text-slate-300/80 max-w-xl mx-auto">
+            <p className="text-xs sm:text-base text-slate-300/80 max-w-xl mx-auto">
               Tell us your exact workflow — we build custom PC, web, mobile, and AI software from scratch.
             </p>
             <button
               onClick={() => onOpenInquiry && onOpenInquiry('Custom Software Request')}
-              className="aurora-btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm cursor-pointer mt-2"
+              className="aurora-btn-primary inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm cursor-pointer mt-1"
             >
               <span>Contact or Enquiry</span>
               <ArrowRight className="w-4 h-4" />

@@ -50,19 +50,22 @@ export const TrustMetricsGrid: React.FC<TrustMetricsGridProps> = ({ lang = 'en' 
   ];
 
   return (
-    <section className="py-14 sm:py-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="aurora-card aurora-border-glow rounded-3xl p-7 sm:p-10">
-          <StaggerGrid className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8">
+    <section className="py-10 sm:py-16">
+      <div className="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="aurora-card aurora-border-glow rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10">
+          <StaggerGrid className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-8">
             {metrics.map((item) => (
-              <StaggerItem key={item.id} className="space-y-1.5 text-center lg:text-left">
-                <p className="text-2xl sm:text-3xl lg:text-4xl font-extrabold aurora-text tracking-tight">
+              <StaggerItem
+                key={item.id}
+                className="space-y-1 text-center lg:text-left last:col-span-2 sm:last:col-span-1"
+              >
+                <p className="text-xl sm:text-3xl lg:text-4xl font-extrabold aurora-text tracking-tight">
                   {item.value}
                 </p>
-                <p className="text-sm font-semibold text-white">
+                <p className="text-xs sm:text-sm font-semibold text-white">
                   {item.label}
                 </p>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-[11px] sm:text-xs text-slate-400 leading-snug sm:leading-relaxed">
                   {item.sublabel}
                 </p>
               </StaggerItem>

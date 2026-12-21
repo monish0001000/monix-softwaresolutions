@@ -86,11 +86,11 @@ const REAL_PROJECTS: RealProject[] = [
 
 export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ onOpenInquiry }) => {
   return (
-    <section id="portfolio" className="relative w-full text-[#F0F6FC] py-16 sm:py-24">
-      <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
+    <section id="portfolio" className="relative w-full text-[#F0F6FC] py-11 sm:py-16 lg:py-24">
+      <div className="relative max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8">
+        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-7 sm:mb-12">
           <div className="max-w-2xl">
-            <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4">
+            <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide mb-3 sm:mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Real Shipped Work</span>
             </span>
@@ -102,60 +102,62 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ onOpenInquiry 
             href="https://monishsrmportfolio.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-200 hover:text-white transition-colors self-start md:self-auto"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-cyan-200 hover:text-white transition-colors self-start md:self-auto"
           >
             <span>View founder portfolio</span>
-            <ExternalLink className="w-4 h-4" />
+            <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </a>
         </ScrollReveal>
 
-        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerGrid className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6">
           {REAL_PROJECTS.map((project) => (
             <StaggerItem key={project.id}>
-              <div className="group aurora-card aurora-border-glow relative rounded-3xl flex flex-col justify-between overflow-hidden h-full">
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#03050A]">
+              <div className="group aurora-card aurora-border-glow relative rounded-2xl sm:rounded-3xl flex flex-col justify-between overflow-hidden h-full">
+                <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#03050A]">
                   <img
                     src={project.image}
                     alt={project.alt}
                     loading="lazy"
                     className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#060B18] to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 sm:h-16 bg-gradient-to-t from-[#060B18] to-transparent" />
                 </div>
 
-                <div className="relative z-10 p-5 sm:p-6 pt-3 flex flex-col flex-grow justify-between">
+                <div className="relative z-10 p-3 sm:p-5 lg:p-6 pt-2 sm:pt-3 flex flex-col flex-grow justify-between">
                   <div>
-                    <span className="text-[11px] font-semibold text-[#00F2FE] tracking-wide">
+                    <span className="block text-[9.5px] sm:text-[11px] font-semibold text-[#00F2FE] tracking-wide truncate">
                       {project.category}
                     </span>
-                    <h3 className="text-lg sm:text-xl font-bold text-[#F0F6FC] tracking-tight mt-1 group-hover:text-cyan-200 transition-colors">
+                    <h3 className="text-[13px] sm:text-lg lg:text-xl font-bold text-[#F0F6FC] tracking-tight mt-0.5 sm:mt-1 leading-snug group-hover:text-cyan-200 transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-slate-300/80 leading-relaxed mt-2">
+                    <p className="text-[11px] sm:text-sm text-slate-300/80 leading-snug sm:leading-relaxed mt-1 sm:mt-2 line-clamp-2 sm:line-clamp-none">
                       {project.desc}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
+                  <div className="mt-3 pt-2.5 sm:mt-5 sm:pt-4 border-t border-white/[0.06] flex items-center justify-between gap-1.5">
                     {project.liveUrl ? (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#00F2FE] transition-colors"
+                        className="inline-flex items-center gap-1 text-[10.5px] sm:text-xs font-semibold text-white hover:text-[#00F2FE] transition-colors whitespace-nowrap"
                       >
-                        <span>View live</span>
-                        <ArrowUpRight className="w-4 h-4" />
+                        <span className="sm:hidden">Live</span>
+                        <span className="hidden sm:inline">View live</span>
+                        <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4" />
                       </a>
                     ) : (
-                      <span className="text-xs text-slate-400">Live Build</span>
+                      <span className="text-[10.5px] sm:text-xs text-slate-400">Live Build</span>
                     )}
 
                     <button
                       onClick={() => onOpenInquiry && onOpenInquiry(project.inquiryService, project.title)}
-                      className="text-xs font-semibold text-cyan-200 hover:text-white cursor-pointer transition-colors"
+                      className="text-[10.5px] sm:text-xs font-semibold text-cyan-200 hover:text-white cursor-pointer transition-colors whitespace-nowrap"
                     >
-                      Build similar &rarr;
+                      <span className="sm:hidden">Similar &rarr;</span>
+                      <span className="hidden sm:inline">Build similar &rarr;</span>
                     </button>
                   </div>
                 </div>

@@ -139,10 +139,10 @@ const ServiceCard: React.FC<{
         if (onNavigate) onNavigate(service.view);
         else if (onOpenInquiry) onOpenInquiry(service.title);
       }}
-      className="group aurora-card aurora-border-glow relative rounded-3xl flex flex-col justify-between overflow-hidden cursor-pointer h-full"
+      className="group aurora-card aurora-border-glow relative rounded-2xl sm:rounded-3xl flex flex-col justify-between overflow-hidden cursor-pointer h-full"
     >
       <motion.div
-        className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
+        className="pointer-events-none absolute -inset-px rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 hidden sm:block"
         style={{
           background: useMotionTemplate`
             radial-gradient(
@@ -155,8 +155,8 @@ const ServiceCard: React.FC<{
         }}
       />
 
-      {/* Full-Bleed 16:9 Custom Visual Header */}
-      <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#03050A]">
+      {/* Full-Bleed Responsive Visual Header */}
+      <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#03050A]">
         <img
           src={service.image}
           alt={service.alt}
@@ -164,26 +164,27 @@ const ServiceCard: React.FC<{
           className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060B18] via-[#060B18]/20 to-transparent" />
-        <span className="aurora-pill backdrop-blur-md absolute top-3.5 right-3.5 text-[11px] font-semibold px-3 py-1 rounded-full z-10">
+        <span className="aurora-pill backdrop-blur-md absolute top-2 right-2 sm:top-3.5 sm:right-3.5 text-[9px] sm:text-[11px] font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full z-10 max-w-[85%] truncate">
           {service.priceHint}
         </span>
       </div>
 
       {/* Crisp Copy Body */}
-      <div className="relative z-10 p-5 sm:p-6 pt-3 flex flex-col flex-grow justify-between">
+      <div className="relative z-10 p-3 sm:p-5 lg:p-6 pt-2 sm:pt-3 flex flex-col flex-grow justify-between">
         <div>
-          <h3 className="text-lg sm:text-xl font-bold text-[#F0F6FC] tracking-tight group-hover:text-cyan-200 transition-colors">
+          <h3 className="text-[13px] sm:text-lg lg:text-xl font-bold text-[#F0F6FC] tracking-tight leading-snug group-hover:text-cyan-200 transition-colors">
             {service.title}
           </h3>
-          <p className="text-sm text-slate-300/80 leading-relaxed mt-1.5">
+          <p className="text-[11px] sm:text-sm text-slate-300/80 leading-snug sm:leading-relaxed mt-1 sm:mt-1.5 line-clamp-2 sm:line-clamp-none">
             {service.description}
           </p>
         </div>
 
-        <div className="mt-5 pt-3.5 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold text-slate-300 group-hover:text-[#00F2FE] transition-colors">
-          <span>Explore solution</span>
-          <div className="w-7 h-7 rounded-full bg-white/[0.06] group-hover:bg-[#00F2FE] group-hover:text-[#03050A] flex items-center justify-center transition-all duration-300">
-            <ArrowUpRight className="w-4 h-4" />
+        <div className="mt-3 pt-2.5 sm:mt-5 sm:pt-3.5 border-t border-white/[0.06] flex items-center justify-between text-[11px] sm:text-xs font-semibold text-slate-300 group-hover:text-[#00F2FE] transition-colors">
+          <span className="sm:hidden">Explore</span>
+          <span className="hidden sm:inline">Explore solution</span>
+          <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/[0.06] group-hover:bg-[#00F2FE] group-hover:text-[#03050A] flex items-center justify-center transition-all duration-300 shrink-0">
+            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
         </div>
       </div>
@@ -193,10 +194,10 @@ const ServiceCard: React.FC<{
 
 export const EngineeringPipeline: React.FC = () => {
   return (
-    <section id="pipeline" className="relative w-full text-white py-20 sm:py-24">
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal direction="up" className="max-w-2xl mb-12 sm:mb-14">
-          <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4">
+    <section id="pipeline" className="relative w-full text-white py-11 sm:py-16 lg:py-24">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <ScrollReveal direction="up" className="max-w-2xl mb-7 sm:mb-12">
+          <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide mb-3 sm:mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>How We Work</span>
           </span>
@@ -205,24 +206,24 @@ export const EngineeringPipeline: React.FC = () => {
           </h3>
         </ScrollReveal>
 
-        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <StaggerGrid className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
           {WORKFLOW_PHASES.map((item) => {
             const Icon = item.icon;
             return (
               <StaggerItem key={item.phase}>
-                <div className="aurora-card relative rounded-2xl sm:rounded-3xl p-6 sm:p-7 h-full flex flex-col">
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-xs font-bold tracking-widest text-[#00F2FE] bg-[#03050A]/80 px-2.5 py-1 rounded-full border border-[#00F2FE]/25">
+                <div className="aurora-card relative rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 h-full flex flex-col">
+                  <div className="flex items-center justify-between mb-3.5 sm:mb-6">
+                    <span className="text-[10px] sm:text-xs font-bold tracking-widest text-[#00F2FE] bg-[#03050A]/80 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-[#00F2FE]/25">
                       {item.phase}
                     </span>
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border border-white/10 flex items-center justify-center text-cyan-200">
-                      <Icon className="w-4.5 h-4.5" />
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 border border-white/10 flex items-center justify-center text-cyan-200 shrink-0">
+                      <Icon className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                     </div>
                   </div>
-                  <h4 className="text-lg font-bold text-white tracking-tight">
+                  <h4 className="text-[13.5px] sm:text-lg font-bold text-white tracking-tight leading-snug">
                     {item.title}
                   </h4>
-                  <p className="text-sm text-slate-300/80 leading-relaxed mt-2">
+                  <p className="text-[11px] sm:text-sm text-slate-300/80 leading-snug sm:leading-relaxed mt-1.5 sm:mt-2">
                     {item.description}
                   </p>
                 </div>
@@ -240,11 +241,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onOpenInquiryWithService,
 }) => {
   return (
-    <section id="services" className="relative w-full text-white pt-16 sm:pt-24 pb-16 sm:pb-24">
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
+    <section id="services" className="relative w-full text-white pt-10 sm:pt-16 lg:pt-24 pb-11 sm:pb-16 lg:pb-24">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-7 sm:mb-12">
           <div className="max-w-2xl">
-            <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4">
+            <span className="aurora-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide mb-3 sm:mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               <span>What We Do</span>
             </span>
@@ -252,12 +253,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               Everything you need to <span className="aurora-text">build, launch, and grow.</span>
             </h2>
           </div>
-          <p className="text-slate-300/80 text-sm sm:text-base max-w-md leading-relaxed">
-            See what we build — clear solutions for businesses, startups, and students.
+          <p className="text-slate-300/80 text-xs sm:text-base max-w-md leading-relaxed">
+            Clear solutions for businesses, startups, and students.
           </p>
         </ScrollReveal>
 
-        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerGrid className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6">
           {SERVICES.map((service) => (
             <StaggerItem key={service.id}>
               <ServiceCard

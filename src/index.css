@@ -500,7 +500,7 @@ html, body {
    DIRECTIONAL SCROLL SNAPPING (Forward Snap, Free Reverse)
    ==================================================== */
 html {
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5rem;
 }
 
 html.snap-down {
@@ -551,7 +551,12 @@ body {
 .aurora-card:hover {
   border-color: rgba(0, 242, 254, 0.36);
   box-shadow: 0 22px 55px -20px rgba(0, 242, 254, 0.18), 0 0 0 1px rgba(79, 124, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  transform: translateY(-4px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aurora-card:hover {
+    transform: translateY(-4px);
+  }
 }
 
 .aurora-text {
