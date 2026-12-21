@@ -76,7 +76,15 @@ function getSmartReply(query: string, isTa: boolean): SmartReply {
     };
   }
 
-  if (/billing|pos|crm|erp|hospital|school|college|inventory|warehouse|payroll|hr|desktop|pc app|pc software|business software/.test(q)) {
+  if (/\b(monish|founder|about|who are you|sentinel|web-os|webos|sangeetha|aari|shipped|past work|real work|built|made)\b|projects.*(built|done|made)|your portfolio/.test(q)) {
+    return {
+      text: 'MONIX Software Solutions was founded by Monish (B.E. CSE — Cybersecurity, Tiruvannamalai).\n\nReal shipped projects:\n• Sentinel SOC (threat monitoring)\n• MONIX Web-OS (browser cloud OS)\n• Awareness Simulator\n• Aura AI Assistant\n• Sangeetha Makeover & Moni-Aari Embroidery\n\nExplore more at monishsrmportfolio.vercel.app.',
+      ctaLabel: 'Work With Us',
+      ctaService: 'Website',
+    };
+  }
+
+  if (/\b(billing|pos|crm|erp|hospital|school|college|inventory|warehouse|payroll|hr|desktop)\b|pc app|pc software|business software/.test(q)) {
     return {
       text: isTa
         ? 'நாம் கஸ்டம் PC & பிசினஸ் சாஃப்ட்வேர் உருவாக்குகிறோம்:\n• GST Billing & POS — ₹8,999+\n• CRM & Customer Manager — ₹11,999+\n• Inventory & Warehouse — ₹11,999+\n• HR, Attendance & Payroll — ₹12,999+\n• Hospital & School ERP — ₹19,999+\n100% சோர்ஸ் கோடு உங்களுக்கே சொந்தம்.'
@@ -116,7 +124,7 @@ function getSmartReply(query: string, isTa: boolean): SmartReply {
     };
   }
 
-  if (/web|site|ecommerce|e-commerce|store|shop|portfolio|booking|ui|ux|design/.test(q)) {
+  if (/\b(web|website|websites|site|ecommerce|e-commerce|store|shop|portfolio|booking|ui|ux|design)\b/.test(q)) {
     return {
       text: isTa
         ? 'வெப்சைட் & டிசைன் (5–10 நாட்களில் லான்ச்):\n• Portfolio / Showcase — ₹3,999+\n• Business Website — ₹4,999+\n• Booking / Salon Site — ₹6,999+\n• E-Commerce Store — ₹9,999+\nமொபைல் & லேப்டாப் இரண்டிலும் வேகமாக இயங்கும்.'
@@ -126,21 +134,13 @@ function getSmartReply(query: string, isTa: boolean): SmartReply {
     };
   }
 
-  if (/chatbot|rag|voice|automation|agent|llm|gemini|ai/.test(q)) {
+  if (/\b(chatbot|rag|voice|automation|agent|llm|gemini|ai)\b/.test(q)) {
     return {
       text: isTa
         ? 'AI & ஆட்டோமேஷன் தீர்வுகள்:\n• 24/7 AI Customer Support Chatbot (₹7,999+)\n• Private Document Search / RAG (PDFs & docs)\n• Voice AI & Workflow Automation Agents\nஉங்கள் வணிகத் தேவைகளுக்கு ஏற்ப கஸ்டமாக உருவாக்கப்படும்.'
         : 'Custom AI & automation solutions:\n• 24/7 AI Support Chatbots (from ₹7,999)\n• Private Document Search / RAG for PDFs & docs\n• Voice AI & Workflow Automation Agents\nBuilt specifically around your data and tools.',
       ctaLabel: 'Build an AI System',
       ctaService: 'AI System',
-    };
-  }
-
-  if (/portfolio|work|shipped|sentinel|web-os|webos|sangeetha|aari|monish|founder|about|who/.test(q)) {
-    return {
-      text: 'MONIX Software Solutions was founded by Monish (B.E. CSE — Cybersecurity, Tiruvannamalai).\n\nReal shipped projects:\n• Sentinel SOC (threat monitoring)\n• MONIX Web-OS (browser cloud OS)\n• Awareness Simulator\n• Aura AI Assistant\n• Sangeetha Makeover & Moni-Aari Embroidery\n\nExplore more at monishsrmportfolio.vercel.app.',
-      ctaLabel: 'Work With Us',
-      ctaService: 'Website',
     };
   }
 
