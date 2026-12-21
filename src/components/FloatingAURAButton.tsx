@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Send, Sparkles, RotateCcw, ArrowRight } from 'lucide-react';
+import { X, Send, RotateCcw, ArrowRight } from 'lucide-react';
 import { GoogleGenAI } from '@google/genai';
 import { Language } from '../types';
 
@@ -193,10 +193,11 @@ export const FloatingAURAButton: React.FC<FloatingAURAButtonProps> = ({
 }) => {
   const isTa = lang === 'ta';
   const [isOpen, setIsOpen] = useState(false);
+  const [burstKey, setBurstKey] = useState(0);
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const welcomeMessage = (): Message => ({
     id: 'welcome',
@@ -210,12 +211,25 @@ export const FloatingAURAButton: React.FC<FloatingAURAButtonProps> = ({
   const [messages, setMessages] = useState<Message[]>([welcomeMessage()]);
 
   useEffect(() => {
-    if (isOpen) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-      const t = setTimeout(() => inputRef.current?.focus(), 220);
-      return () => clearTimeout(t);
-    }
+    if (!isOpen) return;
+    const tFocus = setTimeout(() => inputRef.current?.focus(), 260);
+    return () => clearTimeout(tFocus);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const t = setTimeout(() => {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    }, 90);
+    return () => clearTimeout(t);
   }, [messages, isOpen, isTyping]);
+
+  const handleToggle = () => {
+    setBurstKey((k) => k + 1);
+    setIsOpen((v) => !v);
+  };
 
   const handleReset = () => {
     setMessages([welcomeMessage()]);
@@ -259,195 +273,273 @@ export const FloatingAURAButton: React.FC<FloatingAURAButtonProps> = ({
 
   return (
     <>
-      {/* Sleek Compact Icon-Only Floating Launcher */}
-      <motion.button
-        type="button"
-        onClick={() => setIsOpen((v) => !v)}
-        whileHover={{ scale: 1.07 }}
-        whileTap={{ scale: 0.94 }}
-        aria-label={isOpen ? 'Close AURA chat' : 'Open AURA chat'}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-12 h-12 sm:w-[54px] sm:h-[54px] rounded-full bg-gradient-to-br from-[#0A1830]/95 via-[#071022]/95 to-[#101842]/95 border border-cyan-300/45 shadow-[0_10px_32px_-8px_rgba(0,0,0,0.85),0_0_24px_-4px_rgba(0,242,254,0.45)] hover:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.9),0_0_32px_-2px_rgba(0,242,254,0.7)] hover:border-cyan-200/80 backdrop-blur-xl flex items-center justify-center cursor-pointer transition-colors"
-      >
-        <span
+      {/* Polar Aurora Borealis Icon-Only Floating Launcher */}
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+        {/* Soft breathing aurora glow aura behind orb */}
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,rgba(0,242,254,0.28),transparent_60%)]"
+          className="pointer-events-none absolute -inset-2 rounded-full bg-[radial-gradient(circle,rgba(0,242,254,0.42),rgba(79,124,255,0.22)_50%,transparent_75%)] blur-lg aura-glow-breath"
         />
-        <AnimatePresence mode="wait" initial={false}>
-          {isOpen ? (
-            <motion.span
-              key="close"
-              initial={{ rotate: -90, opacity: 0, scale: 0.7 }}
-              animate={{ rotate: 0, opacity: 1, scale: 1 }}
-              exit={{ rotate: 90, opacity: 0, scale: 0.7 }}
-              transition={{ duration: 0.18 }}
-              className="relative text-cyan-100"
-            >
-              <X className="w-5 h-5" />
-            </motion.span>
-          ) : (
-            <motion.span
-              key="logo"
-              initial={{ rotate: 45, opacity: 0, scale: 0.7 }}
-              animate={{ rotate: 0, opacity: 1, scale: 1 }}
-              exit={{ rotate: -45, opacity: 0, scale: 0.7 }}
-              transition={{ duration: 0.2 }}
-              className="relative text-[#00F2FE]"
-            >
-              {/* Clean minimal bespoke AURA orb spark logo */}
-              <Sparkles className="w-5 h-5 sm:w-[22px] sm:h-[22px] drop-shadow-[0_0_8px_rgba(0,242,254,0.8)]" />
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </motion.button>
 
-      {/* Ultra-Clean Glassmorphism Chat Window */}
+        {/* One-shot click shockwave ripple */}
+        {burstKey > 0 && (
+          <motion.span
+            key={burstKey}
+            aria-hidden="true"
+            initial={{ scale: 0.9, opacity: 0.85 }}
+            animate={{ scale: 1.9, opacity: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#00F2FE]"
+          />
+        )}
+
+        <motion.button
+          type="button"
+          onClick={handleToggle}
+          whileHover={{ scale: 1.09 }}
+          whileTap={{ scale: 0.92 }}
+          aria-label={isOpen ? 'Close AURA chat' : 'Open AURA chat'}
+          className="relative w-13 h-13 sm:w-14 sm:h-14 rounded-full p-[2px] overflow-hidden cursor-pointer shadow-[0_12px_34px_-8px_rgba(0,0,0,0.9),0_0_28px_-4px_rgba(0,242,254,0.55)]"
+        >
+          {/* Rotating luminous Aurora conic ring */}
+          <span
+            aria-hidden="true"
+            className="aura-orbit-ring pointer-events-none absolute inset-[-45%] bg-[conic-gradient(from_0deg,#00F2FE,#4F7CFF,#6366F1,#10B981,#00F2FE)]"
+          />
+
+          {/* Circular Polar Aurora Borealis Artwork / Close X */}
+          <span className="relative flex w-full h-full rounded-full overflow-hidden bg-[#03050A] items-center justify-center">
+            <img
+              src="/assets/aura-icon.webp"
+              alt="AURA"
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-300 ${
+                isOpen ? 'scale-125 opacity-35 blur-[2px]' : 'scale-105 opacity-100'
+              }`}
+            />
+            <span className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/25" />
+
+            <AnimatePresence mode="wait" initial={false}>
+              {isOpen && (
+                <motion.span
+                  key="close-x"
+                  initial={{ rotate: -90, opacity: 0, scale: 0.6 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: 90, opacity: 0, scale: 0.6 }}
+                  transition={{ duration: 0.2 }}
+                  className="relative z-10 text-white drop-shadow-[0_0_10px_rgba(0,242,254,0.9)]"
+                >
+                  <X className="w-5 h-5" />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </span>
+        </motion.button>
+      </div>
+
+      {/* Luminous Neon-Glass Aurora Chat Popup */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            initial={{ opacity: 0, y: 24, scale: 0.84 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 14, scale: 0.95 }}
-            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: 18, scale: 0.9 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 26, mass: 0.85 }}
+            style={{ transformOrigin: 'bottom right' }}
             role="dialog"
             aria-label="AURA Assistant"
-            className="fixed bottom-20 right-3 sm:bottom-[88px] sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[380px] h-[540px] max-h-[calc(100dvh-108px)] rounded-[28px] bg-gradient-to-b from-[#091224]/97 via-[#050A16]/98 to-[#070E1E]/98 backdrop-blur-2xl border border-cyan-200/18 shadow-[0_28px_80px_-16px_rgba(0,0,0,0.92),0_0_48px_-18px_rgba(0,242,254,0.28)] overflow-hidden flex flex-col font-sans"
+            className="fixed bottom-20 right-3 sm:bottom-[92px] sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[392px] h-[560px] max-h-[calc(100dvh-112px)] rounded-[28px] p-[1.5px] bg-gradient-to-br from-[#00F2FE]/65 via-[#4F7CFF]/45 to-[#6366F1]/65 shadow-[0_30px_90px_-14px_rgba(0,0,0,0.95),0_0_55px_-14px_rgba(0,242,254,0.42),0_0_40px_-16px_rgba(99,102,241,0.35)]"
           >
-            {/* Header */}
-            <div className="px-5 py-4 flex items-center justify-between border-b border-white/[0.06] shrink-0 bg-white/[0.02]">
-              <div className="flex items-center gap-3">
-                <div className="relative w-9 h-9 rounded-full bg-gradient-to-br from-[#00F2FE]/25 to-[#4F7CFF]/25 border border-cyan-300/35 flex items-center justify-center text-[#00F2FE] shadow-[0_0_18px_-4px_rgba(0,242,254,0.45)]">
-                  <Sparkles className="w-4 h-4" />
-                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#070E1E]" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-white tracking-tight leading-none">
-                    AURA
-                  </h3>
-                  <p className="text-[11px] text-slate-400 mt-1 leading-none">
-                    MONIX Assistant &middot; Online
-                  </p>
-                </div>
-              </div>
+            <div className="relative w-full h-full rounded-[26.5px] bg-gradient-to-b from-[#070F22] via-[#040814] to-[#060D20] overflow-hidden flex flex-col font-sans">
+              {/* Header with Polar Aurora Northern Lights Backdrop */}
+              <div className="relative px-5 py-4 flex items-center justify-between shrink-0 overflow-hidden border-b border-cyan-300/20">
+                <img
+                  src="/assets/aura-icon.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35 blur-[2px] scale-110"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#040814]/88 via-[#06122A]/72 to-[#0A0E2C]/88"
+                />
 
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  aria-label="Restart chat"
-                  title="Restart chat"
-                  className="w-8 h-8 rounded-full hover:bg-white/[0.08] text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Close chat"
-                  className="w-8 h-8 rounded-full hover:bg-white/[0.08] text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+                <div className="relative z-10 flex items-center gap-3">
+                  <div className="relative w-10 h-10 rounded-full p-[1.5px] bg-gradient-to-tr from-[#00F2FE] via-[#4F7CFF] to-[#10B981] shadow-[0_0_20px_-2px_rgba(0,242,254,0.65)] shrink-0">
+                    <img
+                      src="/assets/aura-icon.webp"
+                      alt="AURA"
+                      className="w-full h-full rounded-full object-cover"
+                    />
+                    <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#040814] shadow-[0_0_10px_#34D399]" />
+                  </div>
+                  <div>
+                    <h3 className="text-[15px] font-extrabold tracking-wide text-[#00F2FE] drop-shadow-[0_0_14px_rgba(0,242,254,0.55)] leading-none">
+                      AURA
+                    </h3>
+                    <p className="text-[11px] text-cyan-100/75 mt-1 leading-none">
+                      MONIX Assistant &middot; Ready to help
+                    </p>
+                  </div>
+                </div>
 
-            {/* Messages */}
-            <div className="flex-1 px-4 py-5 overflow-y-auto space-y-4">
-              {messages.map((msg) => (
-                <motion.div
-                  key={msg.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
-                >
-                  <div
-                    className={`max-w-[86%] rounded-2xl px-4 py-3 text-[13px] leading-relaxed ${
-                      msg.sender === 'user'
-                        ? 'bg-gradient-to-r from-[#00F2FE] via-[#38BDF8] to-[#4F7CFF] text-[#03050A] font-medium rounded-br-sm shadow-[0_8px_22px_-10px_rgba(0,242,254,0.5)]'
-                        : 'bg-white/[0.055] border border-white/[0.08] text-slate-100 rounded-bl-sm'
-                    }`}
+                <div className="relative z-10 flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    aria-label="Restart chat"
+                    title="Restart chat"
+                    className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-cyan-400/20 border border-white/10 hover:border-cyan-300/40 text-slate-200 hover:text-[#00F2FE] flex items-center justify-center transition-all cursor-pointer"
                   >
-                    <p className="whitespace-pre-line">{msg.text}</p>
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    aria-label="Close chat"
+                    className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-cyan-400/20 border border-white/10 hover:border-cyan-300/40 text-slate-200 hover:text-[#00F2FE] flex items-center justify-center transition-all cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
 
-                    {msg.sender === 'ai' && msg.ctaLabel && (
-                      <button
-                        type="button"
-                        onClick={() => handleCta(msg.ctaService)}
-                        className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-400/12 hover:bg-cyan-400/22 border border-cyan-300/30 text-[11px] font-semibold text-cyan-200 hover:text-white transition-all cursor-pointer"
+              {/* Ambient subtle interior glows */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-24 -left-16 w-48 h-48 rounded-full bg-cyan-400/10 blur-[60px]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-20 -right-16 w-48 h-48 rounded-full bg-indigo-500/14 blur-[65px]"
+              />
+
+              {/* Messages Container */}
+              <div
+                ref={scrollContainerRef}
+                className="relative z-10 flex-1 px-4 pt-5 pb-6 overflow-y-auto space-y-4 scroll-smooth"
+              >
+                {messages.map((msg) => (
+                  <motion.div
+                    key={msg.id}
+                    initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
+                  >
+                    <div
+                      className={`max-w-[88%] flex items-end gap-2 ${
+                        msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'
+                      }`}
+                    >
+                      {msg.sender === 'ai' && (
+                        <img
+                          src="/assets/aura-icon.webp"
+                          alt=""
+                          aria-hidden="true"
+                          className="w-6 h-6 rounded-full object-cover ring-1 ring-cyan-300/45 shadow-[0_0_12px_rgba(0,242,254,0.45)] shrink-0 mb-0.5"
+                        />
+                      )}
+
+                      <div
+                        className={`rounded-2xl px-4 py-3 text-[13px] leading-relaxed ${
+                          msg.sender === 'user'
+                            ? 'bg-gradient-to-r from-[#00F2FE] via-[#38BDF8] to-[#4F7CFF] text-[#03050A] font-semibold rounded-br-sm shadow-[0_8px_24px_-8px_rgba(0,242,254,0.65)]'
+                            : 'bg-[#0C162C]/85 border border-cyan-300/18 border-l-2 border-l-[#00F2FE] text-slate-100 rounded-bl-sm shadow-[0_10px_28px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md'
+                        }`}
                       >
-                        <span>{msg.ctaLabel}</span>
-                        <ArrowRight className="w-3 h-3" />
-                      </button>
-                    )}
-                  </div>
-                  <span className="text-[10px] text-slate-500 mt-1.5 px-1">{msg.time}</span>
-                </motion.div>
-              ))}
+                        <p className="whitespace-pre-line">{msg.text}</p>
 
-              {isTyping && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-start"
-                >
-                  <div className="px-4 py-3 rounded-2xl rounded-bl-sm bg-white/[0.05] border border-white/[0.08] flex items-center gap-1.5">
-                    {[0, 1, 2].map((i) => (
-                      <motion.span
-                        key={i}
-                        animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }}
-                        transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.16 }}
-                        className="w-1.5 h-1.5 rounded-full bg-[#00F2FE]"
-                      />
-                    ))}
-                  </div>
-                </motion.div>
+                        {msg.sender === 'ai' && msg.ctaLabel && (
+                          <button
+                            type="button"
+                            onClick={() => handleCta(msg.ctaService)}
+                            className="mt-3.5 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#00F2FE]/20 to-[#4F7CFF]/25 hover:from-[#00F2FE] hover:to-[#4F7CFF] border border-[#00F2FE]/45 text-[11px] font-bold text-cyan-100 hover:text-[#03050A] shadow-[0_0_18px_-6px_rgba(0,242,254,0.55)] transition-all duration-200 cursor-pointer"
+                          >
+                            <span>{msg.ctaLabel}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <span
+                      className={`text-[10px] text-slate-500 mt-1.5 ${
+                        msg.sender === 'ai' ? 'pl-9' : 'pr-1'
+                      }`}
+                    >
+                      {msg.time}
+                    </span>
+                  </motion.div>
+                ))}
+
+                {isTyping && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-end gap-2"
+                  >
+                    <img
+                      src="/assets/aura-icon.webp"
+                      alt=""
+                      aria-hidden="true"
+                      className="w-6 h-6 rounded-full object-cover ring-1 ring-cyan-300/45 shadow-[0_0_12px_rgba(0,242,254,0.45)] shrink-0"
+                    />
+                    <div className="px-4 py-3 rounded-2xl rounded-bl-sm bg-[#0C162C]/85 border border-cyan-300/20 flex items-center gap-1.5">
+                      {[0, 1, 2].map((i) => (
+                        <motion.span
+                          key={i}
+                          animate={{ opacity: [0.3, 1, 0.3], y: [0, -3.5, 0] }}
+                          transition={{ duration: 0.85, repeat: Infinity, delay: i * 0.15 }}
+                          className="w-1.5 h-1.5 rounded-full bg-[#00F2FE] shadow-[0_0_8px_#00F2FE]"
+                        />
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </div>
+
+              {/* Quick Starter Chips with Subtle Neon Glow */}
+              {messages.length <= 2 && (
+                <div className="relative z-10 px-4 pb-2.5 flex flex-wrap gap-1.5 shrink-0">
+                  {STARTER_PROMPTS.map((prompt) => (
+                    <button
+                      key={prompt}
+                      type="button"
+                      onClick={() => handleSend(prompt)}
+                      className="px-3 py-1.5 rounded-full bg-[#0B152A]/85 hover:bg-gradient-to-r hover:from-[#00F2FE]/20 hover:to-[#4F7CFF]/20 border border-cyan-300/20 hover:border-[#00F2FE]/60 text-[11px] font-medium text-cyan-100/85 hover:text-white hover:shadow-[0_0_16px_-6px_rgba(0,242,254,0.6)] transition-all cursor-pointer"
+                    >
+                      {prompt}
+                    </button>
+                  ))}
+                </div>
               )}
 
-              <div ref={messagesEndRef} />
-            </div>
-
-            {/* Clean Quick Prompts */}
-            {messages.length <= 2 && (
-              <div className="px-4 pb-2 flex flex-wrap gap-1.5 shrink-0">
-                {STARTER_PROMPTS.map((prompt) => (
-                  <button
-                    key={prompt}
-                    type="button"
-                    onClick={() => handleSend(prompt)}
-                    className="px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-cyan-400/12 border border-white/[0.09] hover:border-cyan-300/35 text-[11px] font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
-                  >
-                    {prompt}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Smooth Pill Composer */}
-            <div className="p-3.5 pt-2 shrink-0">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  handleSend();
-                }}
-                className="flex items-center gap-2 p-1.5 pl-4 rounded-full bg-white/[0.05] border border-white/[0.10] focus-within:border-cyan-300/50 transition-colors"
-              >
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={inputText}
-                  onChange={(e) => setInputText(e.target.value)}
-                  placeholder="Ask anything..."
-                  className="flex-1 bg-transparent text-[13px] text-white placeholder-slate-500 focus:outline-none min-w-0"
-                />
-                <button
-                  type="submit"
-                  disabled={!inputText.trim() || isTyping}
-                  aria-label="Send message"
-                  className="w-9 h-9 rounded-full bg-gradient-to-br from-[#00F2FE] to-[#4F7CFF] text-[#03050A] flex items-center justify-center shrink-0 hover:brightness-110 disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer shadow-[0_6px_18px_-6px_rgba(0,242,254,0.6)]"
+              {/* Elevated Neon Pill Composer */}
+              <div className="relative z-10 p-3.5 pt-2 shrink-0 bg-gradient-to-t from-[#03060F] via-[#040917]/90 to-transparent">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleSend();
+                  }}
+                  className="flex items-center gap-2 p-1.5 pl-4 rounded-full bg-[#0A1428]/90 border border-cyan-300/22 focus-within:border-[#00F2FE]/70 focus-within:shadow-[0_0_24px_-6px_rgba(0,242,254,0.5)] transition-all"
                 >
-                  <Send className="w-4 h-4" />
-                </button>
-              </form>
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    value={inputText}
+                    onChange={(e) => setInputText(e.target.value)}
+                    placeholder="Ask AURA anything..."
+                    className="flex-1 bg-transparent text-[13px] text-white placeholder-slate-400 focus:outline-none min-w-0"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!inputText.trim() || isTyping}
+                    aria-label="Send message"
+                    className="w-9 h-9 rounded-full bg-gradient-to-br from-[#00F2FE] via-[#38BDF8] to-[#4F7CFF] text-[#03050A] flex items-center justify-center shrink-0 hover:brightness-110 hover:scale-105 active:scale-95 disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer shadow-[0_0_20px_-4px_rgba(0,242,254,0.8)]"
+                  >
+                    <Send className="w-4 h-4" />
+                  </button>
+                </form>
+              </div>
             </div>
           </motion.div>
         )}

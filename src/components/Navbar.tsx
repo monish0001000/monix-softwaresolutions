@@ -86,13 +86,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               />
             </div>
 
-            {/* Dynamic Gradient Typography */}
+            {/* Crisp Brand Typography matching Hero #00F2FE accent */}
             <div className="flex flex-col">
               <div className="flex items-baseline space-x-1">
-                <span className="text-lg sm:text-xl font-black tracking-wider bg-gradient-to-r from-[#00F2FE] via-[#38BDF8] to-[#6366F1] bg-clip-text text-transparent group-hover:brightness-110 transition-all font-sans">
+                <span className="text-lg sm:text-xl font-black tracking-wider text-[#00F2FE] drop-shadow-[0_0_18px_rgba(0,242,254,0.45)] group-hover:brightness-110 transition-all font-sans">
                   MONIX
                 </span>
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00F2FE] shadow-[0_0_8px_#00F2FE]"></span>
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00F2FE] shadow-[0_0_10px_#00F2FE]"></span>
               </div>
               <span className="hidden sm:block font-mono text-[7.5px] font-semibold tracking-widest text-slate-400 uppercase -mt-0.5">
                 ENTERPRISE & AI SOLUTIONS

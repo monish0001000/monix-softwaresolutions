@@ -622,6 +622,30 @@ body {
   background-attachment: scroll;
 }
 
+@keyframes auraOrbitSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.aura-orbit-ring {
+  animation: auraOrbitSpin 6s linear infinite;
+}
+
+@keyframes auraGlowBreath {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+.aura-glow-breath {
+  animation: auraGlowBreath 3.6s ease-in-out infinite;
+}
+
 
 
 
