@@ -1,13 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { 
-  Bot, Sparkles, X, Send, User, ShieldCheck, RefreshCw, 
-  MessageSquare, PhoneCall, Mail, Terminal, Cpu, Zap, ArrowRight 
-} from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { X, Send, Sparkles, RotateCcw, ArrowRight } from 'lucide-react';
 import { GoogleGenAI } from '@google/genai';
 import { Language } from '../types';
 
 interface FloatingAURAButtonProps {
   lang?: Language;
+  onOpenInquiry?: (service?: string) => void;
 }
 
 interface Message {
@@ -15,340 +14,444 @@ interface Message {
   sender: 'ai' | 'user';
   text: string;
   time: string;
-  isOutofScope?: boolean;
+  ctaLabel?: string;
+  ctaService?: string;
 }
 
-const MONIX_COMPANY_INFO = `
-MONIX Enterprise & AI Software Solutions is an official Govt. Registered MSME Software & AI Enterprise in India.
-Key Offerings & Details:
-1. Academic & Enterprise Project Domains:
-   - Healthcare & Medical Portals (HIPAA Compliant, EHR, Telemedicine, FHIR HL7)
-   - E-Commerce & Retail Marketplaces (Stripe, Razorpay, Multi-Vendor, AI Search)
-   - Generative AI & Autonomous Agents (LLM, Vector RAG, LangChain, LangGraph)
-   - Security & Pentesting Defense (Zero-Trust, OWASP Top 10, Virtual SOC Monitoring)
-   - FinTech & High-Frequency Portals (PCI-DSS Ready, Cryptographic Ledgers)
-   - Cloud DevOps & SaaS Web Platforms (99.99% Cloud SLA, Kubernetes, Docker CI/CD)
-   Turnkey deliverables include 100% tested source code, 50+ page IEEE report, presentation PPT, viva voce guidance, and remote installation.
+const SYSTEM_KNOWLEDGE = `
+MONIX Software Solutions — Govt. of India MSME Registered software & AI studio in Tiruvannamalai, Tamil Nadu.
+Founded by Monish (B.E. CSE — Cybersecurity, Arunai Engineering College 2023–2027). Portfolio: https://monishsrmportfolio.vercel.app
 
-2. Next-Gen AI-Driven Internships:
-   - 5 to 30 Days Tracks with official Govt. of India MSME Certificate and ISO-verified QR credentials.
-   - Core Tracks: CSE, AI & Data Science, AI & Machine Learning, Full-Stack Web Dev (Next.js 15 / React 19), Mobile App Architecture, Generative UI/UX.
-   - Specialized Flagship Tracks: Next-Gen Cybersecurity & Ethical Hacking (Hands-on Virtual SOC Lab) and Next-Gen Prompt Engineering & LLMs (LangChain & Vector RAG).
+Core Offerings (21 solutions):
+- Websites & Design: Business Websites (from ₹4,999), E-Commerce Stores (from ₹9,999), Booking Sites (from ₹6,999), Portfolios (from ₹3,999), UI/UX Design Systems.
+- Mobile Apps (Android & iOS): Shopping App, Food & Delivery App, Appointment & Health App, On-Demand/Taxi App, Fitness App (starting ₹7,999).
+- PC & Business Software: GST Billing & POS (₹8,999), CRM (₹11,999), Inventory Manager (₹11,999), Hospital ERP (₹19,999), School/College ERP (₹19,999), HR & Payroll (₹12,999).
+- AI Systems: Customer Support Chatbots (₹7,999), Private Document Search / RAG, AI Voice & Workflow Agents.
+- Cloud & APIs: Custom SaaS Platforms (₹24,999), REST/GraphQL APIs, Razorpay/Stripe/UPI integrations.
 
-3. Commercial Engineering:
-   - Custom Web Development starting ~₹4,999*.
-   - Native & Cross-Platform Mobile Apps starting ~₹7,999*.
+Project Domains (16 CS/software-only domains):
+AI & ML, GenAI Agents, Document Search/RAG, Voice AI/NLP, Data Science, Cybersecurity/SOC, Phishing Simulator, Full-Stack Web/SaaS, Cloud OS/P2P, UI/UX Portals, Flutter Apps, GPS Delivery Apps, FinTech/Billing, Healthcare/EHR, EdTech/ERP, Smart Retail.
+Deliverables: Working code, 50+ page report, viva PPT, IEEE abstract, remote setup & viva Q&A support.
 
-4. Official Contact Details:
-   - Official Email: contact@monixsoftware.com
-   - Instagram: monix.srm
-   - LinkedIn: monix-softwaresolutions
+AI Internships (4 tracks — 5, 15, or 30 days):
+Generative AI & LLM Agents, Cybersecurity & Ethical Hacking, Full-Stack Web Engineering, Cloud/Docker/DevOps.
+Includes live mentorship, deployed capstone project, and QR-verified Govt. MSME certificate (1,420+ certified).
+
+Real Shipped Work:
+Sentinel SOC, MONIX Web-OS, Awareness Simulator, Aura AI Assistant, Sangeetha Makeover, Moni-Aari Embroidery.
+
+Timelines & Terms:
+Websites launch in 5–10 days. Apps/AI/custom software in 2–4 weeks. 100% client source code & IP ownership. 30 days free post-launch support.
+
+Contact:
+Email: monixsoftwaresolutions@gmail.com | Location: Tiruvannamalai, Tamil Nadu, India | Replies within 2 hours.
 `;
 
-const INITIAL_SUGGESTIONS = [
-  "Explain the 6 Project Domains",
-  "Compare 5 to 30 Days AI Internships",
-  "Verify Govt. MSME & ISO Accreditation",
-  "Request Project Architecture Quote"
+const STARTER_PROMPTS = [
+  'Websites & pricing',
+  'PC & business software',
+  'AI internships',
+  'IEEE project domains',
+  'Real shipped work',
 ];
 
-export const FloatingAURAButton: React.FC<FloatingAURAButtonProps> = ({ lang = 'en' }) => {
+function getCurrentTime() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+interface SmartReply {
+  text: string;
+  ctaLabel?: string;
+  ctaService?: string;
+}
+
+function getSmartReply(query: string, isTa: boolean): SmartReply {
+  const q = query.toLowerCase().trim();
+
+  if (/^(hi|hello|hey|hai|hii|yo|gm|good morning|good evening|vanakkam|வணக்கம்|ஹலோ|macha)\b/.test(q)) {
+    return {
+      text: isTa
+        ? 'வணக்கம்! வெப்சைட், மொபைல் ஆப், பிசினஸ் சாஃப்ட்வேர், AI இன்டர்ன்ஷிப் அல்லது IEEE ப்ராஜெக்ட் — எதைப் பற்றி தெரிந்துகொள்ள விரும்புகிறீர்கள்?'
+        : 'Hey there! Ask me anything about our websites, mobile apps, business software, AI systems, internships, or IEEE projects.',
+    };
+  }
+
+  if (/billing|pos|crm|erp|hospital|school|college|inventory|warehouse|payroll|hr|desktop|pc app|pc software|business software/.test(q)) {
+    return {
+      text: isTa
+        ? 'நாம் கஸ்டம் PC & பிசினஸ் சாஃப்ட்வேர் உருவாக்குகிறோம்:\n• GST Billing & POS — ₹8,999+\n• CRM & Customer Manager — ₹11,999+\n• Inventory & Warehouse — ₹11,999+\n• HR, Attendance & Payroll — ₹12,999+\n• Hospital & School ERP — ₹19,999+\n100% சோர்ஸ் கோடு உங்களுக்கே சொந்தம்.'
+        : 'We build custom PC & business software tailored to your workflow:\n• GST Billing & POS — from ₹8,999\n• CRM & Customer Manager — from ₹11,999\n• Inventory & Warehouse — from ₹11,999\n• HR, Attendance & Payroll — from ₹12,999\n• Hospital & School ERP — from ₹19,999\nAll include 100% code ownership and post-launch support.',
+      ctaLabel: 'Request Software Quote',
+      ctaService: 'PC / Business Software',
+    };
+  }
+
+  if (/intern|syllabus|batch|cert|msme|lor|student|training|course/.test(q)) {
+    return {
+      text: isTa
+        ? 'MONIX AI & Software இன்டர்ன்ஷிப்கள் (5 / 15 / 30 நாட்கள்):\n• Generative AI & LLM Agents\n• Cybersecurity & Ethical Hacking\n• Full-Stack Web Engineering\n• Cloud, Docker & DevOps\n1,420+ மாணவர்கள் சான்றிதழ் பெற்றுள்ளனர். நேரடி மென்டர்ஷிப் + QR-verified MSME சான்றிதழ் வழங்கப்படும்.'
+        : 'Our live internships run in 5, 15, or 30-day tracks:\n• Generative AI & LLM Agents\n• Cybersecurity & Ethical Hacking\n• Full-Stack Web Engineering\n• Cloud, Docker & DevOps\nIncludes hands-on builds, live mentorship, and a QR-verified Govt. MSME certificate (1,420+ certified).',
+      ctaLabel: 'Apply for Internship',
+      ctaService: 'AI Internship',
+    };
+  }
+
+  if (/ieee|domain|academic|final year|college project|capstone|viva|report|ppt/.test(q)) {
+    return {
+      text: isTa
+        ? '16+ சாஃப்ட்வேர் & CS ப்ராஜெக்ட் டொமைன்கள்:\n• AI/ML, GenAI Agents, RAG & Voice AI\n• Cybersecurity SOC & Phishing Simulator\n• Full-Stack Web, Cloud OS & Flutter Apps\n• FinTech, Healthcare, EdTech & Retail\nமுழு சோர்ஸ் கோடு, 50+ பக்க அறிக்கை, PPT & ரிமோட் செட்டப் அடங்கும்.'
+        : 'We offer 16 CS & software-only project domains:\n• AI/ML, GenAI Agents, RAG & Voice AI\n• Cybersecurity SOC & Attack Simulator\n• Full-Stack Web, Cloud OS & Mobile Apps\n• FinTech, Healthcare, EdTech & Retail\nEvery project includes working code, 50+ page report, viva PPT, IEEE abstract, and live remote setup.',
+      ctaLabel: 'Get Project Topics',
+      ctaService: 'IEEE Project',
+    };
+  }
+
+  if (/mobile|android|ios|flutter|delivery|taxi|fitness|app/.test(q)) {
+    return {
+      text: isTa
+        ? 'மொபைல் ஆப் சேவைகள் (Android & iOS):\n• Starter / Fitness App — ₹7,999+\n• E-Commerce / Clinic App — ₹14,999+\n• On-Demand / Taxi App — ₹17,999+\n• Food & Delivery GPS App — ₹19,999+\nPlay Store & App Store வெளியீட்டு உதவியும் உண்டு.'
+        : 'We build smooth Android & iOS apps:\n• Starter / Fitness App — from ₹7,999\n• E-Commerce & Clinic Apps — from ₹14,999\n• On-Demand & Taxi Apps — from ₹17,999\n• Food & Delivery GPS Apps — from ₹19,999\nWe also handle Play Store & App Store launch setup.',
+      ctaLabel: 'Start a Mobile App',
+      ctaService: 'Mobile App',
+    };
+  }
+
+  if (/web|site|ecommerce|e-commerce|store|shop|portfolio|booking|ui|ux|design/.test(q)) {
+    return {
+      text: isTa
+        ? 'வெப்சைட் & டிசைன் (5–10 நாட்களில் லான்ச்):\n• Portfolio / Showcase — ₹3,999+\n• Business Website — ₹4,999+\n• Booking / Salon Site — ₹6,999+\n• E-Commerce Store — ₹9,999+\nமொபைல் & லேப்டாப் இரண்டிலும் வேகமாக இயங்கும்.'
+        : 'Websites & Design (launched in 5–10 days):\n• Portfolio & Brand Site — from ₹3,999\n• Business Website — from ₹4,999\n• Salon & Booking Site — from ₹6,999\n• E-Commerce Store — from ₹9,999\nMobile-first, SEO-ready, and blazing fast.',
+      ctaLabel: 'Get Website Quote',
+      ctaService: 'Website',
+    };
+  }
+
+  if (/chatbot|rag|voice|automation|agent|llm|gemini|ai/.test(q)) {
+    return {
+      text: isTa
+        ? 'AI & ஆட்டோமேஷன் தீர்வுகள்:\n• 24/7 AI Customer Support Chatbot (₹7,999+)\n• Private Document Search / RAG (PDFs & docs)\n• Voice AI & Workflow Automation Agents\nஉங்கள் வணிகத் தேவைகளுக்கு ஏற்ப கஸ்டமாக உருவாக்கப்படும்.'
+        : 'Custom AI & automation solutions:\n• 24/7 AI Support Chatbots (from ₹7,999)\n• Private Document Search / RAG for PDFs & docs\n• Voice AI & Workflow Automation Agents\nBuilt specifically around your data and tools.',
+      ctaLabel: 'Build an AI System',
+      ctaService: 'AI System',
+    };
+  }
+
+  if (/portfolio|work|shipped|sentinel|web-os|webos|sangeetha|aari|monish|founder|about|who/.test(q)) {
+    return {
+      text: 'MONIX Software Solutions was founded by Monish (B.E. CSE — Cybersecurity, Tiruvannamalai).\n\nReal shipped projects:\n• Sentinel SOC (threat monitoring)\n• MONIX Web-OS (browser cloud OS)\n• Awareness Simulator\n• Aura AI Assistant\n• Sangeetha Makeover & Moni-Aari Embroidery\n\nExplore more at monishsrmportfolio.vercel.app.',
+      ctaLabel: 'Work With Us',
+      ctaService: 'Website',
+    };
+  }
+
+  if (/price|pricing|cost|budget|quote|rate|fee|how much|charge|timeline|time|fast|days/.test(q)) {
+    return {
+      text: 'Starting ranges:\n• Websites — from ₹4,999 (5–10 days)\n• Mobile Apps — from ₹7,999 (2–4 weeks)\n• PC / Business Software — from ₹8,999\n• AI Chatbots — from ₹7,999\n• Internships — 5, 15, or 30 days\n\nAll projects include 100% source code ownership and 30 days free support.',
+      ctaLabel: 'Get Exact Quote',
+      ctaService: 'Website',
+    };
+  }
+
+  if (/contact|email|phone|call|reach|hire|location|address|where|whatsapp/.test(q)) {
+    return {
+      text: 'You can reach Monish & the MONIX team directly:\n• Email: monixsoftwaresolutions@gmail.com\n• Location: Tiruvannamalai, Tamil Nadu\n• Reply time: usually under 2 hours\n\nTap below to send a quick enquiry!',
+      ctaLabel: 'Contact or Enquiry',
+      ctaService: 'Website',
+    };
+  }
+
+  return {
+    text: isTa
+      ? 'வெப்சைட், மொபைல் ஆப், PC பிசினஸ் சாஃப்ட்வேர் (Billing/CRM/ERP), AI சிஸ்டம், இன்டர்ன்ஷிப் அல்லது IEEE ப்ராஜெக்ட் பற்றி கேட்கலாம் — அல்லது நேரடியாக எங்களுக்கு மெசேஜ் அனுப்புங்கள்!'
+      : 'I can help with MONIX websites, mobile apps, PC business software (Billing/CRM/ERP), AI automation, internships, IEEE projects, pricing, or past work. Feel free to ask or send us a quick enquiry!',
+    ctaLabel: 'Contact or Enquiry',
+    ctaService: 'Website',
+  };
+}
+
+async function tryGeminiReply(userPrompt: string): Promise<string> {
+  try {
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    if (!apiKey) return '';
+    const ai = new GoogleGenAI({ apiKey });
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: userPrompt,
+      config: {
+        systemInstruction: `You are AURA, the friendly, concise assistant for MONIX Software Solutions.\n${SYSTEM_KNOWLEDGE}\nKeep replies crisp (max 4–6 lines), helpful, plain English, and never robotic. Point users to monixsoftwaresolutions@gmail.com or the Contact or Enquiry button for quotes.`,
+      },
+    });
+    return response?.text?.trim() || '';
+  } catch {
+    return '';
+  }
+}
+
+export const FloatingAURAButton: React.FC<FloatingAURAButtonProps> = ({
+  lang = 'en',
+  onOpenInquiry,
+}) => {
   const isTa = lang === 'ta';
   const [isOpen, setIsOpen] = useState(false);
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: '1',
-      sender: 'ai',
-      text: isTa 
-        ? "வணக்கம்! நான் AURA AI 🤖 — MONIX Enterprise & AI சொல்யூஷன்ஸின் நுண்ணறிவு உதவியாளர். ப்ராஜெக்ட் டொமைன்கள், இன்டர்ன்ஷிப் பாடத்திட்டம், மற்றும் டெக்னாலஜி தொடர்பான சந்தேகங்களுக்கு உதவ தயாராக உள்ளேன். நான் எவ்வாறு உதவட்டும்?"
-        : "Greetings! I am AURA AI 🤖, the autonomous cyber-enterprise AI assistant for MONIX Enterprise & AI Software Solutions. I can provide architecture blueprints, project domains, AI internship tracks, and instant technical estimates. How can I assist you today?",
-      time: getCurrentTime()
-    }
-  ]);
-
+  const inputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  function getCurrentTime() {
-    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  }
+  const welcomeMessage = (): Message => ({
+    id: 'welcome',
+    sender: 'ai',
+    text: isTa
+      ? 'வணக்கம்! நான் AURA. வெப்சைட், ஆப், சாஃப்ட்வேர், AI இன்டர்ன்ஷிப் அல்லது ப்ராஜெக்ட் பற்றி எது வேண்டுமானாலும் கேளுங்கள்.'
+      : 'Hi! I’m AURA. Ask me about websites, apps, custom software, AI internships, or pricing.',
+    time: getCurrentTime(),
+  });
+
+  const [messages, setMessages] = useState<Message[]>([welcomeMessage()]);
 
   useEffect(() => {
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+      const t = setTimeout(() => inputRef.current?.focus(), 220);
+      return () => clearTimeout(t);
     }
   }, [messages, isOpen, isTyping]);
 
-  const checkIsCompanyRelated = (query: string): boolean => {
-    const q = query.toLowerCase();
-    const companyKeywords = [
-      'monix', 'aura', 'service', 'website', 'web', 'app', 'mobile', 'android', 'ios',
-      'internship', 'project', 'ieee', 'price', 'pricing', 'cost', 'quote',
-      'contact', 'phone', 'whatsapp', 'email', 'certificate', 'lor', 'react',
-      'python', 'ai', 'developer', 'software', 'technology', 'msme', 'founder',
-      'deliver', 'domain', 'hosting', 'discount', 'offer', 'address', 'duration',
-      'security', 'soc', 'rag', 'langchain', 'fintech', 'hipaa', 'pentest', 'cloud',
-      'hi', 'hello', 'hey', 'வணக்கம்', 'ஹலோ'
-    ];
-    return companyKeywords.some(kw => q.includes(kw));
-  };
-
-  const getFallbackCompanyResponse = (query: string): { text: string; isOutofScope: boolean } => {
-    const q = query.toLowerCase();
-
-    if (!checkIsCompanyRelated(q)) {
-      return {
-        isOutofScope: true,
-        text: isTa
-          ? "மன்னிக்கவும்! நான் AURA AI — MONIX நிறுவனத்தின் மென்பொருள் தீர்வுகள், ப்ராஜெக்ட் டொமைன்கள் மற்றும் இன்டர்ன்ஷிப் பற்றிய தகவல்களை மட்டுமே வழங்க வடிவமைக்கப்பட்டுள்ளேன்.\n\nநேரடி விவாதத்திற்கு எங்களை தொடர்பு கொள்ளவும்:\n📧 மின்னஞ்சல்: contact@monixsoftware.com"
-          : "I am AURA AI, dedicated exclusively to providing intelligence on MONIX Enterprise & AI Software Solutions, project domains, AI internships, and engineering services.\n\nFor specialized inquiries, please connect directly with our engineering team:\n📧 Email: contact@monixsoftware.com"
-      };
-    }
-
-    if (q.includes('intern') || q.includes('track') || q.includes('msme') || q.includes('syllabus')) {
-      return {
-        isOutofScope: false,
-        text: isTa
-          ? "🎓 MONIX AI-Driven Internships (5 முதல் 30 நாட்கள்):\n• 2 சிறப்பு டிராக்குகள்: Next-Gen சைபர் செக்யூரிட்டி & SOC லேப், Prompt Engineering & LLM RAG.\n• 6 முக்கிய டிராக்குகள்: CSE, AI & Data Science, AI & ML, Full-Stack Web (Next.js 15), Mobile App, UI/UX.\nஅனைத்து டிராக்குகளும் இந்திய அரசு MSME பதிவு மற்றும் ISO சரிபார்க்கப்பட்ட QR சான்றிதழ், LOR மற்றும் நேரடி மென்டர்ஷிப் உடன் வழங்கப்படுகின்றன!"
-          : "🎓 Next-Gen AI-Driven Internships (5 to 30 Days):\n• Flagship Specializations: Next-Gen Cybersecurity & SOC Lab, Prompt Engineering & Vector RAG.\n• Core Engineering: CSE, AI & Data Science, AI & ML, Full-Stack Web (Next.js 15/React 19), Mobile App Architecture, UI/UX.\nAll tracks feature official Govt. of India MSME verified QR certificates, LOR, and senior architect mentorship!"
-      };
-    }
-
-    if (q.includes('domain') || q.includes('project') || q.includes('ieee') || q.includes('final year')) {
-      return {
-        isOutofScope: false,
-        text: isTa
-          ? "⚡ MONIX கல்வி மற்றும் என்டர்பிரைஸ் ப்ராஜெக்ட் டொமைன்கள்:\n1. Healthcare & Medical Portals (HIPAA Compliant)\n2. E-Commerce & Retail Marketplaces (Stripe • Razorpay)\n3. Generative AI & Autonomous Agents (LLM • Vector RAG)\n4. Security & Pentesting Defense (Zero-Trust SOC)\n5. FinTech & High-Frequency Portals (PCI-DSS Ready)\n6. Cloud DevOps & SaaS Platforms (99.99% Cloud SLA)\nமுழுமையான சோர்ஸ் கோடு, IEEE அறிக்கை, PPT மற்றும் AnyDesk நிறுவல் உதவி இதில் அடங்கும்."
-          : "⚡ Academic & Enterprise Project Domains:\n1. Healthcare & Medical Portals (HIPAA Compliant)\n2. E-Commerce & Retail Marketplaces (Stripe • Razorpay)\n3. Generative AI & Autonomous Agents (LLM • Vector RAG)\n4. Security & Pentesting Defense (Zero-Trust SOC)\n5. FinTech & High-Frequency Portals (PCI-DSS Ready)\n6. Cloud DevOps & SaaS Platforms (99.99% Cloud SLA)\nIncludes 100% tested source code, 50+ page IEEE report, viva prep, and remote installation."
-      };
-    }
-
-    return {
-      isOutofScope: false,
-      text: isTa
-        ? "MONIX Enterprise & AI Software Solutions உங்களுக்கு உதவ தயாராக உள்ளது. வலைத்தள உருவாக்கம், மொபைல் செயலிகள், AI இன்டர்ன்ஷிப் அல்லது IEEE ப்ராஜெக்ட்கள் பற்றி மேலும் அறிய விரும்புகிறீர்களா?"
-        : "MONIX Enterprise & AI Software Solutions provides cutting-edge digital solutions. Would you like details on our Academic Project Domains, Next-Gen AI Internships, Web/Mobile Development, or a custom architecture quote?"
-    };
-  };
-
-  const generateLLMResponse = async (userPrompt: string): Promise<string> => {
-    try {
-      const apiKey = process.env.API_KEY || process.env.GEMINI_API_KEY;
-      if (apiKey) {
-        const ai = new GoogleGenAI({ apiKey });
-        const response = await ai.models.generateContent({
-          model: 'gemini-2.5-flash',
-          contents: userPrompt,
-          config: {
-            systemInstruction: `You are AURA AI, the official cybersecurity and autonomous enterprise intelligence assistant for MONIX Enterprise & AI Software Solutions.
-You provide precise, authoritative, and polite answers about MONIX services:
-${MONIX_COMPANY_INFO}
-Keep answers concise, technical yet accessible, bulleted where appropriate, and guide users to inquire or reach out via official email (contact@monixsoftware.com).`
-          }
-        });
-        if (response && response.text) {
-          return response.text;
-        }
-      }
-    } catch (e) {
-      console.warn('AURA AI Gemini direct call fallback:', e);
-    }
-    return '';
+  const handleReset = () => {
+    setMessages([welcomeMessage()]);
+    setInputText('');
   };
 
   const handleSend = async (customText?: string) => {
-    const textToSend = customText || inputText;
-    if (!textToSend.trim() || isTyping) return;
-
-    const trimmed = textToSend.trim();
-    const time = getCurrentTime();
+    const raw = (customText ?? inputText).trim();
+    if (!raw || isTyping) return;
 
     setInputText('');
-    setMessages(prev => [
+    setMessages((prev) => [
       ...prev,
-      { id: Date.now().toString(), sender: 'user', text: trimmed, time }
+      { id: `${Date.now()}-u`, sender: 'user', text: raw, time: getCurrentTime() },
     ]);
-
     setIsTyping(true);
 
-    try {
-      let aiText = '';
-      let isOutofScope = false;
+    const llmText = await tryGeminiReply(raw);
+    const smart = getSmartReply(raw, isTa);
 
-      if (!checkIsCompanyRelated(trimmed)) {
-        const fallback = getFallbackCompanyResponse(trimmed);
-        aiText = fallback.text;
-        isOutofScope = fallback.isOutofScope;
-      } else {
-        aiText = await generateLLMResponse(trimmed);
-        if (!aiText) {
-          const fallback = getFallbackCompanyResponse(trimmed);
-          aiText = fallback.text;
-          isOutofScope = fallback.isOutofScope;
-        }
-      }
-
-      setTimeout(() => {
-        setIsTyping(false);
-        setMessages(prev => [
-          ...prev,
-          {
-            id: (Date.now() + 1).toString(),
-            sender: 'ai',
-            text: aiText,
-            time: getCurrentTime(),
-            isOutofScope
-          }
-        ]);
-      }, 500);
-
-    } catch (err) {
-      console.error('AURA AI generation error:', err);
-      const fallback = getFallbackCompanyResponse(trimmed);
+    setTimeout(() => {
       setIsTyping(false);
-      setMessages(prev => [
+      setMessages((prev) => [
         ...prev,
         {
-          id: (Date.now() + 1).toString(),
+          id: `${Date.now()}-a`,
           sender: 'ai',
-          text: fallback.text,
+          text: llmText || smart.text,
           time: getCurrentTime(),
-          isOutofScope: fallback.isOutofScope
-        }
+          ctaLabel: smart.ctaLabel,
+          ctaService: smart.ctaService,
+        },
       ]);
-    }
+    }, llmText ? 80 : 420);
+  };
+
+  const handleCta = (service?: string) => {
+    setIsOpen(false);
+    if (onOpenInquiry) onOpenInquiry(service || 'Website');
   };
 
   return (
     <>
-      {/* Floating AURA AI Trigger Pill (Docked Bottom-Right) */}
-      <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40 scale-90 sm:scale-100 origin-bottom-right">
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="relative group px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full bg-[#07090E]/95 text-cyan-300 border border-cyan-400/60 shadow-[0_0_20px_rgba(0,242,254,0.4),0_0_35px_rgba(99,102,241,0.25)] hover:shadow-[0_0_30px_rgba(0,242,254,0.7),0_0_55px_rgba(99,102,241,0.5)] hover:border-cyan-300 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer flex items-center gap-2 sm:gap-2.5 backdrop-blur-xl overflow-hidden"
-          aria-label="Toggle AURA AI Assistant"
-        >
-          {/* Animated Background Pulse */}
-          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 via-indigo-500/20 to-violet-500/20 animate-pulse pointer-events-none"></div>
+      {/* Sleek Compact Icon-Only Floating Launcher */}
+      <motion.button
+        type="button"
+        onClick={() => setIsOpen((v) => !v)}
+        whileHover={{ scale: 1.07 }}
+        whileTap={{ scale: 0.94 }}
+        aria-label={isOpen ? 'Close AURA chat' : 'Open AURA chat'}
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-12 h-12 sm:w-[54px] sm:h-[54px] rounded-full bg-gradient-to-br from-[#0A1830]/95 via-[#071022]/95 to-[#101842]/95 border border-cyan-300/45 shadow-[0_10px_32px_-8px_rgba(0,0,0,0.85),0_0_24px_-4px_rgba(0,242,254,0.45)] hover:shadow-[0_12px_36px_-6px_rgba(0,0,0,0.9),0_0_32px_-2px_rgba(0,242,254,0.7)] hover:border-cyan-200/80 backdrop-blur-xl flex items-center justify-center cursor-pointer transition-colors"
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,rgba(0,242,254,0.28),transparent_60%)]"
+        />
+        <AnimatePresence mode="wait" initial={false}>
+          {isOpen ? (
+            <motion.span
+              key="close"
+              initial={{ rotate: -90, opacity: 0, scale: 0.7 }}
+              animate={{ rotate: 0, opacity: 1, scale: 1 }}
+              exit={{ rotate: 90, opacity: 0, scale: 0.7 }}
+              transition={{ duration: 0.18 }}
+              className="relative text-cyan-100"
+            >
+              <X className="w-5 h-5" />
+            </motion.span>
+          ) : (
+            <motion.span
+              key="logo"
+              initial={{ rotate: 45, opacity: 0, scale: 0.7 }}
+              animate={{ rotate: 0, opacity: 1, scale: 1 }}
+              exit={{ rotate: -45, opacity: 0, scale: 0.7 }}
+              transition={{ duration: 0.2 }}
+              className="relative text-[#00F2FE]"
+            >
+              {/* Clean minimal bespoke AURA orb spark logo */}
+              <Sparkles className="w-5 h-5 sm:w-[22px] sm:h-[22px] drop-shadow-[0_0_8px_rgba(0,242,254,0.8)]" />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </motion.button>
 
-          {/* Left Glowing Icon with Sparkles */}
-          <div className="relative flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-cyan-950/80 border border-cyan-400/50 text-cyan-400">
-            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-300 animate-spin-slow" />
-          </div>
-
-          {/* Rebranded AURA AI Text Pill */}
-          <div className="relative flex items-center font-mono">
-            <span className="text-xs sm:text-sm font-black tracking-wider bg-gradient-to-r from-cyan-300 via-indigo-200 to-violet-300 bg-clip-text text-transparent uppercase">
-              AURA AI
-            </span>
-          </div>
-
-          {/* Pulsating Ping Dot Indicator */}
-          <span className="relative flex h-2 sm:h-2.5 w-2 sm:w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 sm:h-2.5 w-2 sm:w-2.5 bg-cyan-400 shadow-[0_0_8px_#00F2FE]"></span>
-          </span>
-        </button>
-      </div>
-
-      {/* Floating Interactive AURA AI Chat Window */}
-      {isOpen && (
-        <div className="fixed bottom-16 right-3 sm:bottom-20 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[390px] h-[520px] max-h-[80dvh] bg-[#0B0F19] text-white rounded-2xl sm:rounded-3xl shadow-[0_0_50px_rgba(0,0,0,0.8),0_0_30px_rgba(0,242,254,0.2)] border border-cyan-500/40 overflow-hidden flex flex-col transition-all animate-fadeIn">
-          
-          {/* Header */}
-          <div className="bg-gradient-to-r from-[#07090E] via-slate-900 to-[#07090E] p-4 border-b border-cyan-500/30 flex items-center justify-between shadow-md shrink-0">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-2xl bg-cyan-950/80 border border-cyan-400/60 flex items-center justify-center text-cyan-300 shadow-[0_0_15px_rgba(0,242,254,0.3)]">
-                <Bot className="w-5 h-5 text-cyan-400" />
+      {/* Ultra-Clean Glassmorphism Chat Window */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.95 }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            role="dialog"
+            aria-label="AURA Assistant"
+            className="fixed bottom-20 right-3 sm:bottom-[88px] sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[380px] h-[540px] max-h-[calc(100dvh-108px)] rounded-[28px] bg-gradient-to-b from-[#091224]/97 via-[#050A16]/98 to-[#070E1E]/98 backdrop-blur-2xl border border-cyan-200/18 shadow-[0_28px_80px_-16px_rgba(0,0,0,0.92),0_0_48px_-18px_rgba(0,242,254,0.28)] overflow-hidden flex flex-col font-sans"
+          >
+            {/* Header */}
+            <div className="px-5 py-4 flex items-center justify-between border-b border-white/[0.06] shrink-0 bg-white/[0.02]">
+              <div className="flex items-center gap-3">
+                <div className="relative w-9 h-9 rounded-full bg-gradient-to-br from-[#00F2FE]/25 to-[#4F7CFF]/25 border border-cyan-300/35 flex items-center justify-center text-[#00F2FE] shadow-[0_0_18px_-4px_rgba(0,242,254,0.45)]">
+                  <Sparkles className="w-4 h-4" />
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#070E1E]" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-white tracking-tight leading-none">
+                    AURA
+                  </h3>
+                  <p className="text-[11px] text-slate-400 mt-1 leading-none">
+                    MONIX Assistant &middot; Online
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="font-mono text-sm sm:text-base font-black text-white flex items-center space-x-1.5">
-                  <span className="bg-gradient-to-r from-cyan-400 to-indigo-300 bg-clip-text text-transparent">AURA AI</span>
-                  <span className="text-[9px] bg-cyan-950 text-cyan-300 font-bold px-1.5 py-0.5 rounded border border-cyan-500/40 font-mono">NEURAL v4.2</span>
-                </h3>
-                <span className="text-[11px] text-slate-400 font-mono flex items-center space-x-1 mt-0.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span>Autonomous Enterprise AI Assistant</span>
-                </span>
+
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  aria-label="Restart chat"
+                  title="Restart chat"
+                  className="w-8 h-8 rounded-full hover:bg-white/[0.08] text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close chat"
+                  className="w-8 h-8 rounded-full hover:bg-white/[0.08] text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
             </div>
 
-            <button
-              onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-cyan-400 text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
-              aria-label="Close AURA AI chat"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Quick Suggestions Chips */}
-          <div className="p-2.5 bg-slate-950/80 border-b border-slate-800/80 overflow-x-auto flex items-center gap-1.5 shrink-0 scrollbar-none">
-            {INITIAL_SUGGESTIONS.map((sugg, i) => (
-              <button
-                key={i}
-                onClick={() => handleSend(sugg)}
-                className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-cyan-400 text-[11px] font-mono text-slate-300 hover:text-cyan-300 whitespace-nowrap transition-all cursor-pointer"
-              >
-                {sugg}
-              </button>
-            ))}
-          </div>
-
-          {/* Messages Body */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-[#07090E] cyber-grid-pattern">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
-              >
-                <div
-                  className={`max-w-[85%] rounded-2xl p-3.5 text-xs leading-relaxed ${
-                    msg.sender === 'user'
-                      ? 'bg-gradient-to-r from-cyan-600 to-indigo-600 text-white rounded-br-xs shadow-md shadow-cyan-600/20'
-                      : 'bg-slate-900/90 border border-cyan-500/20 text-slate-200 rounded-bl-xs shadow-md backdrop-blur-md'
-                  }`}
+            {/* Messages */}
+            <div className="flex-1 px-4 py-5 overflow-y-auto space-y-4">
+              {messages.map((msg) => (
+                <motion.div
+                  key={msg.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
-                  <p className="whitespace-pre-line font-sans">{msg.text}</p>
-                </div>
-                <span className="text-[9px] font-mono text-slate-500 mt-1 px-1">{msg.time}</span>
-              </div>
-            ))}
+                  <div
+                    className={`max-w-[86%] rounded-2xl px-4 py-3 text-[13px] leading-relaxed ${
+                      msg.sender === 'user'
+                        ? 'bg-gradient-to-r from-[#00F2FE] via-[#38BDF8] to-[#4F7CFF] text-[#03050A] font-medium rounded-br-sm shadow-[0_8px_22px_-10px_rgba(0,242,254,0.5)]'
+                        : 'bg-white/[0.055] border border-white/[0.08] text-slate-100 rounded-bl-sm'
+                    }`}
+                  >
+                    <p className="whitespace-pre-line">{msg.text}</p>
 
-            {isTyping && (
-              <div className="flex items-center space-x-2 text-xs text-cyan-400 p-2 font-mono">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                <span>AURA AI is analyzing technical blueprints...</span>
+                    {msg.sender === 'ai' && msg.ctaLabel && (
+                      <button
+                        type="button"
+                        onClick={() => handleCta(msg.ctaService)}
+                        className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-400/12 hover:bg-cyan-400/22 border border-cyan-300/30 text-[11px] font-semibold text-cyan-200 hover:text-white transition-all cursor-pointer"
+                      >
+                        <span>{msg.ctaLabel}</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+                  <span className="text-[10px] text-slate-500 mt-1.5 px-1">{msg.time}</span>
+                </motion.div>
+              ))}
+
+              {isTyping && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-start"
+                >
+                  <div className="px-4 py-3 rounded-2xl rounded-bl-sm bg-white/[0.05] border border-white/[0.08] flex items-center gap-1.5">
+                    {[0, 1, 2].map((i) => (
+                      <motion.span
+                        key={i}
+                        animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }}
+                        transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.16 }}
+                        className="w-1.5 h-1.5 rounded-full bg-[#00F2FE]"
+                      />
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+
+              <div ref={messagesEndRef} />
+            </div>
+
+            {/* Clean Quick Prompts */}
+            {messages.length <= 2 && (
+              <div className="px-4 pb-2 flex flex-wrap gap-1.5 shrink-0">
+                {STARTER_PROMPTS.map((prompt) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    onClick={() => handleSend(prompt)}
+                    className="px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-cyan-400/12 border border-white/[0.09] hover:border-cyan-300/35 text-[11px] font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+                  >
+                    {prompt}
+                  </button>
+                ))}
               </div>
             )}
 
-            <div ref={messagesEndRef} />
-          </div>
-
-          {/* Input Box Footer */}
-          <div className="p-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2 shrink-0">
-            <input
-              type="text"
-              placeholder="Ask AURA about projects, internships, pricing..."
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-              className="flex-1 bg-slate-900 border border-slate-700 focus:border-cyan-400 text-xs text-slate-200 placeholder-slate-500 rounded-xl px-3.5 py-2.5 focus:outline-none font-mono"
-            />
-            <button
-              onClick={() => handleSend()}
-              disabled={!inputText.trim() || isTyping}
-              className="p-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-600 text-slate-950 font-bold hover:opacity-90 disabled:opacity-40 transition-all cursor-pointer shadow-md shadow-cyan-500/20"
-              aria-label="Send message to AURA AI"
-            >
-              <Send className="w-4 h-4" />
-            </button>
-          </div>
-
-        </div>
-      )}
+            {/* Smooth Pill Composer */}
+            <div className="p-3.5 pt-2 shrink-0">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSend();
+                }}
+                className="flex items-center gap-2 p-1.5 pl-4 rounded-full bg-white/[0.05] border border-white/[0.10] focus-within:border-cyan-300/50 transition-colors"
+              >
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={inputText}
+                  onChange={(e) => setInputText(e.target.value)}
+                  placeholder="Ask anything..."
+                  className="flex-1 bg-transparent text-[13px] text-white placeholder-slate-500 focus:outline-none min-w-0"
+                />
+                <button
+                  type="submit"
+                  disabled={!inputText.trim() || isTyping}
+                  aria-label="Send message"
+                  className="w-9 h-9 rounded-full bg-gradient-to-br from-[#00F2FE] to-[#4F7CFF] text-[#03050A] flex items-center justify-center shrink-0 hover:brightness-110 disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer shadow-[0_6px_18px_-6px_rgba(0,242,254,0.6)]"
+                >
+                  <Send className="w-4 h-4" />
+                </button>
+              </form>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

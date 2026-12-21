@@ -318,8 +318,11 @@ export default function App() {
         lang={lang}
       />
 
-      {/* Floating AURA AI Assistant Button */}
-      <FloatingAURAButton lang={lang} />
+      {/* Floating Compact AURA Assistant Orb */}
+      <FloatingAURAButton
+        lang={lang}
+        onOpenInquiry={(service) => handleOpenInquiry(service || 'Website')}
+      />
     </div>
   );
 }
