@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   X,
@@ -13,6 +13,9 @@ import {
   AlertTriangle,
   Sparkles,
   Home,
+  ShieldCheck,
+  WifiOff,
+  Clock,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Language } from '../types';
@@ -67,6 +70,8 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   const [copied, setCopied] = useState(false);
   const [dispatchResult, setDispatchResult] = useState<DispatchResult | null>(null);
   const [countdown, setCountdown] = useState(5);
+  const [submitBannerError, setSubmitBannerError] = useState('');
+  const openedAtRef = useRef<number>(Date.now());
 
   useEffect(() => {
     if (isOpen) {
@@ -76,7 +81,9 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
       }
       setSubmitted(false);
       setErrors({});
+      setSubmitBannerError('');
       setCountdown(5);
+      openedAtRef.current = Date.now();
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -131,34 +138,43 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   const fireCelebration = () => {
     try {
       confetti({
-        particleCount: 90,
-        spread: 80,
-        origin: { y: 0.55 },
-        colors: ['#00F2FE', '#38BDF8', '#4F7CFF', '#6366F1', '#FFFFFF'],
+        particleCount: 100,
+        spread: 85,
+        origin: { y: 0.52 },
+        colors: ['#00F2FE', '#38BDF8', '#4F7CFF', '#6366F1', '#10B981', '#FFFFFF'],
       });
       setTimeout(() => {
         confetti({
-          particleCount: 50,
+          particleCount: 55,
           angle: 60,
-          spread: 55,
-          origin: { x: 0.15, y: 0.6 },
+          spread: 58,
+          origin: { x: 0.12, y: 0.58 },
           colors: ['#00F2FE', '#4F7CFF', '#FFFFFF'],
         });
         confetti({
-          particleCount: 50,
+          particleCount: 55,
           angle: 120,
-          spread: 55,
-          origin: { x: 0.85, y: 0.6 },
+          spread: 58,
+          origin: { x: 0.88, y: 0.58 },
           colors: ['#00F2FE', '#6366F1', '#FFFFFF'],
         });
-      }, 180);
+      }, 170);
     } catch {}
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (honeypot.trim()) return;
+    // Lightweight bot timing check (humans take > 1.2s to fill the form)
+    if (Date.now() - openedAtRef.current < 1200) return;
+
+    setSubmitBannerError('');
     if (!validate()) return;
+
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      setSubmitBannerError('Please connect your internet to send your enquiry.');
+      return;
+    }
 
     setSubmitting(true);
     const ticket = `MNX-${Math.floor(100000 + Math.random() * 900000)}`;
@@ -173,6 +189,12 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
       message: message.trim(),
       source: 'Contact or Enquiry Popup',
     });
+
+    if (res.offline || res.rateLimitedSec) {
+      setSubmitting(false);
+      setSubmitBannerError(res.telegramError || 'Please connect your internet and try again.');
+      return;
+    }
 
     setDispatchResult(res);
     setSubmitting(false);
@@ -198,6 +220,59 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
             onClick={onClose}
             className="fixed inset-0 bg-[#03050A]/80 backdrop-blur-xl"
           />
+
+          {/* Full-screen Aurora Pulse Overlay while Dispatching & Celebrating */}
+          <AnimatePresence>
+            {submitting && (
+              <motion.div
+                key="full-sending-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22 }}
+                className="fixed inset-0 z-[115] flex flex-col items-center justify-center bg-[#03050A]/82 backdrop-blur-md pointer-events-auto px-6 text-center"
+              >
+                <div className="relative w-24 h-24 mb-5 flex items-center justify-center">
+                  <motion.span
+                    animate={{ scale: [0.85, 1.75], opacity: [0.7, 0] }}
+                    transition={{ duration: 1.25, repeat: Infinity, ease: 'easeOut' }}
+                    className="absolute inset-0 rounded-full border border-[#00F2FE]"
+                  />
+                  <motion.span
+                    animate={{ scale: [0.85, 1.45], opacity: [0.55, 0] }}
+                    transition={{ duration: 1.25, repeat: Infinity, delay: 0.35, ease: 'easeOut' }}
+                    className="absolute inset-0 rounded-full border border-[#4F7CFF]"
+                  />
+                  <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-[#00F2FE] via-[#38BDF8] to-[#4F7CFF] flex items-center justify-center shadow-[0_0_40px_rgba(0,242,254,0.65)]">
+                    <motion.div
+                      animate={{ rotate: [0, 360] }}
+                      transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
+                    >
+                      <Send className="w-7 h-7 text-[#03050A]" />
+                    </motion.div>
+                  </div>
+                </div>
+                <p className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
+                  Sending your enquiry securely...
+                </p>
+                <p className="text-xs sm:text-sm text-cyan-200/80 mt-1.5 inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#00F2FE]" />
+                  <span>Encrypted parallel dispatch to our team &amp; CRM</span>
+                </p>
+              </motion.div>
+            )}
+
+            {submitted && (
+              <motion.div
+                key="full-sent-burst"
+                initial={{ opacity: 0.9, scale: 0.35 }}
+                animate={{ opacity: 0, scale: 2.6 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full z-[112] bg-[radial-gradient(circle,rgba(0,242,254,0.45),rgba(79,124,255,0.22)_45%,transparent_72%)]"
+              />
+            )}
+          </AnimatePresence>
 
           {/* Glassmorphism Aurora Modal */}
           <motion.div
@@ -247,11 +322,15 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                   </motion.div>
 
                   <div className="space-y-2">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/12 border border-cyan-400/25 text-cyan-200 text-[11px] font-semibold">
+                      <Clock className="w-3 h-3 text-[#00F2FE]" />
+                      <span>Response SLA: Under 2 Hours</span>
+                    </div>
                     <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                      Enquiry Sent!
+                      Enquiry Received!
                     </h3>
                     <p className="text-sm text-slate-300/85 max-w-sm mx-auto leading-relaxed">
-                      Thank you, <strong className="text-white">{name}</strong>. We&apos;ll reach out to <strong className="text-cyan-200">{phone}</strong> / <strong className="text-cyan-200">{email}</strong> very soon.
+                      Thank you, <strong className="text-white">{name}</strong>. Our engineering team will reach out to <strong className="text-cyan-200">{phone}</strong> / <strong className="text-cyan-200">{email}</strong> very soon.
                     </p>
                   </div>
 
@@ -260,7 +339,12 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                     {dispatchResult?.telegramSent && (
                       <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/12 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Delivered to Telegram &amp; Google Sheets</span>
+                        <span>
+                          Delivered to Telegram &amp; Google Sheets
+                          {typeof dispatchResult.elapsedMs === 'number'
+                            ? ` · ${(dispatchResult.elapsedMs / 1000).toFixed(1)}s`
+                            : ''}
+                        </span>
                       </span>
                     )}
                     {dispatchResult && !dispatchResult.telegramSent && (
@@ -457,6 +541,16 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                       }`}
                     />
                   </div>
+
+                  {submitBannerError && (
+                    <div
+                      role="alert"
+                      className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-rose-500/12 border border-rose-400/35 text-rose-200 text-xs font-medium"
+                    >
+                      <WifiOff className="w-4 h-4 shrink-0 text-rose-300" />
+                      <span>{submitBannerError}</span>
+                    </div>
+                  )}
 
                   {/* Submit Button */}
                   <button

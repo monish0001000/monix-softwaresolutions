@@ -11,6 +11,7 @@ import { SEOHead } from './components/SEOHead';
 import { LoadingScreen } from './components/LoadingScreen';
 import { PageSkeleton } from './components/PageSkeleton';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { NetworkStatusBanner } from './components/NetworkStatusBanner';
 
 // Homepage Section Components
 import { Hero } from './components/Hero';
@@ -92,6 +93,9 @@ export default function App() {
 
       {/* Dynamic Top Scroll Expansion Progress Line */}
       <ScrollProgressBar />
+
+      {/* Offline / Reconnected Notification Banner */}
+      <NetworkStatusBanner />
 
       {/* Immersive Cyber Video Loading Screen using load.mp4 */}
       <LoadingScreen isLoading={initialLoading} onLoaded={() => setInitialLoading(false)} />

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 import { ArrowRight, Terminal, Check } from 'lucide-react';
 import { Language } from '../types';
@@ -18,9 +18,50 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
   const t = translations[lang] || translations.en;
 
-  // Local responsive background video paths
+  // Local responsive background video paths + offline-safe local Cache Storage download
   const mobileVideoSrc = '/assets/bg-mob.mp4';
   const desktopVideoSrc = '/assets/bg-pc.mp4';
+  const [cachedMobileSrc, setCachedMobileSrc] = useState<string | null>(null);
+  const [cachedDesktopSrc, setCachedDesktopSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    let createdObjectUrl: string | null = null;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const targetSrc = isMobile ? mobileVideoSrc : desktopVideoSrc;
+
+    const cacheLocally = async () => {
+      if (typeof window === 'undefined' || !('caches' in window)) return;
+      try {
+        const cache = await caches.open('monix-media-v1');
+        let res = await cache.match(targetSrc);
+        if (!res && navigator.onLine) {
+          const networkRes = await fetch(targetSrc, { credentials: 'same-origin' });
+          if (networkRes.ok) {
+            await cache.put(targetSrc, networkRes.clone());
+            res = networkRes;
+          }
+        }
+        if (res && !cancelled) {
+          const blob = await res.blob();
+          if (cancelled) return;
+          createdObjectUrl = URL.createObjectURL(blob);
+          if (isMobile) setCachedMobileSrc(createdObjectUrl);
+          else setCachedDesktopSrc(createdObjectUrl);
+        }
+      } catch {
+        // Streaming fallback continues uninterrupted
+      }
+    };
+
+    // Delay background download slightly so first paint & interactivity stay lightning fast
+    const t = setTimeout(cacheLocally, 800);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+      if (createdObjectUrl) URL.revokeObjectURL(createdObjectUrl);
+    };
+  }, []);
 
   // Magnetic cursor interaction physics for the Primary CTA button
   const ctaRef = useRef<HTMLAnchorElement>(null);
@@ -82,6 +123,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Mobile Video: screens < 768px (md:hidden) preserves portrait 9:16 perspective */}
       <video
+        src={cachedMobileSrc || mobileVideoSrc}
         autoPlay
         muted
         loop
@@ -89,12 +131,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         preload="auto"
         poster="/assets/hero-portrait.webp"
         className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-75 md:hidden"
-      >
-        <source src={mobileVideoSrc} type="video/mp4" />
-      </video>
+      />
 
       {/* Desktop Video: screens >= 768px (hidden md:block) preserves cinematic 16:9 widescreen perspective */}
       <video
+        src={cachedDesktopSrc || desktopVideoSrc}
         autoPlay
         muted
         loop
@@ -102,9 +143,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         preload="auto"
         poster="/assets/hero-landscape.webp"
         className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-80 hidden md:block"
-      >
-        <source src={desktopVideoSrc} type="video/mp4" />
-      </video>
+      />
 
       {/* =========================================================================
           2. VIGNETTE & CONTRAST OVERLAY (Extra Center Readability on Mobile!)

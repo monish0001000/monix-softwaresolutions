@@ -1,8 +1,9 @@
 /**
  * Centralized Contact, Telegram & Google Sheets Dispatch Utility
  *
- * Uses HTML parse_mode with strict escaping so special characters (_, *, [, ])
- * in names, emails, or messages never break Telegram delivery.
+ * - Runs Google Sheets + Telegram in parallel (Promise.allSettled) for minimum latency.
+ * - Strict input sanitization, length capping, offline guard, and anti-spam cooldown.
+ * - HTML parse_mode with escaping so special chars (_, *, [, ]) never break delivery.
  */
 
 export const DEFAULT_GOOGLE_SHEET_WEBAPP_URL =
@@ -15,6 +16,10 @@ export const DEFAULT_TELEGRAM_BOT_TOKEN =
 export const DEFAULT_TELEGRAM_CHAT_ID =
   import.meta.env.VITE_TELEGRAM_CHAT_ID || '-5122008731';
 
+const RATE_LIMIT_KEY = 'monix_last_inquiry_ts';
+const RATE_LIMIT_COOLDOWN_MS = 12_000;
+const REQUEST_TIMEOUT_MS = 10_000;
+
 export function escapeHtml(str: string): string {
   return String(str || '')
     .replace(/&/g, '&amp;')
@@ -22,6 +27,45 @@ export function escapeHtml(str: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function cleanText(val: string | undefined, maxLen: number): string {
+  if (!val) return '';
+  return String(val)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, maxLen);
+}
+
+export function getCooldownRemainingSec(): number {
+  try {
+    const last = Number(localStorage.getItem(RATE_LIMIT_KEY) || '0');
+    if (!last) return 0;
+    const diff = RATE_LIMIT_COOLDOWN_MS - (Date.now() - last);
+    return diff > 0 ? Math.ceil(diff / 1000) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function markSubmittedNow() {
+  try {
+    localStorage.setItem(RATE_LIMIT_KEY, String(Date.now()));
+  } catch {}
+}
+
+async function fetchWithTimeout(
+  url: string,
+  options: RequestInit,
+  timeoutMs = REQUEST_TIMEOUT_MS
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export interface InquiryDispatchPayload {
@@ -40,82 +84,121 @@ export interface DispatchResult {
   sheetSent: boolean;
   telegramSent: boolean;
   telegramError?: string;
+  offline?: boolean;
+  rateLimitedSec?: number;
+  elapsedMs?: number;
 }
 
 export async function dispatchInquiry(
   payload: InquiryDispatchPayload
 ): Promise<DispatchResult> {
+  const startedAt = performance.now();
+
+  if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    return {
+      sheetSent: false,
+      telegramSent: false,
+      offline: true,
+      telegramError: 'Please connect your internet.',
+      elapsedMs: Math.round(performance.now() - startedAt),
+    };
+  }
+
+  const cooldown = getCooldownRemainingSec();
+  if (cooldown > 0) {
+    return {
+      sheetSent: false,
+      telegramSent: false,
+      rateLimitedSec: cooldown,
+      telegramError: `Please wait ${cooldown}s before sending another enquiry.`,
+      elapsedMs: Math.round(performance.now() - startedAt),
+    };
+  }
+
+  const ticketId = cleanText(payload.ticketId, 32);
+  const name = cleanText(payload.name, 100);
+  const email = cleanText(payload.email, 160);
+  const phone = cleanText(payload.phone, 32);
+  const company = cleanText(payload.company, 120);
+  const category = cleanText(payload.category, 80) || 'General Inquiry';
+  const budget = cleanText(payload.budget, 100);
+  const message = cleanText(payload.message, 1500);
+  const source = cleanText(payload.source, 80) || 'Website';
+
   const timestamp = new Date().toLocaleString('en-IN', {
     timeZone: 'Asia/Kolkata',
   });
 
-  // 1. Dispatch to Google Sheets Apps Script Webhook
-  let sheetSent = false;
-  try {
-    const sheetBody = JSON.stringify({
-      inquiryId: payload.ticketId,
-      timestamp,
-      submittedAt: new Date().toISOString(),
-      fullName: payload.name,
-      name: payload.name,
-      email: payload.email,
-      phone: payload.phone || 'Not provided',
-      company: payload.company || '',
-      service: payload.category,
-      programType: payload.category,
-      program: payload.category,
-      budget: payload.budget || '',
-      dynamicVal: payload.budget || '',
-      message: payload.message,
-      sourcePage: payload.source,
-      source: payload.source,
-      url: typeof window !== 'undefined' ? window.location.href : 'https://monix-softwaresolutions.web.app',
-    });
+  // Prepare Google Sheets payload
+  const sheetBody = JSON.stringify({
+    inquiryId: ticketId,
+    timestamp,
+    submittedAt: new Date().toISOString(),
+    fullName: name,
+    name,
+    email,
+    phone: phone || 'Not provided',
+    company,
+    service: category,
+    programType: category,
+    program: category,
+    budget,
+    dynamicVal: budget,
+    message,
+    sourcePage: source,
+    source,
+    url:
+      typeof window !== 'undefined'
+        ? window.location.origin + window.location.pathname
+        : 'https://monix-softwaresolutions.web.app',
+  });
 
-    await fetch(DEFAULT_GOOGLE_SHEET_WEBAPP_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: sheetBody,
-      keepalive: true,
-    });
-    sheetSent = true;
-  } catch (err) {
-    console.warn('Google Sheets dispatch failed:', err);
-    sheetSent = false;
-  }
+  // 1. Google Sheets Promise
+  const sheetTask = async (): Promise<boolean> => {
+    try {
+      await fetchWithTimeout(DEFAULT_GOOGLE_SHEET_WEBAPP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        referrerPolicy: 'no-referrer',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: sheetBody,
+        keepalive: true,
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  };
 
-  // 2. Dispatch to Telegram Bot API (HTML mode — safe against special chars)
-  let telegramSent = false;
-  let telegramError: string | undefined;
-
-  if (!DEFAULT_TELEGRAM_BOT_TOKEN) {
-    telegramError = 'VITE_TELEGRAM_BOT_TOKEN is not configured';
-    console.warn('[Telegram] Bot token is missing or needs rotation.');
-  } else {
+  // 2. Telegram Promise (runs concurrently — zero sequential wait!)
+  const telegramTask = async (): Promise<{ ok: boolean; error?: string }> => {
+    if (!DEFAULT_TELEGRAM_BOT_TOKEN) {
+      return { ok: false, error: 'Bot token not configured' };
+    }
     try {
       const htmlText = [
         `<b>⚡ NEW MONIX INQUIRY</b>`,
         `━━━━━━━━━━━━━━━━━━`,
-        `<b>Ticket:</b> <code>${escapeHtml(payload.ticketId)}</code>`,
-        `<b>Category:</b> ${escapeHtml(payload.category)}`,
-        `<b>Name:</b> ${escapeHtml(payload.name)}`,
-        `<b>Email:</b> ${escapeHtml(payload.email)}`,
-        payload.phone ? `<b>Phone:</b> ${escapeHtml(payload.phone)}` : '',
-        payload.company ? `<b>Company:</b> ${escapeHtml(payload.company)}` : '',
-        payload.budget ? `<b>Budget:</b> ${escapeHtml(payload.budget)}` : '',
-        `<b>Source:</b> ${escapeHtml(payload.source)}`,
+        `<b>Ticket:</b> <code>${escapeHtml(ticketId)}</code>`,
+        `<b>Category:</b> ${escapeHtml(category)}`,
+        `<b>Name:</b> ${escapeHtml(name)}`,
+        `<b>Email:</b> ${escapeHtml(email)}`,
+        phone ? `<b>Phone:</b> ${escapeHtml(phone)}` : '',
+        company ? `<b>Company:</b> ${escapeHtml(company)}` : '',
+        budget ? `<b>Budget:</b> ${escapeHtml(budget)}` : '',
+        `<b>Source:</b> ${escapeHtml(source)}`,
         `<b>Time (IST):</b> ${escapeHtml(timestamp)}`,
-        `<b>Message:</b>\n${escapeHtml(payload.message)}`,
+        `<b>Message:</b>\n${escapeHtml(message)}`,
         `━━━━━━━━━━━━━━━━━━`,
       ]
         .filter(Boolean)
         .join('\n');
 
-      const tgRes = await fetch(
+      const tgRes = await fetchWithTimeout(
         `https://api.telegram.org/bot${DEFAULT_TELEGRAM_BOT_TOKEN}/sendMessage`,
         {
           method: 'POST',
+          referrerPolicy: 'no-referrer',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             chat_id: DEFAULT_TELEGRAM_CHAT_ID,
@@ -128,16 +211,34 @@ export async function dispatchInquiry(
 
       const tgData = await tgRes.json().catch(() => null);
       if (tgRes.ok && tgData?.ok) {
-        telegramSent = true;
-      } else {
-        telegramError = tgData?.description || `HTTP ${tgRes.status}`;
-        console.error('[Telegram] Delivery failed:', telegramError);
+        return { ok: true };
       }
+      return { ok: false, error: tgData?.description || `HTTP ${tgRes.status}` };
     } catch (err: any) {
-      telegramError = err?.message || 'Network error';
-      console.error('[Telegram] Network failure:', err);
+      return {
+        ok: false,
+        error: err?.name === 'AbortError' ? 'Request timed out' : err?.message || 'Network error',
+      };
     }
+  };
+
+  // Run BOTH in parallel for maximum speed!
+  const [sheetOutcome, tgOutcome] = await Promise.allSettled([sheetTask(), telegramTask()]);
+
+  const sheetSent = sheetOutcome.status === 'fulfilled' && sheetOutcome.value;
+  const tgVal =
+    tgOutcome.status === 'fulfilled'
+      ? tgOutcome.value
+      : { ok: false, error: 'Network error' };
+
+  if (sheetSent || tgVal.ok) {
+    markSubmittedNow();
   }
 
-  return { sheetSent, telegramSent, telegramError };
+  return {
+    sheetSent,
+    telegramSent: tgVal.ok,
+    telegramError: tgVal.error,
+    elapsedMs: Math.round(performance.now() - startedAt),
+  };
 }
