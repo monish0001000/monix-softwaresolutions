@@ -13,7 +13,7 @@ export const DEFAULT_TELEGRAM_BOT_TOKEN =
   import.meta.env.VITE_TELEGRAM_BOT_TOKEN || '';
 
 export const DEFAULT_TELEGRAM_CHAT_ID =
-  import.meta.env.VITE_TELEGRAM_CHAT_ID || '-1003676902980';
+  import.meta.env.VITE_TELEGRAM_CHAT_ID || '-5122008731';
 
 export function escapeHtml(str: string): string {
   return String(str || '')
@@ -65,7 +65,7 @@ export async function dispatchInquiry(
       programType: payload.category,
       program: payload.category,
       budget: payload.budget || '',
-      dynamicVal: payload.ticketId,
+      dynamicVal: payload.budget || '',
       message: payload.message,
       sourcePage: payload.source,
       source: payload.source,
