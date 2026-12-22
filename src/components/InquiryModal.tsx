@@ -267,7 +267,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                       <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs max-w-sm flex items-start gap-2 text-left">
                         <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
                         <span>
-                          Saved via Sheets dispatch. Telegram alert needs a refreshed bot token ({dispatchResult.telegramError || 'offline'}).
+                          Saved via Sheets dispatch. Telegram alert failed ({dispatchResult.telegramError || 'offline'}).
                         </span>
                       </div>
                     )}

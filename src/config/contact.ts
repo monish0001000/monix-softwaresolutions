@@ -72,18 +72,14 @@ export async function dispatchInquiry(
       url: typeof window !== 'undefined' ? window.location.href : 'https://monix-softwaresolutions.web.app',
     });
 
-    if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
-      const blob = new Blob([sheetBody], { type: 'text/plain' });
-      sheetSent = navigator.sendBeacon(DEFAULT_GOOGLE_SHEET_WEBAPP_URL, blob);
-    } else {
-      await fetch(DEFAULT_GOOGLE_SHEET_WEBAPP_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain' },
-        body: sheetBody,
-      });
-      sheetSent = true;
-    }
+    await fetch(DEFAULT_GOOGLE_SHEET_WEBAPP_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: sheetBody,
+      keepalive: true,
+    });
+    sheetSent = true;
   } catch (err) {
     console.warn('Google Sheets dispatch failed:', err);
     sheetSent = false;
