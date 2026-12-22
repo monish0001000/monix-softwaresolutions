@@ -7,7 +7,7 @@
 
 export const DEFAULT_GOOGLE_SHEET_WEBAPP_URL =
   import.meta.env.VITE_GOOGLE_SHEET_WEBAPP_URL ||
-  'https://script.google.com/macros/s/AKfycbzB_OxIcpvXWgqw2hkoDc9u8mrROqsvgRURUhd1l-G5MMQ4n30fxt-ch7C_njXYrXgU1A/exec';
+  'https://script.google.com/macros/s/AKfycbyTuAV4RXuA9PR-H8OtkIN5nITB8QCCB-sGgPcxZqm-v_adpkyuKds_tsz91nYD1igl/exec';
 
 export const DEFAULT_TELEGRAM_BOT_TOKEN =
   import.meta.env.VITE_TELEGRAM_BOT_TOKEN || '';
